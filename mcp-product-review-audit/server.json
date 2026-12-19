@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/product-review-audit-mcp",
+  "title": "Shopify & E-commerce Product Review Auditor MCP",
+  "description": "Offline product review defect auditor, merchant reply drafter & verified-review ROI MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools",
+    "source": "github",
+    "subfolder": "mcp-product-review-audit"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/b2b-free-tools/releases/download/product-review-audit-mcp-v1.0.0/product-review-audit-mcp-1.0.0.mcpb",
+      "fileSha256": "86320c1f09fdba35d8723468dd6282fadf4fdfb33625c849eafa4c95a38da3df",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

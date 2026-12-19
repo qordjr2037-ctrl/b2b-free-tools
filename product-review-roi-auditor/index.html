@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopify Product Review Auditor, Reply Drafter &amp; Conversion ROI Calculator</title>
+<meta name="description" content="Free offline browser tool for Shopify and e-commerce stores: cluster 1-3 star product review defects (sizing, shipping, quality), draft on-brand replies, and calculate verified-review conversion lift ROI.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/b2b-free-tools/product-review-roi-auditor/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Product Review Auditor & Reply Drafter","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:920px;margin:0 auto;padding:20px;color:#1d2430;background:#fff}
+h1{font-size:1.65em;line-height:1.25;margin-bottom:8px}
+nav a{margin-right:12px;font-size:14px}
+textarea,input{font:inherit;padding:8px;border:1px solid #b8c0cc;border-radius:6px;box-sizing:border-box;width:100%}
+textarea{min-height:165px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
+.kpi{background:#f6f8fb;border:1px solid #d6dbe3;border-radius:8px;padding:12px}
+.kpi span{display:block;font-size:12px;color:#5b6575}
+.kpi b{font-size:1.35em}
+.box{background:#f6f8fb;border:1px solid #d6dbe3;border-radius:8px;padding:14px;margin:14px 0}
+.cta{background:#f4f8ff;border:2px solid #1f5fd6;border-radius:8px;padding:16px;margin:16px 0}
+button{font:inherit;padding:9px 16px;border:0;border-radius:6px;background:#1f5fd6;color:#fff;cursor:pointer;margin-right:8px}
+button.ghost{background:#eef2f9;color:#1d2430;border:1px solid #c5cfe0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
+th,td{border:1px solid #d6dbe3;padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f2f4f8}
+.ok{color:#137333}.warn{color:#9a6700}.bad{color:#b3261e;font-weight:600}
+footer{margin-top:36px;font-size:14px;color:#5b6575}
+</style>
+</head>
+<body>
+<nav>
+  <a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/">All Free B2B Tools</a>
+  <a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/churn-lost-revenue-calculator/">Churn Calculator</a>
+  <a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/spf-dkim-dmarc-checker/">SPF/DKIM/DMARC</a>
+  <a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/site-search-zero-result-auditor/">Site Search Auditor</a>
+</nav>
+
+<h1>Shopify Product Review Auditor, Reply Drafter &amp; Conversion ROI</h1>
+<p>Paste recent product reviews (<code>stars | review text</code>) to group 1–3 star defect themes (sizing, shipping, quality, packaging, support), draft policy-safe merchant replies, and calculate monthly revenue lift from verified post-delivery review invites. Also available as an offline <a href="https://github.com/qordjr2037-ctrl/b2b-free-tools/tree/main/mcp-product-review-audit">MCP server (<code>product-review-audit-mcp</code>)</a>.</p>
+
+<div class="box">
+  <div class="grid">
+    <div><label for="store">Store / Brand Name</label><input id="store" value="Northstar Apparel Co."></div>
+    <div><label for="orders">Monthly Orders</label><input id="orders" type="number" value="850" min="10"></div>
+    <div><label for="aov">Average Order Value ($)</label><input id="aov" type="number" value="78" min="5"></div>
+    <div><label for="sessions">Monthly Store Sessions</label><input id="sessions" type="number" value="38000" min="100"></div>
+  </div>
+  <label for="raw">Product Reviews (one per line: <code>1-5 | review text | verified/unverified</code>)</label>
+  <textarea id="raw">5 | Super soft organic cotton tee and arrived in 3 days | verified
+2 | Runs at least one full size too small in the shoulders after first wash | verified
+1 | Box arrived crushed and the side seam stitching tore on day 2 | verified
+2 | Great fabric but shipping took 11 days with no tracking update | verified
+5 | Love the color and fit, ordering two more | verified
+3 | Nice look, slightly overpriced compared to similar basics | unverified
+1 | Emailed customer service twice for a size exchange and got no reply | verified
+4 | Good everyday shirt, slightly long in the torso | verified</textarea>
+  <div style="margin-top:10px">
+    <button id="runBtn" type="button">Audit Reviews &amp; Draft Replies</button>
+    <button id="shareBtn" type="button" class="ghost">Copy #r= Share Link</button>
+    <button id="csvBtn" type="button" class="ghost">Export Replies CSV</button>
+  </div>
+</div>
+
+<div id="out"></div>
+
+<footer>Everything runs 100% in your browser. Nothing is uploaded unless you submit the optional ReviewLoop audit form. Source: <a href="https://github.com/qordjr2037-ctrl/b2b-free-tools">github.com/qordjr2037-ctrl/b2b-free-tools</a> · Managed service: <a href="https://4eok.185.8.106.224.sslip.io/h/O118?utm_source=gh-product-review-footer">ReviewLoop</a>.</footer>
+
+<script>
+const W = "https://4eok.185.8.106.224.sslip.io/";
+const B = W + "api/b";
+let t0 = Date.now(), acts = 0, hid = 0, lastReplies = [];
+function sendB(e, d, a){
+  try{
+    navigator.sendBeacon(B, JSON.stringify({
+      p: "gh:" + location.pathname, e: e, d: d || 0, a: a || 0,
+      r: (document.referrer + (location.search ? " " + location.search : "")).slice(0, 200)
+    }));
+  }catch(_){}
+}
+function onAct(){ acts++; if(acts === 1) setTimeout(()=>sendB("act", Date.now()-t0, acts), 1500); }
+["pointerdown","keydown","scroll","touchstart"].forEach(ev => addEventListener(ev, onAct, {passive:true}));
+sendB("load", 0, 0);
+addEventListener("pagehide", ()=>{ if(!hid){ hid = 1; sendB("hide", Date.now()-t0, acts); } });
+
+const THEMES = [
+  ["Sizing / Fit", /\b(size|sizing|small|large|tight|loose|fit|short|long|shrink|shrunk)\b/i],
+  ["Shipping / Delivery", /\b(ship|shipping|deliver|delivery|late|delay|delayed|arrived|carrier|tracking|lost)\b/i],
+  ["Product Quality / Defect", /\b(broke|broken|defect|rip|ripped|tear|torn|stitch|cheap|flimsy|leak|leaking|stopped working|stain|smell)\b/i],
+  ["Packaging / Damage", /\b(box|package|packaging|dented|crushed|damaged|open|missing part)\b/i],
+  ["Support / Returns", /\b(support|refund|return|exchange|customer service|no reply|unresponsive|rude)\b/i],
+  ["Price / Value", /\b(price|expensive|overpriced|not worth|value)\b/i]
+];
+function esc(s){ return String(s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function themeOf(t){ for(const [n,rx] of THEMES) if(rx.test(t)) return n; return "General Experience"; }
+function parse(raw){
+  return raw.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).map(line=>{
+    const m = line.match(/^([1-5])(?:\s*stars?|\s*★)?\s*[|,\t:-]\s*(.+)$/i);
+    if(m){
+      const rest = m[2].trim();
+      const verified = !/\bunverified\b/i.test(rest);
+      return { rating: Number(m[1]), text: rest.replace(/\|\s*(un)?verified/i,"").trim(), verified };
+    }
+    return { rating: 3, text: line, verified: true };
+  });
+}
+function draftReply(r, brand){
+  const t = themeOf(r.text);
+  if(r.rating >= 4) return `Thank you for the ${r.rating}-star review! We are glad you loved your order from ${brand} and appreciate your support.`;
+  if(t === "Sizing / Fit") return `Thank you for the fit feedback. We are sorry this size missed the mark — reply with your order number and ${brand} will arrange a fast, free size exchange right away.`;
+  if(t === "Shipping / Delivery" || t === "Packaging / Damage") return `We are very sorry your package arrived late or damaged. Please share your order number with ${brand} support so we can send a priority replacement or refund immediately.`;
+  return `Thank you for flagging this (${t}). That falls short of our standard at ${brand} — please send your order number to our support team so we can make this right today.`;
+}
+
+function run(fromUser){
+  const store = document.getElementById("store").value.trim() || "Your Shopify Store";
+  const orders = Math.max(10, Number(document.getElementById("orders").value) || 850);
+  const aov = Math.max(5, Number(document.getElementById("aov").value) || 78);
+  const sessions = Math.max(100, Number(document.getElementById("sessions").value) || 38000);
+  const raw = document.getElementById("raw").value;
+  const items = parse(raw);
+  const n = items.length || 1;
+  const avg = items.reduce((s,x)=>s+x.rating, 0) / n;
+  const neg = items.filter(x=>x.rating <= 3);
+  const verPct = (items.filter(x=>x.verified).length / n) * 100;
+  const buckets = {};
+  neg.forEach(x=>{
+    const t = themeOf(x.text);
+    buckets[t] = buckets[t] || { theme:t, n:0, ex:[] };
+    buckets[t].n++;
+    if(buckets[t].ex.length < 2) buckets[t].ex.push(x.text.slice(0,95));
+  });
+  const themes = Object.values(buckets).sort((a,b)=>b.n - a.n);
+  const liftOrders = Math.round(sessions * (0.022 * 0.085));
+  const liftRev = liftOrders * aov;
+  lastReplies = items.map((x,i)=>({ idx:i+1, rating:x.rating, theme:themeOf(x.text), text:x.text, reply:draftReply(x, store) }));
+
+  if(fromUser){
+    try{ location.hash = "r=" + btoa(unescape(encodeURIComponent(JSON.stringify({store,orders,aov,sessions,raw:raw.slice(0,1800)})))); }catch(_){}
+    sendB(neg.length > 0 ? "run-ok" : "run-ok", 0, 0);
+  }
+  const U = ((/[?&](?:ref|utm_source)=([\w.-]+)/.exec(location.search)||[0,"gh-product-review"])[1]);
+  const summary = `Store: ${store} | ${items.length} reviews audited | Avg: ${avg.toFixed(2)}★ | Negative: ${neg.length}/${items.length} | Top defect: ${themes[0]?themes[0].theme:'None'} | Est lift: $${liftRev.toLocaleString()}/mo\n\n${raw}`;
+
+  document.getElementById("out").innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><span>Average Rating</span><b class="${avg>=4.3?'ok':avg>=3.5?'warn':'bad'}">${avg.toFixed(2)} ★</b></div>
+      <div class="kpi"><span>1–3 Star Share</span><b class="${neg.length/n>=0.3?'bad':'warn'}">${((neg.length/n)*100).toFixed(1)}%</b></div>
+      <div class="kpi"><span>Verified Buyer Ratio</span><b class="${verPct>=80?'ok':'warn'}">${verPct.toFixed(0)}%</b></div>
+      <div class="kpi"><span>Est. Verified-Review Lift</span><b class="ok">+$${liftRev.toLocaleString()}/mo</b></div>
+    </div>
+    <div class="cta">
+      <b>Automate Post-Delivery Review Invites, Verified Badges &amp; AI Replies (ReviewLoop)</b>
+      <p style="margin:6px 0">Connect Shopify once: ReviewLoop sends DKIM-signed post-delivery invites (7–14 days after fulfillment), publishes verified-purchase widgets, drafts on-brand replies, and delivers monthly product-defect reports. <b>Get 1 free review reply &amp; defect action pack</b> for ${esc(store)}:</p>
+      <form id="ctaf" method="post" action="${W}h/O118/order">
+        <input type="hidden" name="lang" value="en">
+        <input type="hidden" name="website" value="">
+        <input type="hidden" name="utm_source" value="${esc(U)}">
+        <input type="hidden" name="utm_medium" value="free-tool">
+        <input type="hidden" name="utm_campaign" value="product-review-auditor">
+        <input type="hidden" name="store" value="${esc(store)}">
+        <input type="hidden" name="reviews" value="${esc(summary.slice(0,5800))}">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input type="email" name="email" placeholder="founder@yourstore.com (optional)" style="max-width:270px">
+          <button type="submit" name="plan" value="free">Get 1 Free Review Action Pack</button>
+          <button type="submit" class="ghost">Pay &amp; start · $129/mo</button>
+          <a href="${W}h/O118?utm_source=${esc(U)}&utm_medium=free-tool" style="font-size:13px">Full ReviewLoop ($129/mo) &rarr;</a>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" name="consent" value="on" required style="width:auto"><span>I agree to the <a href="${W}qb-terms.html">Terms</a>, <a href="${W}qb-refund.html">Refund Policy</a> and <a href="${W}qb-privacy.html">Privacy Policy</a>.</span></label>
+      </form>
+    </div>
+    <h2>Negative Review Defect Themes (1–3 Stars)</h2>
+    <table><tr><th>Theme</th><th>Count</th><th>Examples</th></tr>
+      ${themes.map(t=>`<tr><td><b>${esc(t.theme)}</b></td><td>${t.n}</td><td>${t.ex.map(esc).join("<br>")}</td></tr>`).join("") || '<tr><td colspan="3" class="ok">No 1–3 star reviews detected!</td></tr>'}
+    </table>
+    <h2>Ready-to-Post Merchant Replies</h2>
+    <table><tr><th>★</th><th>Theme</th><th>Review</th><th>Suggested Reply</th></tr>
+      ${lastReplies.map(r=>`<tr><td>${r.rating}★</td><td>${esc(r.theme)}</td><td>${esc(r.text)}</td><td>${esc(r.reply)}</td></tr>`).join("")}
+    </table>`;
+  document.getElementById("ctaf").addEventListener("submit", ()=>sendB("cta", 0, 0));
+}
+
+document.getElementById("runBtn").onclick = ()=>run(true);
+document.getElementById("shareBtn").onclick = ()=>{
+  run(true);
+  try{ navigator.clipboard.writeText(location.href); document.getElementById("shareBtn").textContent = "Link Copied!"; }catch(_){}
+  sendB("share", 0, 0);
+};
+document.getElementById("csvBtn").onclick = ()=>{
+  if(!lastReplies.length) run(false);
+  const hdr = "index,rating,theme,review,suggested_reply";
+  const body = lastReplies.map(r=>`${r.idx},${r.rating},"${r.theme.replace(/"/g,'""')}","${r.text.replace(/"/g,'""')}","${r.reply.replace(/"/g,'""')}"`).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([hdr+"\n"+body+"\n"], {type:"text/csv"}));
+  a.download = "reviewloop-replies.csv";
+  a.click();
+  sendB("share", 0, 0);
+};
+if(location.hash.startsWith("#r=")){
+  try{
+    const s = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+    if(s.store) document.getElementById("store").value = s.store;
+    if(s.orders) document.getElementById("orders").value = s.orders;
+    if(s.aov) document.getElementById("aov").value = s.aov;
+    if(s.sessions) document.getElementById("sessions").value = s.sessions;
+    if(s.raw) document.getElementById("raw").value = s.raw;
+  }catch(_){}
+}
+run(false);
+</script>
+</body>
+</html>

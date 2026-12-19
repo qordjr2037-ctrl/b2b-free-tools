@@ -1,0 +1,17 @@
+{
+  "name": "product-review-audit-mcp",
+  "version": "1.0.0",
+  "description": "Offline Shopify & e-commerce product review sentiment auditor, verified-buyer reply drafter, and review conversion-lift ROI MCP server.",
+  "main": "index.js",
+  "bin": {
+    "product-review-audit-mcp": "index.js"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools",
+    "directory": "mcp-product-review-audit"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/product-review-roi-auditor/",
+  "keywords": ["mcp", "shopify", "product-reviews", "ecommerce", "trustpilot", "review-replies", "conversion-rate"]
+}

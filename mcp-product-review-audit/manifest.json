@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "product-review-audit-mcp",
+  "display_name": "Shopify & E-commerce Product Review Auditor & Reply Drafter MCP",
+  "version": "1.0.0",
+  "description": "Audit product review sentiment, negative themes, verified-buyer gaps, draft on-brand review replies, and estimate conversion-lift ROI offline.",
+  "author": {
+    "name": "ReviewLoop",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/product-review-roi-auditor/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/index.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_product_reviews",
+      "description": "Group e-commerce product reviews by rating, sentiment, verified-purchase ratio, and top negative defect themes (sizing, shipping, quality, packaging, support)."
+    },
+    {
+      "name": "draft_review_replies",
+      "description": "Generate policy-safe, on-brand merchant replies for 1-3 star and 4-5 star product reviews with refund/exchange next steps."
+    },
+    {
+      "name": "calculate_review_conversion_roi",
+      "description": "Estimate monthly incremental revenue from raising review volume, verified-buyer coverage, and post-delivery invite response rate."
+    }
+  ]
+}
