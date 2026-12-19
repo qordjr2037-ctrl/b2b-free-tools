@@ -27,7 +27,7 @@
 PRO-88412 | XPO LTL | Linehaul $1,420 | FSC $468 (33%) (DUPLICATE BILLING)</textarea>
 <p style="margin:6px 0">Contract rate sheet / caps:</p>
 <textarea name="rates" style="min-height:65px">Contract Linehaul: $1,250 | FSC Cap: 26% | Approved Accessorials: none without BOL signature</textarea>
-<p style="margin:8px 0"><input type="email" name="email" placeholder="ap-team@company.com (optional)" maxlength="600" style="width:280px"></p>
+<p style="margin:8px 0"><details style="margin:4px 0"><summary style="cursor:pointer;font-size:12px;color:#475569">Optional: email me a copy</summary><input type="email" name="email" placeholder="ap-team@company.com (optional)" maxlength="600" style="width:280px"></details></p>
 <label style="display:flex;gap:8px;margin:8px 0;font-size:13px"><input type="checkbox" name="consent" value="on" checked required><span>I agree to the <a href="https://4eok.185.8.106.224.sslip.io/qb-terms.html">Terms</a>, <a href="https://4eok.185.8.106.224.sslip.io/qb-refund.html">Refund Policy</a> and <a href="https://4eok.185.8.106.224.sslip.io/qb-privacy.html">Privacy Policy</a>. Output is AI-generated, not professional advice.</span></label>
 <button type="submit" name="plan" value="free">Get Free 5s Overcharge &amp; Dispute Report</button>
 <button type="submit" name="plan" value="paid" class="paid">Start FreightAudit Pro ($1,490/mo)</button>
@@ -40,4 +40,65 @@ document.getElementById('calcBtn').onclick=function(){calc(false)};document.getE
 <footer>Freight Invoice Audit (N113F) — Pre-payment carrier audit &amp; dispute automation.</footer>
 <script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:(document.referrer+(location.search?" "+location.search:"")).slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")h()})})();</script>
 <script>(function(){var ua=navigator.userAgent||'';var isBot=/\bEdge\/1[2-8]\./i.test(ua)||navigator.webdriver===true;document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.action||f.action.indexOf('/order')===-1)return;if(isBot){e.preventDefault();e.stopImmediatePropagation();return false;}},true);})();</script>
+
+<!-- b2b-1tap-sticky-r47 -->
+<style id="b2bStickyCss">
+body{padding-bottom:76px!important}
+#b2bStickyBar{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-top:1px solid #334155;padding:10px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 18px rgba(0,0,0,.28)}
+#b2bStickyBar button{font:600 13px/1.2 system-ui,-apple-system,sans-serif;border:0;border-radius:8px;padding:10px 13px;cursor:pointer;white-space:nowrap}
+#b2bStickyAudit{background:#1e293b;color:#f8fafc;border:1px solid #475569!important}
+#b2bStickyFree{background:#16a34a;color:#fff;font-weight:700!important}
+#b2bStickyShare{background:#334155;color:#e2e8f0}
+@media(max-width:520px){#b2bStickyBar{padding:8px 8px;gap:6px}#b2bStickyBar button{font-size:12px;padding:9px 10px;flex:1 1 auto}}
+</style>
+<div id="b2bStickyBar" role="region" aria-label="Quick actions">
+  <button type="button" id="b2bStickyAudit">&#9889; 1-Tap Check</button>
+  <button type="button" id="b2bStickyFree">Get Free 60s Report &rarr;</button>
+  <button type="button" id="b2bStickyShare">&#128279; Share</button>
+</div>
+<script id="b2bStickyJs">
+(function(){
+  var isEdgeSpoof = /Edge\/1[2-8]\./i.test(navigator.userAgent || "") || navigator.webdriver === true;
+  function sendCta(){
+    try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:"cta",d:0,a:1,r:(location.search||document.referrer).slice(0,200)}));}catch(_e){}
+  }
+  function pick(sel){
+    if (!sel) return null;
+    var parts = sel.split(",");
+    for (var i = 0; i < parts.length; i++){
+      var el = document.querySelector(parts[i].trim());
+      if (el) return el;
+    }
+    return null;
+  }
+  var bAudit = document.getElementById("b2bStickyAudit");
+  var bFree = document.getElementById("b2bStickyFree");
+  var bShare = document.getElementById("b2bStickyShare");
+  if (bAudit) bAudit.addEventListener("click", function(ev){
+    if (!ev.isTrusted || isEdgeSpoof) return;
+    var t = pick("#go,#run,#runBtn,button[onclick*='run'],button[onclick*='calc']");
+    if (t) { t.click(); t.scrollIntoView({behavior:"smooth", block:"center"}); }
+    else window.scrollTo({top:0, behavior:"smooth"});
+  });
+  if (bFree) bFree.addEventListener("click", function(ev){
+    if (!ev.isTrusted || isEdgeSpoof) return;
+    sendCta();
+    var freeBtn = document.querySelector('form[action*="/order"] button[name="plan"][value="free"], form[action*="/order"] button[type="submit"]');
+    if (freeBtn) {
+      freeBtn.scrollIntoView({behavior:"smooth", block:"center"});
+      freeBtn.click();
+    } else {
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+  });
+  if (bShare) bShare.addEventListener("click", function(ev){
+    if (!ev.isTrusted || isEdgeSpoof) return;
+    var url = location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){ bShare.textContent = "Copied!"; setTimeout(function(){ bShare.textContent = "Share"; }, 1800); }).catch(function(){});
+    }
+  });
+})();
+</script>
+
 </body></html>

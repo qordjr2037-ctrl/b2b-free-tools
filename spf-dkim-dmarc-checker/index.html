@@ -27,10 +27,21 @@ body{padding-bottom:76px!important}
 </div>
 <script id="b2bStickyJs">
 (function(){
-  var isEdgeSpoof = /Edge\/1[2-8]\./i.test(navigator.userAgent || "");
+  var isEdgeSpoof = /Edge\/1[2-8]\./i.test(navigator.userAgent || "") || navigator.webdriver === true;
+  ["pointerdown","touchstart","keydown","click"].forEach(function(evtName){
+    document.addEventListener(evtName, function(ev){
+      if (ev && ev.isTrusted && !isEdgeSpoof) window._b2bTapTrustedTs = Date.now();
+    }, true);
+  });
+  function isAllowedTap(ev){
+    return !isEdgeSpoof && ((ev && ev.isTrusted) || (Date.now() - (window._b2bTapTrustedTs || 0) < 2000));
+  }
   document.addEventListener("submit", function(ev){
     if (isEdgeSpoof) { ev.preventDefault(); ev.stopImmediatePropagation(); return false; }
   }, true);
+  function sendCta(){
+    try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:"cta",d:0,a:1,r:(location.search||document.referrer).slice(0,200)}));}catch(_e){}
+  }
   function pick(sel){
     if (!sel) return null;
     var parts = sel.split(",");
@@ -46,13 +57,16 @@ body{padding-bottom:76px!important}
   var bFree = document.getElementById("b2bStickyFree");
   var bShare = document.getElementById("b2bStickyShare");
   if (bAudit) bAudit.addEventListener("click", function(ev){
-    if (!ev.isTrusted || isEdgeSpoof) return;
+    if (!isAllowedTap(ev)) return;
+    window._b2bTapTrustedTs = Date.now();
     var t = pick(auditSel);
     if (t) { t.click(); t.scrollIntoView({behavior:"smooth", block:"center"}); }
     else window.scrollTo({top:0, behavior:"smooth"});
   });
   if (bFree) bFree.addEventListener("click", function(ev){
-    if (!ev.isTrusted || isEdgeSpoof) return;
+    if (!isAllowedTap(ev)) return;
+    window._b2bTapTrustedTs = Date.now();
+    sendCta();
     var freeBtn = document.querySelector('form[action*="/order"] button[name="plan"][value="free"], form[action*="/order"] button[type="submit"]');
     if (!freeBtn) {
       var t = pick(auditSel);
@@ -67,7 +81,8 @@ body{padding-bottom:76px!important}
     }
   });
   if (bShare) bShare.addEventListener("click", function(ev){
-    if (!ev.isTrusted || isEdgeSpoof) return;
+    if (!isAllowedTap(ev)) return;
+    window._b2bTapTrustedTs = Date.now();
     var s = pick(shareSel);
     if (s) { s.click(); bShare.textContent = "Copied #r= Link!"; setTimeout(function(){ bShare.textContent = "Share #r="; }, 1800); return; }
     var url = location.href.indexOf("#r=") >= 0 ? location.href : (location.href.split("#")[0] + "#r=1");

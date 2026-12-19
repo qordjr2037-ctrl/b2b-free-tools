@@ -27,7 +27,7 @@
 </div>
 </div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px">
-<input type="email" name="email" placeholder="Work email (optional — report opens instantly in browser)" style="flex:1;min-width:220px">
+<details style="margin:4px 0"><summary style="cursor:pointer;font-size:12px;color:#475569">Optional: email me a copy</summary><input type="email" name="email" placeholder="Work email (optional — report opens instantly in browser)" style="flex:1;min-width:220px"></details>
 <label style="font-size:13px;display:flex;gap:6px;align-items:center"><input type="checkbox" name="consent" value="on" checked required> Agree to Terms &amp; Privacy (AI-generated audit)</label>
 </div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
@@ -103,6 +103,17 @@ body{padding-bottom:76px!important}
 <script id="b2bStickyJs">
 (function(){
   var isEdgeSpoof = /Edge\/1[2-8]\./i.test(navigator.userAgent || "") || navigator.webdriver === true;
+  ["pointerdown","touchstart","keydown","click"].forEach(function(evtName){
+    document.addEventListener(evtName, function(ev){
+      if (ev && ev.isTrusted && !isEdgeSpoof) window._b2bTapTrustedTs = Date.now();
+    }, true);
+  });
+  function isAllowedTap(ev){
+    return !isEdgeSpoof && ((ev && ev.isTrusted) || (Date.now() - (window._b2bTapTrustedTs || 0) < 2000));
+  }
+  document.addEventListener("submit", function(ev){
+    if (isEdgeSpoof) { ev.preventDefault(); ev.stopImmediatePropagation(); return false; }
+  }, true);
   function sendCta(){
     try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:"cta",d:0,a:1,r:(location.search||document.referrer).slice(0,200)}));}catch(_e){}
   }
@@ -121,24 +132,32 @@ body{padding-bottom:76px!important}
   var bFree = document.getElementById("b2bStickyFree");
   var bShare = document.getElementById("b2bStickyShare");
   if (bAudit) bAudit.addEventListener("click", function(ev){
-    if (!ev.isTrusted || isEdgeSpoof) return;
+    if (!isAllowedTap(ev)) return;
+    window._b2bTapTrustedTs = Date.now();
     var t = pick(auditSel);
     if (t) { t.click(); t.scrollIntoView({behavior:"smooth", block:"center"}); }
     else window.scrollTo({top:0, behavior:"smooth"});
   });
   if (bFree) bFree.addEventListener("click", function(ev){
-    if (!ev.isTrusted || isEdgeSpoof) return;
+    if (!isAllowedTap(ev)) return;
+    window._b2bTapTrustedTs = Date.now();
     sendCta();
     var freeBtn = document.querySelector('form[action*="/order"] button[name="plan"][value="free"], form[action*="/order"] button[type="submit"]');
-    if (freeBtn) {
+    if (!freeBtn) {
+      var t = pick(auditSel);
+      if (t) t.click();
+      setTimeout(function(){
+        var fb = document.querySelector('form[action*="/order"] button[name="plan"][value="free"], form[action*="/order"] button[type="submit"]');
+        if (fb) { fb.scrollIntoView({behavior:"smooth", block:"center"}); fb.click(); }
+      }, 250);
+    } else {
       freeBtn.scrollIntoView({behavior:"smooth", block:"center"});
       freeBtn.click();
-    } else {
-      window.scrollTo({top:0, behavior:"smooth"});
     }
   });
   if (bShare) bShare.addEventListener("click", function(ev){
-    if (!ev.isTrusted || isEdgeSpoof) return;
+    if (!isAllowedTap(ev)) return;
+    window._b2bTapTrustedTs = Date.now();
     var s = pick(shareSel);
     if (s) { s.click(); bShare.textContent = "Copied #r= Link!"; setTimeout(function(){ bShare.textContent = "Share #r="; }, 1800); return; }
     var url = location.href.indexOf("#r=") >= 0 ? location.href : (location.href.split("#")[0] + "#r=1");
