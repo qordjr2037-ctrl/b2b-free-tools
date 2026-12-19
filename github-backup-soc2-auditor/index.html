@@ -105,16 +105,16 @@ footer{font-size:13px;color:#64748b;margin-top:24px}footer a{color:#1d4ed8}
   <form id="orderForm" method="post" action="https://4eok.185.8.106.224.sslip.io/h/L105/order">
     <input type="hidden" name="lang" value="en">
     <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-    <div class="grid">
-      <div><label for="fOrg">GitHub org name and approx. repo count *</label><input id="fOrg" name="org" type="text" value="acme-saas (48 repos)" required maxlength="600" placeholder="acme-saas (48 repos)"></div>
-      <div><label for="fEmail">Work email for delivery notice (optional)</label><input id="fEmail" name="email" type="email" maxlength="600" placeholder="security@company.com"></div>
-    </div>
-    <div style="margin-top:10px"><label for="fNeeds">Compliance goal and storage (S3/R2) (optional)</label><textarea id="fNeeds" name="needs" maxlength="6000"></textarea></div>
-    <label class="consent"><input type="checkbox" name="consent" value="on" checked required><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and is not professional legal advice.</span></label>
-    <div class="btn-row">
-      <button class="btn" type="submit" name="plan" value="free" style="background:#16a34a">Get Free 60s SOC 2 Backup Report</button>
+    <div><label for="fOrg">GitHub org name and approx. repo count *</label><input id="fOrg" name="org" type="text" value="acme-saas (48 repos)" required maxlength="600" placeholder="acme-saas (48 repos)"></div>
+    <div class="btn-row" style="margin:10px 0 6px">
+      <button class="btn" type="submit" name="plan" value="free" style="background:#16a34a;color:#fff;font-weight:700;flex:1;min-width:220px">&#9889; 1-Tap Free 60s SOC 2 Backup Report (No Email)</button>
       <button class="btn sec" type="submit">Pay &amp; start · US$ 100 / month</button>
     </div>
+    <details style="margin:6px 0"><summary style="cursor:pointer;font-size:12px;color:#475569">Optional: email copy &amp; compliance notes (not required)</summary>
+      <label for="fEmail" style="margin-top:6px">Work email for delivery notice (optional)</label><input id="fEmail" name="email" type="email" maxlength="600" placeholder="security@company.com">
+      <div style="margin-top:8px"><label for="fNeeds">Compliance goal and storage (S3/R2) (optional)</label><textarea id="fNeeds" name="needs" maxlength="6000"></textarea></div>
+    </details>
+    <label class="consent"><input type="checkbox" name="consent" value="on" checked required><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and is not professional legal advice.</span></label>
   </form>
 </section>
 
