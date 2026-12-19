@@ -149,7 +149,7 @@ GASKET-09,200,85,78,4016.99</textarea>
   }
 
   document.getElementById("runBtn").addEventListener("click",function(){audit();s("run-ci-pl");});
-  document.getElementById("ctaForm").addEventListener("submit",function(){s("cta");});
+  (document.getElementById("ctaForm")||{addEventListener:function(){}}).addEventListener("submit",function(){s("cta");});
   document.getElementById("shareBtn").addEventListener("click",function(){
     var state=btoa(unescape(encodeURIComponent(JSON.stringify({
       ci:document.getElementById("ci").value,

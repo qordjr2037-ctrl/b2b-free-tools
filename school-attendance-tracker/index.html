@@ -100,7 +100,7 @@ function sendB(e, a) {
 sendB("load", false);
 ["pointerdown", "keydown"].forEach(ev => window.addEventListener(ev, () => { if (!acted) { acted = true; sendB("act", true); } }, { once: true, passive: true }));
 window.addEventListener("pagehide", () => sendB("hide", acted)); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") sendB("hide", acted); });
-document.getElementById("ctaBtn").addEventListener("click", () => sendB("cta", true));
+(document.getElementById("ctaBtn")||{addEventListener:function(){}}).addEventListener("click", () => sendB("cta", true));
 
 function runAudit(userClick) {
   const school = document.getElementById("school").value.trim() || "Oakridge Academy";

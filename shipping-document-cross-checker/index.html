@@ -231,7 +231,7 @@ footer{margin-top:32px;font-size:13.5px;color:#5b6575}
   document.getElementById("btnSample").onclick=function(){loadSample(false);};
   document.getElementById("btnRun").onclick=function(){runAudit(false);};
   if(!/#r=/.test(location.hash)&&!document.getElementById("ci").value.trim()){loadSample(true);}
-  document.getElementById("btnOrder").onclick=function(){ beacon("cta"); };
+  (document.getElementById("btnOrder")||{}).onclick=function(){ beacon("cta"); };
   document.getElementById("btnShare").onclick=function(){
     var payload=btoa(unescape(encodeURIComponent(JSON.stringify({ci:document.getElementById("ci").value,pl:document.getElementById("pl").value,bl:document.getElementById("bl").value}))));
     var url=location.origin+location.pathname+"#r="+payload;

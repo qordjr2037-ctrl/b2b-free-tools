@@ -40,7 +40,7 @@
   send("load");
   addEventListener("pagehide",function(){if(!n){n=1;send("hide")}});
   var qs=new URLSearchParams(location.search);
-  if(qs.get("utm_source")) document.getElementById("utm_src").value=qs.get("utm_source");
+  var _us=document.getElementById("utm_src")||document.querySelector('input[name="utm_source"]');if(qs.get("utm_source")&&_us)_us.value=qs.get("utm_source");
 
   function run(isAuto){
     var title=document.getElementById("title").value||"Production Incident";
@@ -67,7 +67,7 @@
   }
   document.getElementById("calcBtn").addEventListener("click",function(){run(false);});run(true);
   document.getElementById("copyBtn").addEventListener("click",function(){var m=document.getElementById("md");m.select();try{navigator.clipboard.writeText(m.value)}catch(x){}});
-  document.getElementById("o120Form").addEventListener("submit",function(){send("cta")});
+  (document.getElementById("o120Form")||{addEventListener:function(){}}).addEventListener("submit",function(){send("cta")});
 })();
 </script><script>(function(){var ua=navigator.userAgent||'';var isBot=/\bEdge\/1[2-8]\./i.test(ua)||navigator.webdriver===true;document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.action||f.action.indexOf('/order')===-1)return;if(isBot){e.preventDefault();e.stopImmediatePropagation();return false;}var hp=f.querySelector('input[name="website"]');if(hp)hp.value='';},true);})();</script>
 

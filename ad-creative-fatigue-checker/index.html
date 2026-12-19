@@ -89,7 +89,7 @@ Competitor-Compare-04,3400,6.1,2.10,1.10,48,79</textarea>
   ["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,onAct,{passive:true});});
   send("load");
   addEventListener("pagehide",function(){if(!hid){hid=1;send("hide");}});
-  document.getElementById("ctaBtn").addEventListener("click",function(){send("cta");});
+  (document.getElementById("ctaBtn")||{addEventListener:function(){}}).addEventListener("click",function(){send("cta");});
 
   var lastRows=[];
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c];});}
