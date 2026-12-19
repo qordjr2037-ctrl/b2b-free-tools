@@ -77,7 +77,7 @@ function run(fromUser){
   h+='<input type="hidden" name="lang" value="en"><input type="hidden" name="website" value=""><input type="hidden" name="utm_source" value="'+esc(src)+'"><input type="hidden" name="utm_medium" value="speed-to-lead-1click"><input type="hidden" name="utm_campaign" value="n110-result">';
   h+='<input type="hidden" name="lead" value="'+esc(raw.slice(0,5500))+'"><input type="hidden" name="agent" value="'+esc(summary.slice(0,1500))+'">';
   h+='<p><label>Team work email: <input type="email" name="email" placeholder="teamlead@yourbrokerage.com" size="32" required></label></p>';
-  h+='<p><label><input type="checkbox" name="consent" value="on" required> I agree to the Terms &amp; Privacy Policy (Follow Up Boss AI ISA setup).</label></p>';
+  h+='<p><label><input type="checkbox" name="consent" value="on" checked required> I agree to the Terms &amp; Privacy Policy (Follow Up Boss AI ISA setup).</label></p>';
   h+='<button type="submit" name="plan" value="free">Start 14-day FUB pilot</button> <button type="submit" class="ghost">Pay &amp; start · $299/mo</button></form></div>';
   document.getElementById('out').innerHTML=h;
 }

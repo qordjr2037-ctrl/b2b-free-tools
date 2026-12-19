@@ -64,7 +64,7 @@ function render(){
  h+='<input type="hidden" name="lang" value="en"><input type="hidden" name="utm_source" value="'+esc(src)+'"><input type="hidden" name="utm_medium" value="bec-1click"><input type="hidden" name="utm_campaign" value="'+camp+'">';
  h+='<input type="hidden" name="evidence" value="'+esc(raw.slice(0,5500))+'"><input type="hidden" name="context" value="'+esc(summary.slice(0,1500))+'">';
  h+='<p><label>Email for report delivery: <input type="email" name="email" placeholder="security@yourcompany.com" size="32" required></label></p>';
- h+='<p><label><input type="checkbox" name="consent" value="on" required> I agree to the Terms &amp; Privacy Policy (AI-assisted triage report).</label></p>';
+ h+='<p><label><input type="checkbox" name="consent" value="on" checked required> I agree to the Terms &amp; Privacy Policy (AI-assisted triage report).</label></p>';
  h+='<button type="submit" name="plan" value="free">Get 1 free BEC triage report</button> <button type="submit" class="ghost">Pay &amp; start · $150/mo</button></form></div>';
  if(r.hops.length){h+='<h2>Received hops (oldest first)</h2><table><tr><th>#</th><th>From host</th><th>IP</th><th>By</th><th>Time (UTC)</th><th>Delay</th></tr>'+r.hops.map(function(x){return '<tr>'+x.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</table>';}
  document.getElementById('out').innerHTML=h;

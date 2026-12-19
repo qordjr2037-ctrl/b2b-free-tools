@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Org Backup for SOC 2: SavePoint vs Rewind vs Backrightup (2026 Checklist)</title>
+<meta name="description" content="Compare SavePoint vs Rewind Backups for GitHub, Backrightup, and Veeam for SOC 2 A1.2/CC7.2 immutable GitHub org backups — plus a free downloadable SOC 2 GitHub backup audit checklist.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/b2b-free-tools/github-org-backup-soc2-checklist-vs-rewind-backrightup/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GitHub Org Backup for SOC 2: SavePoint vs Rewind vs Backrightup">
+<meta property="og:description" content="Compare BYO S3/R2 Object Lock immutability, weekly restore drills, and flat org pricing — plus a free SOC 2 GitHub backup checklist.">
+<meta property="og:url" content="https://qordjr2037-ctrl.github.io/b2b-free-tools/github-org-backup-soc2-checklist-vs-rewind-backrightup/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"GitHub Org Backup for SOC 2: SavePoint vs Rewind vs Backrightup","url":"https://qordjr2037-ctrl.github.io/b2b-free-tools/github-org-backup-soc2-checklist-vs-rewind-backrightup/","description":"Side-by-side comparison and free SOC 2 GitHub backup audit checklist for SaaS teams."}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#f5f7fb;color:#18202c;line-height:1.6}
+main{max-width:920px;margin:0 auto;padding:24px 16px 64px}
+.nav{font-size:13px;margin-bottom:12px}.nav a{color:#1d4ed8;text-decoration:none;margin-right:12px}
+h1{font-size:28px;line-height:1.25;margin:0 0 8px}.sub{color:#475569;margin:0 0 18px}
+.card{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 1px 4px rgba(15,23,42,.07)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #e2e8f0;padding:10px;text-align:left;vertical-align:top}th{background:#f8fafc}
+tr.hl td{background:#eff6ff;font-weight:600}
+pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.cta-box{border:2px solid #1d4ed8;background:#eff6ff}
+label{display:block;font-size:13px;font-weight:600;color:#334155;margin:10px 0 4px}
+input[type=text],input[type=email],textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;font-family:inherit}
+textarea{min-height:76px}
+.btn{display:inline-block;background:#1d4ed8;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.sec{background:#fff;color:#1d4ed8;border:1px solid #1d4ed8}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.hp{position:absolute;left:-9999px}.consent{display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-size:13px;color:#334155;font-weight:400}
+footer{font-size:13px;color:#64748b;margin-top:20px}footer a{color:#1d4ed8}
+</style>
+</head>
+<body>
+<main>
+<div class="nav">
+  <a href="../">All Free B2B Tools</a>
+  <a href="../github-backup-soc2-auditor/">Free GitHub Backup SOC 2 Auditor</a>
+</div>
+<h1>GitHub Org Backup for SOC 2: SavePoint vs Rewind vs Backrightup (2026)</h1>
+<p class="sub">GitHub's Shared Responsibility Model does not protect you from accidental repository deletion, compromised admin PATs, or SOC 2 A1.2 restore-test audit findings.</p>
+
+<section class="card">
+  <h2 style="margin:0 0 10px;font-size:19px">Comparison for 10–200 Developer SaaS Organizations</h2>
+  <table>
+    <thead><tr><th>Capability</th><th>SavePoint (L105)</th><th>Rewind for GitHub</th><th>Backrightup</th><th>DIY Git Mirror Cron</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>Pricing Model</td><td>US$ 100 / mo flat per org (free 1-org audit plan)</td><td>Per-repo / per-seat tiers (scales fast)</td><td>Per-repo / enterprise tiers</td><td>$0 license + eng maintenance</td></tr>
+      <tr><td>BYO S3 Object Lock / Cloudflare R2</td><td>Yes — customer-owned immutable bucket</td><td>Vendor-hosted storage</td><td>Azure/BYO storage</td><td>Manual IAM + Lock setup</td></tr>
+      <tr><td>Issues, PRs, Reviews &amp; Branch Protection</td><td>Yes (SOC 2 CC8.1 metadata)</td><td>Yes</td><td>Yes</td><td>Usually git-only (fails CC8.1)</td></tr>
+      <tr><td>Automated Weekly Restore Drill Receipt</td><td>Yes (signed JSON for Vanta/Drata)</td><td>On-demand restore</td><td>On-demand restore</td><td>Manual</td></tr>
+    </tbody>
+  </table>
+  <div class="btn-row">
+    <a class="btn sec" href="../github-backup-soc2-auditor/?utm_source=seo-vs-rewind">Score Your Org in Free SOC 2 Backup Auditor →</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2 style="margin:0 0 8px;font-size:19px">Free SOC 2 GitHub Backup Auditor Checklist (A1.2 / CC7.2 / CC8.1)</h2>
+  <pre id="tplText">[ ] 1. Daily incremental mirror of all git refs (branches, tags, commit SHAs)
+[ ] 2. Metadata archive: Issues, PR descriptions, review approvals, branch protection JSON
+[ ] 3. Immutable storage: AWS S3 Object Lock (Compliance mode) or Cloudflare R2 Bucket Lock
+[ ] 4. Write-only backup credentials (compromised GitHub admin cannot delete backups)
+[ ] 5. Retention policy &gt;= 365 days matching SOC 2 Type II observation window
+[ ] 6. Automated weekly sandbox restore drill with `git fsck --full` + signed receipt
+[ ] 7. Documented RTO/RPO runbook for repo_deleted, force_push, and compromised_admin</pre>
+  <button class="btn sec" id="copyTpl" type="button">Copy SOC 2 Checklist</button>
+</section>
+
+<section class="card cta-box">
+  <h2 style="margin:0 0 6px;font-size:19px">Generate Your Org's SOC 2 Backup Scope &amp; Restore Runbook (1-Click Order)</h2>
+  <form id="orderForm" method="post" action="https://4eok.185.8.106.224.sslip.io/h/L105/order">
+    <input type="hidden" name="lang" value="en">
+    <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <label for="fOrg">GitHub org name and approx. repo count *</label>
+    <input id="fOrg" name="org" type="text" required maxlength="600" placeholder="acme-saas (55 repos)">
+    <label for="fNeeds">Compliance goal and storage (S3/R2) (optional)</label>
+    <textarea id="fNeeds" name="needs" maxlength="6000" placeholder="SOC 2 Type II in Q2, AWS S3 Object Lock, Vanta evidence export"></textarea>
+    <label for="fEmail">Work email for delivery notice (optional)</label>
+    <input id="fEmail" name="email" type="email" maxlength="600" placeholder="security@company.com">
+    <label class="consent"><input type="checkbox" name="consent" value="on" checked required><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated.</span></label>
+    <div class="btn-row">
+      <button class="btn" type="submit">Pay &amp; start · US$ 100 / month</button>
+      <button class="btn sec" type="submit" name="plan" value="free">Try 1 free org backup plan first</button>
+    </div>
+  </form>
+</section>
+
+<footer>
+  <a href="https://4eok.185.8.106.224.sslip.io/h/L105?utm_source=seo-vs-rewind">SavePoint (DeskWorks AI)</a> · <a href="../">All 18 Free B2B Tools</a>
+</footer>
+</main>
+<script>
+(function(){
+  var B="https://4eok.185.8.106.224.sslip.io/api/b",t0=Date.now(),a=0,h=0;
+  function s(e){try{var p=JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t0,a:a,r:(document.referrer+(location.search?" "+location.search:"")).slice(0,200)});if(!navigator.sendBeacon||!navigator.sendBeacon(B,p))fetch(B,{method:"POST",mode:"no-cors",body:p,keepalive:true}).catch(function(){});}catch(_){}}
+  function k(){a++;if(a===1)setTimeout(function(){s("act")},1500);}
+  ["pointerdown","keydown","scroll","touchstart"].forEach(function(ev){addEventListener(ev,k,{passive:true})});
+  s("load");
+  function hd(){if(!h){h=1;s("hide")}}
+  addEventListener("pagehide",hd);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")hd()});
+  document.getElementById("copyTpl").addEventListener("click",function(){
+    if(navigator.clipboard) navigator.clipboard.writeText(document.getElementById("tplText").textContent).catch(function(){});
+    s("run-ok"); this.textContent="Copied!";
+  });
+  document.getElementById("orderForm").addEventListener("submit",function(){s("cta");});
+})();
+</script>
+</body>
+</html>

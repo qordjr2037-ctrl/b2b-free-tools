@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "github-backup-soc2-mcp",
+  "display_name": "GitHub Org Backup & SOC 2 Restore Auditor MCP",
+  "version": "1.0.0",
+  "description": "Audit GitHub org backup scope for SOC 2 (A1.2/CC7.2), estimate immutable S3/R2 storage costs, and generate weekly restore-test runbooks offline.",
+  "author": {
+    "name": "SavePoint",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/github-backup-soc2-auditor/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/index.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_github_backup_scope",
+      "description": "Audit a GitHub organization backup scope for SOC 2 (CC7.2/A1.2), compute coverage score, identify missing metadata/immutability gaps, and estimate S3/Cloudflare R2 storage costs."
+    },
+    {
+      "name": "generate_restore_runbook",
+      "description": "Generate a step-by-step GitHub org restore and weekly verification runbook tailored to a specific disaster scenario and RTO/RPO target."
+    },
+    {
+      "name": "map_soc2_backup_evidence",
+      "description": "Map GitHub backup and restore controls to SOC 2 Trust Services Criteria (A1.2, CC7.2, CC6.1, CC9.1) with auditor-ready evidence artifacts."
+    }
+  ]
+}

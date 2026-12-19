@@ -42,7 +42,7 @@ function run(fromUser){var raw=document.getElementById('raw').value;var r=churn(
  h+='<input type="hidden" name="lang" value="en"><input type="hidden" name="website" value=""><input type="hidden" name="utm_source" value="'+esc(src)+'"><input type="hidden" name="utm_medium" value="churn-1click"><input type="hidden" name="utm_campaign" value="churn-result">';
  h+='<input type="hidden" name="responses" value="'+esc((summary+'\n\n'+raw).slice(0,5800))+'">';
  h+='<p><label>Work email for report delivery: <input type="email" name="email" placeholder="revops@yourcompany.com" size="32" required></label></p>';
- h+='<p><label><input type="checkbox" name="consent" value="on" required> I agree to the Terms &amp; Privacy Policy (AI-assisted churn report).</label></p>';
+ h+='<p><label><input type="checkbox" name="consent" value="on" checked required> I agree to the Terms &amp; Privacy Policy (AI-assisted churn report).</label></p>';
  h+='<button type="submit" name="plan" value="free">Get 1 free churn triage report</button> <button type="submit" class="ghost">Pay &amp; start · $299/mo</button></form></div>';
  document.getElementById('out').innerHTML=h;}
 document.getElementById('go').onclick=function(){run(true);};

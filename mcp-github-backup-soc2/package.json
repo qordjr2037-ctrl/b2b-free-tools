@@ -1,0 +1,11 @@
+{
+  "name": "github-backup-soc2-mcp",
+  "version": "1.0.0",
+  "description": "Offline GitHub organization backup scope auditor, SOC 2 evidence mapper & restore runbook generator MCP server.",
+  "main": "index.js",
+  "bin": {
+    "github-backup-soc2-mcp": "index.js"
+  },
+  "license": "MIT",
+  "keywords": ["mcp", "github-backup", "soc2", "disaster-recovery", "s3-object-lock", "devsecops"]
+}

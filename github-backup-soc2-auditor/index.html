@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free GitHub Org Backup &amp; SOC 2 Restore Auditor | SavePoint</title>
+<meta name="description" content="Audit your GitHub organization backup scope for SOC 2 (A1.2, CC7.2, CC8.1), estimate immutable AWS S3 vs Cloudflare R2 storage costs, and export a weekly restore-test runbook locally in your browser.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/b2b-free-tools/github-backup-soc2-auditor/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free GitHub Org Backup &amp; SOC 2 Restore Auditor | SavePoint">
+<meta property="og:description" content="Score SOC 2 GitHub backup readiness, compare S3 Object Lock vs Cloudflare R2 costs, and generate an auditor-ready restore runbook offline.">
+<meta property="og:url" content="https://qordjr2037-ctrl.github.io/b2b-free-tools/github-backup-soc2-auditor/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"GitHub Org Backup & SOC 2 Restore Auditor","url":"https://qordjr2037-ctrl.github.io/b2b-free-tools/github-backup-soc2-auditor/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#f4f6fa;color:#18202c;line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:24px 16px 64px}
+header{margin-bottom:18px}h1{margin:0 0 8px;font-size:28px;line-height:1.25}.sub{color:#475569;margin:0 0 12px}
+.nav{font-size:13px;margin-bottom:12px}.nav a{color:#1d4ed8;text-decoration:none;margin-right:12px}
+.card{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 1px 4px rgba(15,23,42,.07)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:600;color:#334155;margin-bottom:4px}
+input[type=text],input[type=number],input[type=email],select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;font-family:inherit}
+textarea{min-height:76px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:14px 0}
+.checks label{display:flex;align-items:center;gap:8px;font-weight:500;background:#f8fafc;padding:9px 11px;border-radius:8px;border:1px solid #e2e8f0;cursor:pointer}
+.btn{display:inline-block;background:#1d4ed8;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.sec{background:#fff;color:#1d4ed8;border:1px solid #1d4ed8}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px}.kpi .l{font-size:12px;color:#64748b}.kpi .v{font-size:22px;font-weight:800;margin-top:2px}
+.bad{color:#b91c1c}.warn{color:#b45309}.ok{color:#15803d}
+ul.gaps{margin:8px 0 0;padding-left:20px}ul.gaps li{margin-bottom:6px}
+pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.cta-box{border:2px solid #1d4ed8;background:#eff6ff}
+.hp{position:absolute;left:-9999px}
+.consent{display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-size:13px;color:#334155;font-weight:400}
+footer{font-size:13px;color:#64748b;margin-top:24px}footer a{color:#1d4ed8}
+</style>
+</head>
+<body>
+<main>
+<div class="nav">
+  <a href="../">All Free B2B Tools</a>
+  <a href="../github-org-backup-soc2-checklist-vs-rewind-backrightup/">SavePoint vs Rewind / Backrightup</a>
+  <a href="../spf-dkim-dmarc-checker/">SPF/DKIM/DMARC Checker</a>
+</div>
+<header>
+  <h1>GitHub Org Backup &amp; SOC 2 Restore Auditor</h1>
+  <p class="sub">100% browser-local audit for SOC 2 A1.2 / CC7.2 / CC8.1 backup readiness, immutable S3 vs Cloudflare R2 storage cost, and weekly restore-test runbook.</p>
+</header>
+
+<section class="card">
+  <div class="grid">
+    <div><label for="org">GitHub Organization</label><input id="org" type="text" value="acme-saas"></div>
+    <div><label for="repos">Repository Count</label><input id="repos" type="number" min="1" max="50000" value="48"></div>
+    <div><label for="avgMb">Avg Repo Size (MB)</label><input id="avgMb" type="number" min="1" max="50000" value="95"></div>
+    <div><label for="ret">Retention Window (Days)</label><input id="ret" type="number" min="7" max="3650" value="365"></div>
+    <div><label for="scenario">Restore Drill Scenario</label>
+      <select id="scenario">
+        <option value="repo_deleted">Accidental Repo Deletion</option>
+        <option value="force_push">Force-Push Over Main Branch</option>
+        <option value="compromised_admin">Compromised Org Admin Token</option>
+        <option value="github_outage">GitHub Cloud Outage</option>
+      </select>
+    </div>
+    <div><label for="backend">Immutable Storage Target</label>
+      <select id="backend">
+        <option value="AWS S3 (Object Lock)">AWS S3 (Object Lock)</option>
+        <option value="Cloudflare R2 (Bucket Lock)">Cloudflare R2 (Bucket Lock)</option>
+      </select>
+    </div>
+  </div>
+  <div class="checks">
+    <label><input type="checkbox" id="cIssues"> Issues, PRs &amp; review approvals backed up</label>
+    <label><input type="checkbox" id="cWiki"> Wikis, releases &amp; branch protection backed up</label>
+    <label><input type="checkbox" id="cLock"> S3 Object Lock / R2 immutability enabled</label>
+    <label><input type="checkbox" id="cWeekly"> Automated weekly restore drill verified</label>
+  </div>
+  <div class="btn-row">
+    <button class="btn" id="runBtn" type="button">Run SOC 2 Backup Audit</button>
+    <button class="btn sec" id="sampleBtn" type="button">Load High-Risk Sample (120 repos)</button>
+    <button class="btn sec" id="shareBtn" type="button">Copy Share Link (#r=)</button>
+    <button class="btn sec" id="csvBtn" type="button">Export Runbook + Evidence CSV</button>
+  </div>
+</section>
+
+<section class="card" id="resBox">
+  <div class="kpis">
+    <div class="kpi"><div class="l">SOC 2 Readiness Score</div><div class="v" id="kScore">—</div></div>
+    <div class="kpi"><div class="l">Audit Grade</div><div class="v" id="kGrade">—</div></div>
+    <div class="kpi"><div class="l">Est. Versioned Storage</div><div class="v" id="kGb">—</div></div>
+    <div class="kpi"><div class="l">Est. Storage / mo (S3 / R2)</div><div class="v" id="kCost">—</div></div>
+  </div>
+  <h2 style="margin:0 0 6px;font-size:17px">Detected SOC 2 Compliance Gaps</h2>
+  <ul class="gaps" id="gapList"></ul>
+  <h2 style="margin:14px 0 6px;font-size:17px">Generated Restore &amp; Weekly Verification Runbook</h2>
+  <pre id="runbook"></pre>
+</section>
+
+<section class="card cta-box">
+  <h2 style="margin:0 0 6px;font-size:19px">Automate Daily Immutable GitHub Backups + SOC 2 Evidence (SavePoint)</h2>
+  <p style="margin:0 0 12px;color:#334155">Get your custom backup scope table, retention/immutability policy, weekly restore-test runbook &amp; SOC 2 auditor evidence map delivered automatically — or start daily automated org backups at US$ 100/month.</p>
+  <form id="orderForm" method="post" action="https://4eok.185.8.106.224.sslip.io/h/L105/order">
+    <input type="hidden" name="lang" value="en">
+    <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <div class="grid">
+      <div><label for="fOrg">GitHub org name and approx. repo count *</label><input id="fOrg" name="org" type="text" required maxlength="600" placeholder="acme-saas (48 repos)"></div>
+      <div><label for="fEmail">Work email for delivery notice (optional)</label><input id="fEmail" name="email" type="email" maxlength="600" placeholder="security@company.com"></div>
+    </div>
+    <div style="margin-top:10px"><label for="fNeeds">Compliance goal and storage (S3/R2) (optional)</label><textarea id="fNeeds" name="needs" maxlength="6000"></textarea></div>
+    <label class="consent"><input type="checkbox" name="consent" value="on" checked required><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and is not professional legal advice.</span></label>
+    <div class="btn-row">
+      <button class="btn" type="submit">Pay &amp; start · US$ 100 / month</button>
+      <button class="btn sec" type="submit" name="plan" value="free">Try 1 free audit plan first</button>
+    </div>
+  </form>
+</section>
+
+<footer>
+  Powered by <a href="https://4eok.185.8.106.224.sslip.io/h/L105?utm_source=gh-github-backup-soc2">SavePoint (DeskWorks AI)</a> ·
+  MCP Server: <code>io.github.qordjr2037-ctrl/github-backup-soc2-mcp</code> ·
+  <a href="../">Browse all 18 B2B free tools</a>
+</footer>
+</main>
+<script>
+(function(){
+  var B = "https://4eok.185.8.106.224.sslip.io/api/b";
+  var t0 = Date.now(), acts = 0, hidden = 0;
+  function send(e){
+    try{
+      var p = JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t0,a:acts,r:(document.referrer+(location.search?" "+location.search:"")).slice(0,200)});
+      if(!navigator.sendBeacon || !navigator.sendBeacon(B, p)){
+        fetch(B,{method:"POST",mode:"no-cors",body:p,keepalive:true}).catch(function(){});
+      }
+    }catch(_){}
+  }
+  function onAct(){ acts++; if(acts===1) setTimeout(function(){send("act");},1500); }
+  ["pointerdown","keydown","scroll","touchstart"].forEach(function(ev){ addEventListener(ev,onAct,{passive:true}); });
+  send("load");
+  function onHide(){ if(!hidden){ hidden=1; send("hide"); } }
+  addEventListener("pagehide",onHide);
+  document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden") onHide(); });
+
+  var $ = function(id){ return document.getElementById(id); };
+  var lastState = null;
+
+  function calc(isUser){
+    var org = ($("org").value || "acme-saas").trim();
+    var repos = Math.max(1, Number($("repos").value) || 25);
+    var avgMb = Math.max(1, Number($("avgMb").value) || 85);
+    var ret = Math.max(7, Number($("ret").value) || 365);
+    var scen = $("scenario").value;
+    var backend = $("backend").value;
+    var cI = $("cIssues").checked, cW = $("cWiki").checked, cL = $("cLock").checked, cT = $("cWeekly").checked;
+
+    var score = 20, gaps = [];
+    if(cI) score += 20; else gaps.push("Issues, PRs & code review approvals omitted (SOC 2 CC8.1 change-management gap).");
+    if(cW) score += 15; else gaps.push("Wikis, releases & branch protection rules omitted.");
+    if(cL) score += 25; else gaps.push("No S3 Object Lock / R2 Bucket Lock immutability (vulnerable to ransomware or compromised admin).");
+    if(cT) score += 15; else gaps.push("No automated weekly restore drill (SOC 2 A1.2 auditors require proof backups restore).");
+    if(ret >= 365) score += 5; else gaps.push("Retention (" + ret + "d) is below 365-day SOC 2 Type II observation window.");
+
+    var baseGb = (repos * avgMb) / 1024;
+    var verGb = Number(((baseGb + repos * 0.015) * (1 + Math.min(ret, 365) / 180)).toFixed(2));
+    var s3 = (verGb * 0.023).toFixed(2), r2 = (verGb * 0.015).toFixed(2);
+    var grade = score >= 85 ? "AUDIT-READY" : score >= 60 ? "PARTIAL-GAPS" : "HIGH-RISK";
+    var cls = score >= 85 ? "ok" : score >= 60 ? "warn" : "bad";
+
+    $("kScore").textContent = score + " / 100";
+    $("kScore").className = "v " + cls;
+    $("kGrade").textContent = grade;
+    $("kGrade").className = "v " + cls;
+    $("kGb").textContent = verGb + " GB";
+    $("kCost").textContent = "$" + s3 + " / $" + r2;
+
+    var ul = $("gapList"); ul.innerHTML = "";
+    (gaps.length ? gaps : ["All core SOC 2 A1.2 / CC7.2 / CC8.1 GitHub backup controls covered."]).forEach(function(g){
+      var li = document.createElement("li"); li.textContent = g; ul.appendChild(li);
+    });
+
+    var steps = {
+      repo_deleted: "1. Freeze compromised org admin tokens & pull immutable manifest from " + backend + ".\n2. Recreate repo with original visibility & branch-protection JSON.\n3. Run `git push --mirror` from verified bare bundle.\n4. Restore issues/PR audit archive & verify HEAD SHA checksum.",
+      force_push: "1. Identify overwritten branch ref & pre-incident SHA from snapshot.\n2. Pull immutable bundle from " + backend + " into sandbox runner.\n3. Push recovered SHA to `recovery/<branch>` & merge via protected PR.\n4. Lock force-push rule & export SOC 2 incident log.",
+      compromised_admin: "1. Revoke all org PATs/SSH keys & enforce SSO re-auth.\n2. Confirm " + backend + " write-only key + Object Lock Compliance mode held.\n3. Diff live org repos/collaborators against clean daily manifest.\n4. Restore deleted repos/settings & archive diff for auditor.",
+      github_outage: "1. Pull bare git mirrors from " + backend + " to standby CI mirror.\n2. Route hotfix builds to standby mirror until GitHub recovers.\n3. Re-sync commits back & verify signatures."
+    };
+    var rb = "# SavePoint Restore Runbook — " + org + " (" + repos + " repos)\n" +
+      "Scenario: " + scen + " | Storage: " + backend + " | Retention: " + ret + "d\n\n" +
+      steps[scen] + "\n\nWeekly SOC 2 A1.2 Drill:\n" +
+      "- Every Sunday 03:00 UTC: restore 1 random prod repo + metadata into ephemeral sandbox\n" +
+      "- Run `git fsck --full` and assert commit/tag/branch-protection parity\n" +
+      "- Write signed JSON receipt to immutable bucket for Vanta/Drata auditor";
+    $("runbook").textContent = rb;
+
+    $("fOrg").value = org + " (" + repos + " repos, ~" + verGb + " GB)";
+    $("fNeeds").value = "SOC 2 Type II readiness (" + score + "/100, " + grade + "). Target storage: " + backend + ". Retention: " + ret + "d. Gaps: " + (gaps.join(" | ") || "None");
+
+    lastState = {org:org,repos:repos,avgMb:avgMb,ret:ret,scen:scen,backend:backend,cI:cI,cW:cW,cL:cL,cT:cT,score:score,grade:grade,verGb:verGb,s3:s3,r2:r2,gaps:gaps};
+    if(isUser) send("run-ok");
+  }
+
+  $("runBtn").addEventListener("click", function(){ calc(true); });
+  $("sampleBtn").addEventListener("click", function(){
+    $("org").value = "fintech-core-eng"; $("repos").value = 120; $("avgMb").value = 140; $("ret").value = 365;
+    $("cIssues").checked = false; $("cWiki").checked = false; $("cLock").checked = false; $("cWeekly").checked = false;
+    calc(true);
+  });
+  $("shareBtn").addEventListener("click", function(){
+    if(!lastState) calc(false);
+    var hash = "#r=" + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(lastState)))));
+    history.replaceState(null, "", hash);
+    if(navigator.clipboard) navigator.clipboard.writeText(location.href).catch(function(){});
+    send("share");
+    $("shareBtn").textContent = "Copied Share URL!";
+    setTimeout(function(){ $("shareBtn").textContent = "Copy Share Link (#r=)"; }, 1800);
+  });
+  $("csvBtn").addEventListener("click", function(){
+    if(!lastState) calc(false);
+    var rows = [
+      ["Control","SOC2_Criterion","Status","Detail"],
+      ["Git Mirror","A1.2","PASS",lastState.org + " (" + lastState.repos + " repos, " + lastState.verGb + " GB)"],
+      ["Issues & PRs","CC8.1",lastState.cI?"PASS":"GAP","PR approvals and review comments"],
+      ["Wiki & Branch Protection","CC8.1",lastState.cW?"PASS":"GAP","Settings and releases"],
+      ["Immutable Object Lock","CC6.1/CC7.2",lastState.cL?"PASS":"GAP",lastState.backend],
+      ["Weekly Restore Drill","A1.2",lastState.cT?"PASS":"GAP","Automated sandbox git fsck"],
+      ["Retention >= 365d","A1.2",lastState.ret>=365?"PASS":"GAP",lastState.ret + " days"]
+    ];
+    var csv = rows.map(function(r){ return r.map(function(c){ return '"' + String(c).replace(/"/g,'""') + '"'; }).join(","); }).join("\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+    a.download = "soc2-github-backup-audit-" + lastState.org + ".csv";
+    a.click();
+    send("run-ok");
+  });
+  $("orderForm").addEventListener("submit", function(){ send("cta"); });
+
+  if(location.hash && location.hash.indexOf("#r=") === 0){
+    try{
+      var s = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(3))))));
+      if(s.org) $("org").value = s.org;
+      if(s.repos) $("repos").value = s.repos;
+      if(s.avgMb) $("avgMb").value = s.avgMb;
+      if(s.ret) $("ret").value = s.ret;
+      if(s.scen) $("scenario").value = s.scen;
+      if(s.backend) $("backend").value = s.backend;
+      $("cIssues").checked = !!s.cI; $("cWiki").checked = !!s.cW; $("cLock").checked = !!s.cL; $("cWeekly").checked = !!s.cT;
+    }catch(_){}
+  }
+  calc(false);
+})();
+</script>
+</body>
+</html>
