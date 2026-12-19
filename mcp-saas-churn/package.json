@@ -1,0 +1,30 @@
+{
+  "name": "saas-churn-nrr-mcp",
+  "version": "1.0.0",
+  "description": "Offline B2B SaaS churn reason revenue-impact analyzer, NRR/GRR calculator, and cancellation survey triage MCP server + CLI.",
+  "license": "MIT",
+  "bin": {
+    "saas-churn-nrr-mcp": "bin/saas-churn-nrr-mcp.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "saas-churn",
+    "churn-calculator",
+    "nrr-calculator",
+    "grr",
+    "voice-of-customer",
+    "revops",
+    "customer-success",
+    "mrr"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools.git",
+    "directory": "mcp-saas-churn"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/churn-lost-revenue-calculator/"
+}

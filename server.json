@@ -1,19 +1,19 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.qordjr2037-ctrl/email-header-bec-mcp",
-  "title": "Email Header & BEC Triage MCP (M365 / Gmail)",
-  "description": "Offline Microsoft 365 & Gmail email header analyzer for BEC, spoofing & lookalike triage.",
+  "name": "io.github.qordjr2037-ctrl/saas-churn-nrr-mcp",
+  "title": "SaaS Churn & NRR Revenue Impact MCP",
+  "description": "Offline B2B SaaS churn reason revenue-impact analyzer and GRR/NRR calculator for RevOps & CS.",
   "repository": {
     "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools",
     "source": "github",
-    "subfolder": "mcp-email-header"
+    "subfolder": "mcp-saas-churn"
   },
   "version": "1.0.0",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/qordjr2037-ctrl/b2b-free-tools/releases/download/email-header-bec-mcp-v1.0.0/email-header-bec-mcp-1.0.0.mcpb",
-      "fileSha256": "35544039c99ede12fd5298bbca46e2f2f539d2479ba559259beaa3145ce3838d",
+      "identifier": "https://github.com/qordjr2037-ctrl/b2b-free-tools/releases/download/saas-churn-nrr-mcp-v1.0.0/saas-churn-nrr-mcp-1.0.0.mcpb",
+      "fileSha256": "1ff06ae94db2f26dbd26101dad1998cdd603b4d6eeeba2070d7768eebc6c8403",
       "transport": {
         "type": "stdio"
       }

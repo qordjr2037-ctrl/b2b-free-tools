@@ -1,0 +1,35 @@
+{
+  "manifest_version": "0.3",
+  "name": "saas-churn-nrr-mcp",
+  "display_name": "SaaS Churn & NRR Revenue Impact MCP",
+  "version": "1.0.0",
+  "description": "Group free-text SaaS cancellation reasons by lost MRR/ARR, split avoidable vs unavoidable churn, and compute GRR/NRR and 12-month retention impact offline.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/churn-lost-revenue-calculator/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/saas-churn-nrr-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/saas-churn-nrr-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "analyze_churn_reasons",
+      "description": "Group free-text cancellation survey answers with MRR into 8 standard SaaS churn categories, split avoidable vs unavoidable churn, and rank by lost MRR/ARR."
+    },
+    {
+      "name": "calculate_nrr_grr",
+      "description": "Calculate Gross Revenue Retention (GRR), Net Revenue Retention (NRR), net MRR delta, and 12-month compounded ARR trajectory from starting, expansion, contraction, and churned MRR."
+    }
+  ]
+}
