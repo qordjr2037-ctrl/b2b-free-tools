@@ -1,5 +1,5 @@
 {
-  "": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.qordjr2037-ctrl/site-search-audit-mcp",
   "title": "Site & Docs Search Zero-Result Auditor MCP",
   "description": "Offline site/docs search zero-result auditor, Elastic synonym generator & sitemap readiness MCP.",
