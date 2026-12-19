@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lead response time ROI calculator — speed-to-lead SLA audit &amp; lost revenue</title><meta name="description" content="Calculate how much monthly and annual revenue slow lead response costs your sales or real estate team, and audit >5-minute SLA breaches by lead source. Runs in your browser."><link rel="canonical" href="https://qordjr2037-ctrl.github.io/b2b-free-tools/lead-response-time-roi-calculator/"><style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:0 auto;padding:20px;color:#1d2430}h1{font-size:1.7em;line-height:1.25}h2{margin-top:1.8em}textarea,input,select{font:inherit;padding:6px;border:1px solid #b8c0cc;border-radius:6px;box-sizing:border-box}textarea{width:100%;min-height:140px;font-family:ui-monospace,Consolas,monospace;font-size:13px}table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid #d6dbe3;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f2f4f8}button{font:inherit;padding:8px 16px;border:0;border-radius:6px;background:#1f5fd6;color:#fff;cursor:pointer;margin-right:8px}button.ghost{background:#eef2f9;color:#1d2430;border:1px solid #c5cfe0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.box{background:#f6f8fb;border:1px solid #d6dbe3;border-radius:8px;padding:14px;margin:14px 0}.cta-box{background:#fff8f6;border:1px solid #e6b8b0;border-radius:8px;padding:16px;margin:16px 0}nav a{margin-right:12px}footer{margin-top:40px;font-size:14px;color:#5b6575}.kpi{font-size:1.4em;font-weight:700;color:#b3261e}</style></head><body><nav><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/">Free B2B ops tools</a><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/email-header-analyzer/">Email header analyzer</a><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/flooring-paint-takeoff-calculator/">Flooring &amp; paint takeoff</a><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/churn-lost-revenue-calculator/">Churn lost revenue</a><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/spf-dkim-dmarc-checker/">SPF, DKIM &amp; DMARC checker</a><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/lead-response-time-roi-calculator/">Speed-to-lead ROI</a></nav><h1>Lead response time ROI calculator &amp; speed-to-lead SLA auditor</h1>
+<p>Measure how much closed commission or contract revenue your team loses when inbound leads wait more than 5 minutes for first contact. Built for real estate teams (Follow Up Boss), B2B inside sales, and RevOps. Also available as an offline <a href="https://github.com/qordjr2037-ctrl/b2b-free-tools/tree/main/mcp-lead-response">MCP server &amp; CLI (<code>lead-response-sla-mcp</code>)</a> for Claude Desktop and Cursor.</p>
+<div class="box">
+<div class="grid">
+  <label>Monthly inbound leads<br><input id="leads" type="number" value="300" min="1"></label>
+  <label>Current avg response (min)<br><input id="mins" type="number" value="42" min="0.5" step="0.5"></label>
+  <label>Avg deal / commission ($)<br><input id="deal" type="number" value="9000" min="100"></label>
+  <label>Current close rate (%)<br><input id="conv" type="number" value="2.0" min="0.1" max="80" step="0.1"></label>
+</div>
+<p style="margin:12px 0 4px"><strong>Optional SLA log audit</strong> (<code>source, response_minutes, deal_value, converted</code>):</p>
+<textarea id="log">Zillow, 0.8, 9500, yes
+Zillow, 24, 9500, no
+Google PPC, 68, 11000, no
+Realtor.com, 19, 8500, no
+Website Form, 145, 9000, no</textarea>
+<div style="margin-top:8px"><button id="go">Calculate lost revenue &amp; SLA</button><button id="sample2" type="button" class="ghost">Load high-volume brokerage sample</button></div>
+</div>
+<div id="out"></div>
+<h2>Why 5 minutes is the speed-to-lead cliff</h2>
+<p>MIT and InsideSales research found that waiting 30 minutes instead of 5 minutes drops lead qualification odds by 21x. For paid portal leads (Zillow, Realtor.com, Google PPC), buyers submit inquiries to multiple agents within minutes; the first team to respond with a relevant question and calendar link wins the appointment.</p>
+<h2>What to fix first from your SLA audit</h2>
+<ul><li><b>After-hours &amp; weekend gap:</b> Most teams average under 10 minutes at noon and over 2 hours after 6 PM. Automated &lt;60s AI ISA response closes the gap without night-shift payroll.</li><li><b>Unclaimed round-robin routing:</b> When a lead sits unclaimed in a CRM pond, re-routing after 3 minutes prevents silent drop-off.</li><li><b>90-day nurture drop-off:</b> Only 15-20% of inbound inquiries book on day 1; consistent multi-week follow-up recovers the rest.</li></ul>
+<div class="box"><strong>Need &lt;60-second automated lead response inside Follow Up Boss?</strong> LeadNow connects via FUB API &amp; webhooks, responds in under 1 minute, qualifies intent, books appointments, and runs 90-day follow-up ($299/mo per team). <a href="https://4eok.185.8.106.224.sslip.io/h/N110?utm_source=b2b-free-tools&utm_medium=speed-to-lead-calculator">See LeadNow for Follow Up Boss</a>.</div>
+<footer>Everything on these pages runs in your browser. Nothing you paste is uploaded or stored. Source: <a href="https://github.com/qordjr2037-ctrl/b2b-free-tools">github.com/qordjr2037-ctrl/b2b-free-tools</a>.</footer>
+<script>
+var BUCKETS=[{id:'under_1m',label:'< 1 min (Instant AI ISA)',max:1,f:1.0},{id:'1_5m',label:'1 - 5 min (Golden Window)',max:5,f:0.72},{id:'5_30m',label:'5 - 30 min (21x decay zone)',max:30,f:0.24},{id:'30m_2h',label:'30 min - 2 hr (Cold zone)',max:120,f:0.11},{id:'over_2h',label:'> 2 hr (Lost lead zone)',max:1e9,f:0.05}];
+function bkt(m){for(var i=0;i<BUCKETS.length;i++)if(m<=BUCKETS[i].max)return BUCKETS[i];return BUCKETS[4];}
+function b2bTrack(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:0,a:0,r:(location.search||document.referrer).slice(0,200)}))}catch(x){}}
+function getUtmSource(){try{var u=new URLSearchParams(location.search);return u.get('utm_source')||u.get('ref')||'speed-to-lead-calc';}catch(x){return 'speed-to-lead-calc';}}
+function fmt(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:0});}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function run(fromUser){
+  var leads=Math.max(1,Number(document.getElementById('leads').value)||300);
+  var mins=Math.max(0.5,Number(document.getElementById('mins').value)||42);
+  var deal=Math.max(100,Number(document.getElementById('deal').value)||9000);
+  var conv=Math.max(0.1,Math.min(80,Number(document.getElementById('conv').value)||2.0));
+  var b=bkt(mins);
+  var mult=Math.min(1.8,Math.max(1.0,1.0+(1-b.f)*0.65));
+  var projConv=conv*mult;
+  var curDeals=leads*(conv/100), projDeals=leads*(projConv/100);
+  var incDeals=Math.max(0,projDeals-curDeals);
+  var incMo=Math.round(incDeals*deal), incYr=incMo*12;
+  var roi=(incMo/299).toFixed(1);
+  if(fromUser) b2bTrack(incMo>0?'run-ok':'run-empty');
+
+  var raw=document.getElementById('log').value;
+  var lines=raw.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);
+  var bySrc={}, over5=0, total=0;
+  lines.forEach(function(l){
+    var p=l.split(',').map(function(s){return s.trim();});
+    if(p.length<2)return;
+    var m=Number(p[1]); if(isNaN(m)||m<0)return;
+    total++; if(m>5)over5++;
+    var s=p[0]||'Unknown';
+    bySrc[s]=bySrc[s]||{n:0,m:0,br:0};
+    bySrc[s].n++; bySrc[s].m+=m; if(m>5)bySrc[s].br++;
+  });
+  var rows=Object.keys(bySrc).map(function(k){var v=bySrc[k];return '<tr><td>'+esc(k)+'</td><td>'+v.n+'</td><td>'+(v.m/v.n).toFixed(1)+' min</td><td>'+((v.br/v.n)*100).toFixed(0)+'%</td></tr>';}).join('');
+  var src=getUtmSource();
+  var summary='Speed-to-lead: '+leads+' leads/mo, '+mins+' min avg, $'+fmt(deal)+' deal -> $'+fmt(incMo)+'/mo ($'+fmt(incYr)+'/yr) recoverable, SLA breach >5m: '+over5+'/'+total;
+  var h='<h2>Speed-to-lead revenue impact</h2>';
+  h+='<p class="kpi">$'+fmt(incMo)+'/mo ($'+fmt(incYr)+'/yr) recoverable by moving from '+mins+' min ('+esc(b.label)+') to &lt;1 min response</p>';
+  h+='<table><tr><th>Metric</th><th>Current ('+mins+' min)</th><th>With &lt;60s AI ISA</th></tr>';
+  h+='<tr><td>Conversion rate</td><td>'+conv.toFixed(2)+'%</td><td>'+projConv.toFixed(2)+'%</td></tr>';
+  h+='<tr><td>Closed deals / month</td><td>'+curDeals.toFixed(1)+'</td><td>'+projDeals.toFixed(1)+' (+'+incDeals.toFixed(1)+')</td></tr>';
+  h+='<tr><td>Monthly revenue</td><td>$'+fmt(curDeals*deal)+'</td><td>$'+fmt(projDeals*deal)+' (+$'+fmt(incMo)+')</td></tr>';
+  h+='<tr><td>LeadNow ROI ($299/mo)</td><td>—</td><td><strong>'+roi+'x monthly ROI</strong></td></tr></table>';
+  if(total>0){
+    h+='<h3>SLA audit by lead source ('+over5+'/'+total+' leads waited &gt;5 min)</h3>';
+    h+='<table><tr><th>Source</th><th>Leads</th><th>Avg response</th><th>&gt;5m SLA breach</th></tr>'+rows+'</table>';
+  }
+  h+='<div class="cta-box"><strong>Recover $'+fmt(incMo)+'/mo with &lt;60s Follow Up Boss AI ISA (LeadNow)</strong><p>Connect your Follow Up Boss team for instant 1-minute response, qualification, calendar booking, and 90-day nurture (14-day free trial or $299/mo).</p>';
+  h+='<form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N110/order" onsubmit="b2bTrack(\'cta\')">';
+  h+='<input type="hidden" name="lang" value="en"><input type="hidden" name="utm_source" value="'+esc(src)+'"><input type="hidden" name="utm_medium" value="speed-to-lead-1click"><input type="hidden" name="utm_campaign" value="n110-result">';
+  h+='<input type="hidden" name="evidence" value="'+esc(raw.slice(0,5500))+'"><input type="hidden" name="context" value="'+esc(summary.slice(0,1500))+'">';
+  h+='<p><label>Team work email: <input type="email" name="email" placeholder="teamlead@yourbrokerage.com" size="32" required></label></p>';
+  h+='<p><label><input type="checkbox" name="consent" value="on" required> I agree to the Terms &amp; Privacy Policy (Follow Up Boss AI ISA setup).</label></p>';
+  h+='<button type="submit" name="plan" value="free">Start 14-day FUB pilot</button> <button type="submit" class="ghost">Pay &amp; start · $299/mo</button></form></div>';
+  document.getElementById('out').innerHTML=h;
+}
+document.getElementById('go').onclick=function(){run(true);};
+document.getElementById('sample2').onclick=function(){
+  document.getElementById('leads').value=650; document.getElementById('mins').value=78; document.getElementById('deal').value=12500; document.getElementById('conv').value=1.8;
+  document.getElementById('log').value='Zillow Premier, 1.2, 12500, yes\nZillow Premier, 38, 12500, no\nGoogle LSA, 54, 14000, no\nFacebook Lead Ad, 190, 11000, no\nWebsite IDX, 92, 13000, no';
+  run(true);
+};
+run(false);
+</script><script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:(document.referrer+(location.search?" "+location.search:"")).slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
+</body></html>

@@ -1,0 +1,29 @@
+{
+  "name": "lead-response-sla-mcp",
+  "version": "1.0.0",
+  "description": "Offline B2B & real estate speed-to-lead SLA auditor and lead response time ROI calculator MCP server + CLI.",
+  "license": "MIT",
+  "bin": {
+    "lead-response-sla-mcp": "bin/lead-response-sla-mcp.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "lead-response",
+    "speed-to-lead",
+    "sales-ops",
+    "revops",
+    "real-estate-crm",
+    "follow-up-boss",
+    "sla-audit"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools.git",
+    "directory": "mcp-lead-response"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/lead-response-time-roi-calculator/"
+}

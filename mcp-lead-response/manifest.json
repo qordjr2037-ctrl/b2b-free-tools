@@ -1,0 +1,35 @@
+{
+  "manifest_version": "0.3",
+  "name": "lead-response-sla-mcp",
+  "display_name": "Lead Response SLA & Speed-to-Lead ROI MCP",
+  "version": "1.0.0",
+  "description": "Audit inbound lead response logs for >5-minute SLA breaches by source and calculate recoverable revenue from <60s AI ISA response offline.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/lead-response-time-roi-calculator/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/lead-response-sla-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/lead-response-sla-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_lead_response_sla",
+      "description": "Audit inbound lead response logs to compute median/p90 response times, >5-minute SLA breach rates by source, and recoverable revenue."
+    },
+    {
+      "name": "calculate_speed_to_lead_roi",
+      "description": "Calculate monthly and annual recoverable revenue, ROI multiple, and payback days from moving to <1-minute automated lead response."
+    }
+  ]
+}
