@@ -19,7 +19,7 @@
 <form id="ctaf" method="post" action="https://4eok.185.8.106.224.sslip.io/h/L107/order">
 <input type="hidden" name="lang" value="en"><input type="hidden" name="website" value="">
 <input type="hidden" name="utm_source" value="seo-spf-permerror"><input type="hidden" name="utm_medium" value="seo-fix-page"><input type="hidden" name="utm_campaign" value="l107-permerror-1click">
-<div class="b2b-1tap-top" style="margin:0 0 8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="submit" name="plan" value="free" style="padding:10px 16px;border:0;border-radius:8px;background:#16a34a;color:#fff;font-weight:700;font-size:14px;cursor:pointer">&#9889; 1-Tap Free 60s SPF Fix Report (No Email)</button><span style="font-size:12px;color:#64748b">Instant ~60s report · No email required</span></div>
+<div class="b2b-1tap-top" style="margin:0 0 8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="submit" name="plan" value="free" style="padding:10px 16px;border:0;border-radius:8px;background:#16a34a;color:#fff;font-weight:700;font-size:14px;cursor:pointer">&#9889; 1-Tap Free 60s SPF Fix Report (No Email)</button><button type="submit" name="plan" value="paid" class="b2b-top-pro" style="padding:10px 16px;border:0;border-radius:8px;background:#1d4ed8;color:#fff;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap">&#9889; 1-Tap Instant Pro ($150/mo) &rarr;</button><span style="font-size:12px;color:#64748b">Instant ~60s report · No email required</span></div>
 
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 6px"><input name="domain" id="f_dom" value="hubspot.com" placeholder="yourdomain.com" required style="width:220px"></div>
 <details style="margin:6px 0"><summary style="cursor:pointer;font-size:12px;color:#475569">Optional: email copy or paste raw SPF record (not required)</summary><details style="margin:4px 0"><summary style="cursor:pointer;font-size:12px;color:#64748b">Optional: add work email for delivery copy</summary><div style="margin-top:6px"><input type="email" name="email" placeholder="you@company.com (optional)" maxlength="600" style="width:100%;max-width:340px;margin:6px 0"></div></details><textarea name="dns" id="f_dns" placeholder="Detected SPF/DMARC records attach automatically when you run the checker above, or paste your current v=spf1 record here."></textarea></details>
@@ -50,12 +50,14 @@ body{padding-bottom:76px!important}
 #b2bStickyBar button{font:600 13px/1.2 system-ui,-apple-system,sans-serif;border:0;border-radius:8px;padding:10px 13px;cursor:pointer;white-space:nowrap}
 #b2bStickyAudit{background:#1e293b;color:#f8fafc;border:1px solid #475569!important}
 #b2bStickyFree{background:#16a34a;color:#fff;font-weight:700!important}
+#b2bStickyPro{background:#1d4ed8;color:#fff;font-weight:700!important}
 #b2bStickyShare{background:#334155;color:#e2e8f0}
 @media(max-width:520px){#b2bStickyBar{padding:8px 8px;gap:6px}#b2bStickyBar button{font-size:12px;padding:9px 10px;flex:1 1 auto}}
 </style>
 <div id="b2bStickyBar" role="region" aria-label="Quick actions">
   <button type="button" id="b2bStickyAudit">&#9889; 1-Tap Audit</button>
   <button type="button" id="b2bStickyFree">Get Free 60s Report &rarr;</button>
+  <button type="button" id="b2bStickyPro">&#9889; Instant Pro ($150/mo) &rarr;</button>
   <button type="button" id="b2bStickyShare">&#128279; Share #r=</button>
 </div>
 <script id="b2bStickyJs">
@@ -88,6 +90,24 @@ body{padding-bottom:76px!important}
   var shareSel = "";
   var bAudit = document.getElementById("b2bStickyAudit");
   var bFree = document.getElementById("b2bStickyFree");
+  var bPro = document.getElementById("b2bStickyPro");
+  if (bPro) bPro.addEventListener("click", function(ev){
+    if (!isAllowedTap(ev)) return;
+    window._b2bTapTrustedTs = Date.now();
+    sendCta();
+    var proBtn = document.querySelector('form[action*="/order"] button[name="plan"][value="paid"]');
+    if (!proBtn) {
+      var t = pick(auditSel);
+      if (t) t.click();
+      setTimeout(function(){
+        var pb = document.querySelector('form[action*="/order"] button[name="plan"][value="paid"]');
+        if (pb) { pb.scrollIntoView({behavior:"smooth", block:"center"}); pb.click(); }
+      }, 250);
+    } else {
+      proBtn.scrollIntoView({behavior:"smooth", block:"center"});
+      proBtn.click();
+    }
+  });
   var bShare = document.getElementById("b2bStickyShare");
   if (bAudit) bAudit.addEventListener("click", function(ev){
     if (!isAllowedTap(ev)) return;

@@ -42,7 +42,7 @@ function run(fromUser){var raw=document.getElementById('raw').value;var r=churn(
  h+='<form method="post" action="https://4eok.185.8.106.224.sslip.io/h/O109/order" onsubmit="b2bTrack(\'cta\')">';
  h+='<input type="hidden" name="lang" value="en"><input type="hidden" name="website" value=""><input type="hidden" name="utm_source" value="'+esc(src)+'"><input type="hidden" name="utm_medium" value="churn-1click"><input type="hidden" name="utm_campaign" value="churn-result">';
  h+='<input type="hidden" name="responses" value="'+esc((summary+'\n\n'+raw).slice(0,5800))+'">';
- h+='<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px"><button type="submit" name="plan" value="free" style="background:#16a34a;color:#fff;border:0;padding:11px 18px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;flex:1;min-width:220px">&#9889; 1-Tap Free 60s Churn Triage Report (No Email)</button></div>';
+ h+='<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px"><button type="submit" name="plan" value="free" style="background:#16a34a;color:#fff;border:0;padding:11px 18px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;flex:1;min-width:220px">&#9889; 1-Tap Free 60s Churn Triage Report (No Email)</button><button type="submit" name="plan" value="paid" class="b2b-top-pro" style="background:#1d4ed8;color:#fff;border:0;padding:11px 16px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap">&#9889; 1-Tap Instant Pro ($299/mo) &rarr;</button></div>';
  h+='<details style="margin:6px 0"><summary style="cursor:pointer;font-size:12px;color:#475569">Optional: email me a copy (not required)</summary><input type="email" name="email" placeholder="revops@yourcompany.com" size="32" style="margin-top:6px"></details>';
  h+='<p style="font-size:11px;color:#64748b;margin:6px 0"><label><input type="checkbox" name="consent" value="on" checked required> I agree to Terms &amp; Privacy (AI-assisted report).</label></p>';
  h+=' <button type="submit" name="plan" value="paid" class="ghost">Pay &amp; start · $299/mo</button> <button type="button" id="shareBtn" class="ghost">Copy #r= shareable report link</button></form><p style="font-size:12px;color:#5b6575;margin:8px 0 0">Share this MRR breakdown with Finance/RevOps via URL hash (#r=, zero server upload). Powered by DeskWorks 5s free churn audit.</p></div>';
@@ -62,12 +62,14 @@ body{padding-bottom:76px!important}
 #b2bStickyBar button{font:600 13px/1.2 system-ui,-apple-system,sans-serif;border:0;border-radius:8px;padding:10px 13px;cursor:pointer;white-space:nowrap}
 #b2bStickyAudit{background:#1e293b;color:#f8fafc;border:1px solid #475569!important}
 #b2bStickyFree{background:#16a34a;color:#fff;font-weight:700!important}
+#b2bStickyPro{background:#1d4ed8;color:#fff;font-weight:700!important}
 #b2bStickyShare{background:#334155;color:#e2e8f0}
 @media(max-width:520px){#b2bStickyBar{padding:8px 8px;gap:6px}#b2bStickyBar button{font-size:12px;padding:9px 10px;flex:1 1 auto}}
 </style>
 <div id="b2bStickyBar" role="region" aria-label="Quick actions">
   <button type="button" id="b2bStickyAudit">&#9889; 1-Tap Audit</button>
   <button type="button" id="b2bStickyFree">Get Free 60s Report &rarr;</button>
+  <button type="button" id="b2bStickyPro">&#9889; Instant Pro ($299/mo) &rarr;</button>
   <button type="button" id="b2bStickyShare">&#128279; Share #r=</button>
 </div>
 <script id="b2bStickyJs">
@@ -100,6 +102,24 @@ body{padding-bottom:76px!important}
   var shareSel = "#shareBtn";
   var bAudit = document.getElementById("b2bStickyAudit");
   var bFree = document.getElementById("b2bStickyFree");
+  var bPro = document.getElementById("b2bStickyPro");
+  if (bPro) bPro.addEventListener("click", function(ev){
+    if (!isAllowedTap(ev)) return;
+    window._b2bTapTrustedTs = Date.now();
+    sendCta();
+    var proBtn = document.querySelector('form[action*="/order"] button[name="plan"][value="paid"]');
+    if (!proBtn) {
+      var t = pick(auditSel);
+      if (t) t.click();
+      setTimeout(function(){
+        var pb = document.querySelector('form[action*="/order"] button[name="plan"][value="paid"]');
+        if (pb) { pb.scrollIntoView({behavior:"smooth", block:"center"}); pb.click(); }
+      }, 250);
+    } else {
+      proBtn.scrollIntoView({behavior:"smooth", block:"center"});
+      proBtn.click();
+    }
+  });
   var bShare = document.getElementById("b2bStickyShare");
   if (bAudit) bAudit.addEventListener("click", function(ev){
     if (!isAllowedTap(ev)) return;
