@@ -1,5 +1,7 @@
 # saas-churn-nrr-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-qordjr2037-ctrl-b2b-free-tools-776b9588/badge.svg)](https://www.tensorblock.co/mcp/servers/github-qordjr2037-ctrl-b2b-free-tools-776b9588)
+
 Offline B2B SaaS churn reason revenue-impact analyzer, avoidable vs unavoidable churn splitter, and NRR/GRR calculator MCP server + CLI for Claude Desktop, Cursor, and RevOps workflows.
 
 ## Tools
