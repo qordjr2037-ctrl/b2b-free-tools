@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "ad-creative-fatigue-mcp",
+  "display_name": "Meta & LinkedIn Ad Creative Fatigue & Brand Linter MCP",
+  "version": "1.0.0",
+  "description": "Audit Meta and LinkedIn paid social ad creative fatigue (CTR decay, frequency cap, CPA drift), lint copy against brand & platform guardrails, and generate refresh briefs offline.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/ad-creative-fatigue-checker/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/index.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_ad_creative_fatigue",
+      "description": "Score Meta/LinkedIn ad creatives for fatigue using frequency, CTR decay vs baseline, CPA drift, and wasted spend; returns pause/rotate/keep actions."
+    },
+    {
+      "name": "lint_ad_brand_guardrails",
+      "description": "Lint paid social ad copy against character limits (Meta primary/headline, LinkedIn intro/headline), banned claim phrases, compliance triggers, and required CTA/brand terms."
+    },
+    {
+      "name": "generate_creative_refresh_brief",
+      "description": "Generate structured replacement creative test angles (pain hook, social proof, comparison, offer) and PAUSED launch checklist for fatigued ads."
+    }
+  ]
+}

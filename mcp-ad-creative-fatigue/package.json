@@ -1,0 +1,22 @@
+{
+  "name": "ad-creative-fatigue-mcp",
+  "version": "1.0.0",
+  "description": "Offline Meta & LinkedIn paid social ad creative fatigue auditor, brand guardrail linter, and variant brief generator MCP server.",
+  "main": "index.js",
+  "bin": {
+    "ad-creative-fatigue-mcp": "./index.js"
+  },
+  "license": "MIT",
+  "scripts": {
+    "test": "node index.js --self-test"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "meta-ads",
+    "linkedin-ads",
+    "ad-creative",
+    "creative-fatigue",
+    "performance-marketing"
+  ]
+}

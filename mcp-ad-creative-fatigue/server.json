@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/ad-creative-fatigue-mcp",
+  "title": "Meta & LinkedIn Ad Creative Fatigue MCP",
+  "description": "Offline Meta & LinkedIn ad creative fatigue auditor, brand guardrail linter & refresh brief MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools",
+    "source": "github",
+    "subfolder": "mcp-ad-creative-fatigue"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/b2b-free-tools/releases/download/ad-creative-fatigue-mcp-v1.0.0/ad-creative-fatigue-mcp-1.0.0.mcpb",
+      "fileSha256": "12422d22b102660a3824557653c836626d3ed5b546cbe81f4bf692f98b128a62",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

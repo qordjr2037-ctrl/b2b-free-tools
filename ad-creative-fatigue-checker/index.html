@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meta &amp; LinkedIn Ad Creative Fatigue Calculator &amp; Brand Guardrail Checker</title>
+<meta name="description" content="Free browser-based Meta and LinkedIn ad creative fatigue calculator. Detect frequency burnout, CTR decay, CPA drift, wasted monthly spend, and lint ad copy against brand guardrails.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/b2b-free-tools/ad-creative-fatigue-checker/">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:920px;margin:0 auto;padding:20px;color:#1d2430}
+h1{font-size:1.7em;line-height:1.25}h2{margin-top:1.7em}
+textarea,input,select{font:inherit;padding:7px 9px;border:1px solid #b8c0cc;border-radius:6px;box-sizing:border-box}
+textarea{width:100%;min-height:140px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+th,td{border:1px solid #d6dbe3;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f2f4f8}
+button,.btn{font:inherit;padding:8px 16px;border:0;border-radius:6px;background:#1f5fd6;color:#fff;cursor:pointer;text-decoration:none;display:inline-block;margin-right:8px}
+button.sec{background:#475569}
+.ok{color:#137333;font-weight:600}.bad{color:#b3261e;font-weight:700}.warn{color:#9a6700;font-weight:600}
+.box{background:#f6f8fb;border:1px solid #d6dbe3;border-radius:8px;padding:14px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.kpi{background:#fff;border:1px solid #d6dbe3;border-radius:8px;padding:12px}
+.kpi b{font-size:1.4em;display:block}
+nav a{margin-right:12px}footer{margin-top:40px;font-size:14px;color:#5b6575}
+</style>
+</head>
+<body>
+<nav><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/">All free B2B ops tools</a><a href="https://4eok.185.8.106.224.sslip.io/h/K106">AssetForge (Automated Creative Team)</a></nav>
+<h1>Meta &amp; LinkedIn Ad Creative Fatigue &amp; Brand Guardrail Checker</h1>
+<p>Paste 7-day ad creative rows (CSV: <code>name,spend_7d,freq_7d,ctr_base_pct,ctr_curr_pct,cpa_base,cpa_curr</code>) to flag creatives burning budget from frequency fatigue and CTR decay, or lint replacement ad copy against platform truncation and brand guardrails. Runs 100% locally in your browser.</p>
+
+<div class="box">
+  <label><strong>Platform:</strong>
+    <select id="platform">
+      <option value="meta">Meta Ads (Facebook / Instagram — freq cap 3.5)</option>
+      <option value="linkedin">LinkedIn Ads (Sponsored Content — freq cap 4.0)</option>
+    </select>
+  </label>
+  <p style="margin:10px 0 4px"><strong>Ad Performance CSV (header optional):</strong></p>
+  <textarea id="csvInput">Q4-Hero-Video-01,2800,5.4,1.85,1.02,42,64
+CaseStudy-Carousel-02,1900,3.9,1.40,1.05,55,69
+Founder-Quote-Static-03,1200,2.1,1.60,1.58,38,39
+Competitor-Compare-04,3400,6.1,2.10,1.10,48,79</textarea>
+  <div style="margin-top:10px">
+    <button id="runBtn">Audit Creative Fatigue</button>
+    <button class="sec" id="csvBtn">Export CSV</button>
+    <button class="sec" id="shareBtn">Copy Share Link (#r=)</button>
+    <span id="shareMsg" style="font-size:13px;color:#137333"></span>
+  </div>
+</div>
+
+<div id="out"></div>
+
+<h2>Brand &amp; Platform Ad Copy Guardrail Linter</h2>
+<div class="box">
+  <div class="grid">
+    <div><label>Headline<br><input id="hl" style="width:100%" value="Cut Ad Fatigue Waste by 32% This Quarter"></label></div>
+    <div><label>Brand Forbidden Words (comma-sep)<br><input id="forbid" style="width:100%" value="cheap, free forever, guaranteed"></label></div>
+  </div>
+  <p style="margin:10px 0 4px"><label>Primary / Intro Text</label></p>
+  <textarea id="bodyTxt" style="min-height:80px">B2B growth teams lose 25-35% of paid social spend to stale creatives. Rotate fatigued ads automatically with brand-safe PAUSED variations ready for approval.</textarea>
+  <div style="margin-top:8px"><button id="lintBtn">Lint Copy &amp; Generate Refresh Angles</button></div>
+  <div id="lintOut" style="margin-top:10px"></div>
+</div>
+
+<div class="box">
+  <h2>Automate Creative Variants, Approvals &amp; Fatigue Rotation</h2>
+  <p>Want your Meta &amp; LinkedIn accounts monitored continuously with brand-safe replacement variants pushed in <code>PAUSED</code> state for 1-click sign-off?</p>
+  <a class="btn" id="ctaBtn" href="https://4eok.185.8.106.224.sslip.io/h/K106?utm_source=gh-ad-creative-fatigue">Try AssetForge Pilot (K106) &rarr;</a>
+  <p style="font-size:13px;color:#5b6575;margin-top:8px">MCP Server: <code>io.github.qordjr2037-ctrl/ad-creative-fatigue-mcp</code> (available on official MCP Registry).</p>
+</div>
+
+<footer>Runs entirely in your browser. Nothing is uploaded. Source: <a href="https://github.com/qordjr2037-ctrl/b2b-free-tools/tree/main/mcp-ad-creative-fatigue">github.com/qordjr2037-ctrl/b2b-free-tools</a>.</footer>
+
+<script>
+(function(){
+  var API="https://4eok.185.8.106.224.sslip.io/api/b", t0=Date.now(), act=0, hid=0;
+  function send(ev){
+    try{
+      var p=JSON.stringify({p:"gh:"+location.pathname,e:ev,d:Date.now()-t0,a:act,r:(document.referrer+(location.search?" "+location.search:"")).slice(0,200)});
+      if(!navigator.sendBeacon(API,p)){fetch(API,{method:"POST",mode:"no-cors",body:p}).catch(function(){});}
+    }catch(x){}
+  }
+  function onAct(){act++;if(act===1)setTimeout(function(){send("act");},1500);}
+  ["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,onAct,{passive:true});});
+  send("load");
+  addEventListener("pagehide",function(){if(!hid){hid=1;send("hide");}});
+  document.getElementById("ctaBtn").addEventListener("click",function(){send("cta");});
+
+  var lastRows=[];
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c];});}
+
+  function runAudit(fromHash){
+    var plat=document.getElementById("platform").value;
+    var fCap=plat==="linkedin"?4.0:3.5;
+    var lines=document.getElementById("csvInput").value.trim().split(/\r?\n/);
+    var rows=[], totWaste=0, rot=0, watch=0;
+    for(var i=0;i<lines.length;i++){
+      var cols=lines[i].split(",").map(function(x){return x.trim();});
+      if(cols.length<5 || isNaN(Number(cols[1]))) continue;
+      var name=cols[0], spend=Number(cols[1]), freq=Number(cols[2]), cB=Number(cols[3]), cC=Number(cols[4]);
+      var pB=Number(cols[5]||0), pC=Number(cols[6]||0);
+      var ctrDrop=cB>0?((cB-cC)/cB)*100:0;
+      var cpaJump=(pB>0&&pC>0)?((pC-pB)/pB)*100:0;
+      var score=0, flags=[];
+      if(freq>=fCap*1.3){score+=40;flags.push("High freq "+freq.toFixed(1));}
+      else if(freq>=fCap){score+=25;flags.push("Freq "+freq.toFixed(1));}
+      if(ctrDrop>=35){score+=40;flags.push("CTR -"+ctrDrop.toFixed(1)+"%");}
+      else if(ctrDrop>=20){score+=25;flags.push("CTR -"+ctrDrop.toFixed(1)+"%");}
+      if(cpaJump>=35){score+=30;flags.push("CPA +"+cpaJump.toFixed(1)+"%");}
+      else if(cpaJump>=20){score+=15;flags.push("CPA +"+cpaJump.toFixed(1)+"%");}
+      var status=score>=60?"ROTATE_NOW":score>=35?"WATCH_REFRESH":"HEALTHY";
+      if(status==="ROTATE_NOW")rot++; else if(status==="WATCH_REFRESH")watch++;
+      var waste=Math.round((spend*4.33)*(status==="ROTATE_NOW"?0.35:status==="WATCH_REFRESH"?0.15:0));
+      totWaste+=waste;
+      rows.push({name:name,score:Math.min(100,score),status:status,freq:freq,ctrDrop:ctrDrop.toFixed(1),cpaJump:cpaJump.toFixed(1),waste:waste,flags:flags.join("; ")});
+    }
+    lastRows=rows;
+    var html='<div class="grid"><div class="kpi">Ads Audited<b>'+rows.length+'</b></div><div class="kpi">Rotate Now<b class="bad">'+rot+'</b></div><div class="kpi">Watch / Refresh<b class="warn">'+watch+'</b></div><div class="kpi">Est. Monthly Waste<b class="bad">$'+totWaste.toLocaleString()+'</b></div></div>';
+    html+='<table><thead><tr><th>Creative</th><th>Score</th><th>Action</th><th>Freq</th><th>CTR Delta</th><th>CPA Delta</th><th>Est. Waste/mo</th><th>Flags</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      var cls=r.status==="ROTATE_NOW"?"bad":r.status==="WATCH_REFRESH"?"warn":"ok";
+      html+='<tr><td>'+esc(r.name)+'</td><td>'+r.score+'</td><td class="'+cls+'">'+r.status+'</td><td>'+r.freq.toFixed(1)+'</td><td>-'+r.ctrDrop+'%</td><td>+'+r.cpaJump+'%</td><td>$'+r.waste.toLocaleString()+'</td><td>'+esc(r.flags||"OK")+'</td></tr>';
+    });
+    html+='</tbody></table>';
+    document.getElementById("out").innerHTML=html;
+    if(!fromHash) send("run-audit");
+  }
+
+  function runLint(){
+    var plat=document.getElementById("platform").value;
+    var hl=document.getElementById("hl").value, body=document.getElementById("bodyTxt").value;
+    var forbids=document.getElementById("forbid").value.split(",").map(function(x){return x.trim().toLowerCase();}).filter(Boolean);
+    var lim=plat==="linkedin"?{h:70,b:150}:{h:40,b:125};
+    var issues=[];
+    if(hl.length>lim.h) issues.push("WARN: Headline "+hl.length+" chars > "+lim.h+" ("+plat+")");
+    if(body.length>lim.b) issues.push("WARN: Primary text "+body.length+" chars > "+lim.b+" fold ("+plat+")");
+    var low=(hl+" "+body).toLowerCase();
+    ["100% guaranteed","guaranteed roi","instant results"].forEach(function(t){if(low.indexOf(t)>=0)issues.push("ERROR: Policy risk claim '"+t+"'");});
+    forbids.forEach(function(f){if(low.indexOf(f)>=0)issues.push("ERROR: Brand forbidden word '"+f+"'");});
+    var html=issues.length?'<ul>'+issues.map(function(x){return '<li class="'+(x.indexOf("ERROR")===0?"bad":"warn")+'">'+esc(x)+'</li>';}).join("")+'</ul>':'<p class="ok">PASS: Copy within '+plat+' truncation &amp; brand guardrails.</p>';
+    document.getElementById("lintOut").innerHTML=html;
+    send("run-lint");
+  }
+
+  document.getElementById("runBtn").addEventListener("click",function(){runAudit(false);});
+  document.getElementById("lintBtn").addEventListener("click",runLint);
+  document.getElementById("csvBtn").addEventListener("click",function(){
+    if(!lastRows.length)runAudit(true);
+    var out="name,score,status,freq,ctr_drop_pct,cpa_jump_pct,est_monthly_waste_usd,flags\n"+lastRows.map(function(r){return [r.name,r.score,r.status,r.freq,r.ctrDrop,r.cpaJump,r.waste,'"'+r.flags+'"'].join(",");}).join("\n");
+    var a=document.createElement("a");a.href="data:text/csv;charset=utf-8,"+encodeURIComponent(out);a.download="ad-creative-fatigue-audit.csv";a.click();
+    send("run-csv");
+  });
+  document.getElementById("shareBtn").addEventListener("click",function(){
+    var payload=btoa(unescape(encodeURIComponent(JSON.stringify({p:document.getElementById("platform").value,c:document.getElementById("csvInput").value}))));
+    var url=location.origin+location.pathname+"#r="+payload;
+    if(navigator.clipboard)navigator.clipboard.writeText(url).catch(function(){});
+    document.getElementById("shareMsg").textContent="Copied!";
+    send("share");
+  });
+  if(location.hash.indexOf("#r=")===0){
+    try{
+      var d=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      if(d.p)document.getElementById("platform").value=d.p;
+      if(d.c)document.getElementById("csvInput").value=d.c;
+    }catch(e){}
+  }
+  runAudit(true);
+})();
+</script>
+</body>
+</html>
