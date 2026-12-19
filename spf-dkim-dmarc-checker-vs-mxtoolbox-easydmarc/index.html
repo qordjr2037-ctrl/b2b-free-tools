@@ -87,15 +87,15 @@ Week 4 — Full Enforcement (p=reject)
     <input type="hidden" name="lang" value="en">
     <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
     <label for="fDomain">Sending domain *</label>
-    <input id="fDomain" name="domain" type="text" required maxlength="600" placeholder="company.com">
+    <input id="fDomain" name="domain" type="text" value="company.com" required maxlength="600" placeholder="company.com">
     <label for="fDns">Current SPF / DKIM / DMARC TXT records (or ESP list) *</label>
-    <textarea id="fDns" name="dns" required maxlength="6000" placeholder="v=spf1 include:_spf.google.com include:sendgrid.net ~all"></textarea>
+    <textarea id="fDns" name="dns" required maxlength="6000" placeholder="v=spf1 include:_spf.google.com include:sendgrid.net ~all">v=spf1 include:_spf.google.com include:sendgrid.net ~all</textarea>
     <label for="fEmail">Work email for delivery notice (optional)</label>
     <input id="fEmail" name="email" type="email" maxlength="600" placeholder="ops@company.com">
     <label class="consent"><input type="checkbox" name="consent" value="on" checked required><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated.</span></label>
     <div class="btn-row">
-      <button class="btn" type="submit">Pay &amp; start · US$ 150 / month</button>
-      <button class="btn sec" type="submit" name="plan" value="free">Try 1 free domain audit first</button>
+      <button class="btn" type="submit" name="plan" value="free" style="background:#16a34a">Get Free 60s Domain Audit Report</button>
+      <button class="btn sec" type="submit">Pay &amp; start · US$ 150 / month</button>
     </div>
   </form>
 </section>
