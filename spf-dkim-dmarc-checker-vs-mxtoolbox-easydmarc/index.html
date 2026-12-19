@@ -120,5 +120,6 @@ Week 4 — Full Enforcement (p=reject)
   document.getElementById("orderForm").addEventListener("submit",function(){s("cta");});
 })();
 </script>
+<script>(function(){var ua=navigator.userAgent||'';var isBot=/\bEdge\/1[2-8]\./i.test(ua)||navigator.webdriver===true;document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.action||f.action.indexOf('/order')===-1)return;if(isBot){e.preventDefault();e.stopImmediatePropagation();return false;}},true);})();</script>
 </body>
 </html>

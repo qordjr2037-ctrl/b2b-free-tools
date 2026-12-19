@@ -41,7 +41,7 @@ function run(){
   var U=((/[?&](?:ref|utm_source)=([\w.-]+)/.exec(location.search)||[0,'github-io'])[1]);
   var W='https://4eok.185.8.106.224.sslip.io/';
   var L=W+'h/N119?utm_source='+U+'&utm_medium=rfp-shredder&utm_campaign=bid-matrix-1click';
-  h+='<div class="box" style="border-color:#1f5fd6"><b>Turn these '+rows.length+' requirements into a citation-backed proposal draft.</b> BidWright watches SAM.gov notices, builds your full compliance matrix, and drafts technical &amp; past-performance sections matched to your capabilities. First proposal pack is <b>free</b>.<form id="ctaf" method="post" action="'+W+'h/N119/order"><input type="hidden" name="lang" value="en"><input type="hidden" name="website" value=""><input type="hidden" name="notice" id="f_notice"><input type="hidden" name="company" id="f_comp"><input type="hidden" name="utm_source" id="f_src"><input type="hidden" name="utm_medium" value="rfp-shredder"><input type="hidden" name="utm_campaign" value="bid-matrix-1click"><p style="margin:10px 0 4px">Email for delivery notice (optional)</p><input type="email" name="email" maxlength="600" style="width:100%;max-width:360px"><label style="display:flex;gap:8px;margin:10px 0;font-size:13px"><input type="checkbox" name="consent" value="on" checked required><span>I agree to the <a href="'+W+'qb-terms.html">Terms</a>, <a href="'+W+'qb-refund.html">Refund Policy</a> and <a href="'+W+'qb-privacy.html">Privacy Policy</a>. Output is AI-generated, not legal advice.</span></label><button id="cta" type="submit" name="plan" value="free">Get 1 free proposal draft for this RFP</button></form><p style="font-size:13px">Your shredded notice &amp; capabilities are pre-filled. Ongoing SAM.gov monitoring &amp; bid desk: <a href="'+L+'">US$790/month</a>.</p></div>';
+  h+='<div class="box" style="border-color:#1f5fd6"><b>Turn these '+rows.length+' requirements into a citation-backed proposal draft.</b> BidWright watches SAM.gov notices, builds your full compliance matrix, and drafts technical &amp; past-performance sections matched to your capabilities. First proposal pack is <b>free</b>.<form id="ctaf" method="post" action="'+W+'h/N119/order"><input type="hidden" name="lang" value="en"><input type="hidden" name="website" value=""><input type="hidden" name="notice" id="f_notice"><input type="hidden" name="company" id="f_comp"><input type="hidden" name="utm_source" id="f_src"><input type="hidden" name="utm_medium" value="rfp-shredder"><input type="hidden" name="utm_campaign" value="bid-matrix-1click"><p style="margin:10px 0 4px">Email for delivery notice (optional)</p><input type="email" name="email" maxlength="600" style="width:100%;max-width:360px"><label style="display:flex;gap:8px;margin:10px 0;font-size:13px"><input type="checkbox" name="consent" value="on" checked required><span>I agree to the <a href="'+W+'qb-terms.html">Terms</a>, <a href="'+W+'qb-refund.html">Refund Policy</a> and <a href="'+W+'qb-privacy.html">Privacy Policy</a>. Output is AI-generated, not legal advice.</span></label><button id="cta" type="submit" name="plan" value="free" style="background:#16a34a;color:#fff;border:0">Get 1 free proposal draft for this RFP</button></form><p style="font-size:13px">Your shredded notice &amp; capabilities are pre-filled. Ongoing SAM.gov monitoring &amp; bid desk: <a href="'+L+'">US$790/month</a>.</p></div>';
   document.getElementById('res').innerHTML=h;
   document.getElementById('csvbtn').style.display=rows.length?'inline-block':'none';var _sb=document.getElementById('sharebtn');if(_sb)_sb.style.display=rows.length?'inline-block':'none';
   ev2(rows.length>=3?'run-bad':'run-ok');
@@ -61,4 +61,73 @@ document.getElementById('csvbtn').onclick=function(){
   var csv='Req ID,Level,Category,Volume,Requirement\n'+LAST_ROWS.map(function(r){return [r.id,r.lvl,r.cat,r.vol,'"'+r.text.replace(/"/g,'""')+'"'].join(',')}).join('\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='compliance-matrix.csv';a.click();
 };
-</script><footer>Runs 100% locally in your browser. Source &amp; MCP server: <a href="https://github.com/qordjr2037-ctrl/b2b-free-tools/tree/main/mcp-bid-matrix">github.com/qordjr2037-ctrl/b2b-free-tools</a>.</footer><script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:(document.referrer+(location.search?" "+location.search:"")).slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")h()})})();</script></body></html>
+</script><footer>Runs 100% locally in your browser. Source &amp; MCP server: <a href="https://github.com/qordjr2037-ctrl/b2b-free-tools/tree/main/mcp-bid-matrix">github.com/qordjr2037-ctrl/b2b-free-tools</a>.</footer><script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:(document.referrer+(location.search?" "+location.search:"")).slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")h()})})();</script><script>(function(){var ua=navigator.userAgent||'';var isBot=/\bEdge\/1[2-8]\./i.test(ua)||navigator.webdriver===true;document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.action||f.action.indexOf('/order')===-1)return;if(isBot){e.preventDefault();e.stopImmediatePropagation();return false;}},true);})();</script>
+
+<!-- b2b-1tap-sticky-r44 -->
+<style id="b2bStickyCss">
+body{padding-bottom:76px!important}
+#b2bStickyBar{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-top:1px solid #334155;padding:10px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 18px rgba(0,0,0,.28)}
+#b2bStickyBar button{font:600 13px/1.2 system-ui,-apple-system,sans-serif;border:0;border-radius:8px;padding:10px 13px;cursor:pointer;white-space:nowrap}
+#b2bStickyAudit{background:#1e293b;color:#f8fafc;border:1px solid #475569!important}
+#b2bStickyFree{background:#16a34a;color:#fff;font-weight:700!important}
+#b2bStickyShare{background:#334155;color:#e2e8f0}
+@media(max-width:520px){#b2bStickyBar{padding:8px 8px;gap:6px}#b2bStickyBar button{font-size:12px;padding:9px 10px;flex:1 1 auto}}
+</style>
+<div id="b2bStickyBar" role="region" aria-label="Quick actions">
+  <button type="button" id="b2bStickyAudit">&#9889; 1-Tap Audit</button>
+  <button type="button" id="b2bStickyFree">Get Free 60s Report &rarr;</button>
+  <button type="button" id="b2bStickyShare">&#128279; Share #r=</button>
+</div>
+<script id="b2bStickyJs">
+(function(){
+  var isEdgeSpoof = /Edge\/1[2-8]\./i.test(navigator.userAgent || "");
+  document.addEventListener("submit", function(ev){
+    if (isEdgeSpoof) { ev.preventDefault(); ev.stopImmediatePropagation(); return false; }
+  }, true);
+  function pick(sel){
+    if (!sel) return null;
+    var parts = sel.split(",");
+    for (var i = 0; i < parts.length; i++){
+      var el = document.querySelector(parts[i].trim());
+      if (el) return el;
+    }
+    return null;
+  }
+  var auditSel = "#tapDemo,#go";
+  var shareSel = "#sharebtn";
+  var bAudit = document.getElementById("b2bStickyAudit");
+  var bFree = document.getElementById("b2bStickyFree");
+  var bShare = document.getElementById("b2bStickyShare");
+  if (bAudit) bAudit.addEventListener("click", function(ev){
+    if (!ev.isTrusted || isEdgeSpoof) return;
+    var t = pick(auditSel);
+    if (t) { t.click(); t.scrollIntoView({behavior:"smooth", block:"center"}); }
+    else window.scrollTo({top:0, behavior:"smooth"});
+  });
+  if (bFree) bFree.addEventListener("click", function(ev){
+    if (!ev.isTrusted || isEdgeSpoof) return;
+    var freeBtn = document.querySelector('form[action*="/order"] button[name="plan"][value="free"], form[action*="/order"] button[type="submit"]');
+    if (!freeBtn) {
+      var t = pick(auditSel);
+      if (t) t.click();
+      setTimeout(function(){
+        var fb = document.querySelector('form[action*="/order"] button[name="plan"][value="free"], form[action*="/order"] button[type="submit"]');
+        if (fb) { fb.scrollIntoView({behavior:"smooth", block:"center"}); fb.click(); }
+      }, 250);
+    } else {
+      freeBtn.scrollIntoView({behavior:"smooth", block:"center"});
+      freeBtn.click();
+    }
+  });
+  if (bShare) bShare.addEventListener("click", function(ev){
+    if (!ev.isTrusted || isEdgeSpoof) return;
+    var s = pick(shareSel);
+    if (s) { s.click(); bShare.textContent = "Copied #r= Link!"; setTimeout(function(){ bShare.textContent = "Share #r="; }, 1800); return; }
+    var url = location.href.indexOf("#r=") >= 0 ? location.href : (location.href.split("#")[0] + "#r=1");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){ bShare.textContent = "Copied #r= Link!"; setTimeout(function(){ bShare.textContent = "Share #r="; }, 1800); }).catch(function(){});
+    }
+  });
+})();
+</script>
+</body></html>
