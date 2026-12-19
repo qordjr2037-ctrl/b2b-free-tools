@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "school-attendance-sis-mcp",
+  "display_name": "K-12 School Attendance & Parent Notice MCP",
+  "version": "1.0.0",
+  "description": "Audit K-12 chronic absenteeism (10% threshold), draft multilingual parent absence follow-up emails (EN/ES/KO), and generate student progress reports offline.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/school-attendance-tracker/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/index.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_chronic_absenteeism",
+      "description": "Audit a K-12 student roster against the 10% chronic absenteeism threshold and 5% early-warning tier, outputting at-risk students and recommended interventions."
+    },
+    {
+      "name": "draft_parent_absence_notice",
+      "description": "Generate a warm, compliant parent absence follow-up email or portal notice in English, Spanish, or Korean with makeup-work and conference scheduling prompts."
+    },
+    {
+      "name": "generate_student_progress_report",
+      "description": "Turn teacher notes, attendance rate, and subject scores into a structured parent-ready monthly student progress report."
+    }
+  ]
+}

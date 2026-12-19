@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/school-attendance-sis-mcp",
+  "title": "K-12 School Attendance & Parent Notice MCP",
+  "description": "Offline K-12 chronic absenteeism auditor, parent absence notice drafter & progress report MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools",
+    "source": "github",
+    "subfolder": "mcp-school-attendance"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/b2b-free-tools/releases/download/school-attendance-sis-mcp-v1.0.0/school-attendance-sis-mcp-1.0.0.mcpb",
+      "fileSha256": "bb0b61d6b1075fb53124979d9496a14f4f866ee2ec07d047d548d2f06aec0936",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
