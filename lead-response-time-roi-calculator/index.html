@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lead response time ROI calculator — speed-to-lead SLA audit &amp; lost revenue</title><meta name="description" content="Calculate how much monthly and annual revenue slow lead response costs your sales or real estate team, and audit >5-minute SLA breaches by lead source. Runs in your browser."><link rel="canonical" href="https://qordjr2037-ctrl.github.io/b2b-free-tools/lead-response-time-roi-calculator/"><style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:0 auto;padding:20px;color:#1d2430}h1{font-size:1.7em;line-height:1.25}h2{margin-top:1.8em}textarea,input,select{font:inherit;padding:6px;border:1px solid #b8c0cc;border-radius:6px;box-sizing:border-box}textarea{width:100%;min-height:140px;font-family:ui-monospace,Consolas,monospace;font-size:13px}table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid #d6dbe3;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f2f4f8}button{font:inherit;padding:8px 16px;border:0;border-radius:6px;background:#1f5fd6;color:#fff;cursor:pointer;margin-right:8px}button.ghost{background:#eef2f9;color:#1d2430;border:1px solid #c5cfe0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.box{background:#f6f8fb;border:1px solid #d6dbe3;border-radius:8px;padding:14px;margin:14px 0}.cta-box{background:#fff8f6;border:1px solid #e6b8b0;border-radius:8px;padding:16px;margin:16px 0}nav a{margin-right:12px}footer{margin-top:40px;font-size:14px;color:#5b6575}.kpi{font-size:1.4em;font-weight:700;color:#b3261e}</style>
 <meta property="og:type" content="website"><meta property="og:title" content="Lead response time ROI calculator — speed-to-lead SLA audit &amp; lost revenue"><meta property="og:description" content="Calculate how much monthly and annual revenue slow lead response costs your sales or real estate team, and audit &gt;5-minute SLA breaches by lead source. Runs in your browser."><meta property="og:url" content="https://qordjr2037-ctrl.github.io/b2b-free-tools/lead-response-time-roi-calculator/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Lead response time ROI calculator — speed-to-lead SLA audit & lost revenue", "url": "https://qordjr2037-ctrl.github.io/b2b-free-tools/lead-response-time-roi-calculator/", "description": "Calculate how much monthly and annual revenue slow lead response costs your sales or real estate team, and audit >5-minute SLA breaches by lead source. Runs in your browser.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DeskWorks AI", "url": "https://qordjr2037-ctrl.github.io/b2b-free-tools/"}}</script>
+<meta property="og:image" content="https://qordjr2037-ctrl.github.io/b2b-free-tools/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://qordjr2037-ctrl.github.io/b2b-free-tools/og-card.png">
 </head><body><nav><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/">Free B2B ops tools</a><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/email-header-analyzer/">Email header analyzer</a><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/flooring-paint-takeoff-calculator/">Flooring &amp; paint takeoff</a><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/churn-lost-revenue-calculator/">Churn lost revenue</a><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/spf-dkim-dmarc-checker/">SPF, DKIM &amp; DMARC checker</a><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/lead-response-time-roi-calculator/">Speed-to-lead ROI</a></nav><h1>Lead response time ROI calculator &amp; speed-to-lead SLA auditor</h1>
 <p>Measure how much closed commission or contract revenue your team loses when inbound leads wait more than 5 minutes for first contact. Built for real estate teams (Follow Up Boss), B2B inside sales, and RevOps. Also available as an offline <a href="https://github.com/qordjr2037-ctrl/b2b-free-tools/tree/main/mcp-lead-response">MCP server &amp; CLI (<code>lead-response-sla-mcp</code>)</a> for Claude Desktop and Cursor.</p>
 <div class="box">
@@ -110,6 +111,14 @@ body{padding-bottom:76px!important}
 <script id="b2bStickyJs">
 (function(){
   var isEdgeSpoof = /Edge\/1[2-8]\./i.test(navigator.userAgent || "") || navigator.webdriver === true;
+  ["pointerdown","touchstart","keydown","click"].forEach(function(evtName){
+    document.addEventListener(evtName, function(ev){
+      if (ev && ev.isTrusted && !isEdgeSpoof) window._b2bTapTrustedTs = Date.now();
+    }, true);
+  });
+  function isAllowedTap(ev){
+    return !isEdgeSpoof && ((ev && ev.isTrusted) || (Date.now() - (window._b2bTapTrustedTs || 0) < 2000));
+  }
   function sendCta(){
     try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:"cta",d:0,a:1,r:(location.search||document.referrer).slice(0,200)}));}catch(_e){}
   }
@@ -126,13 +135,15 @@ body{padding-bottom:76px!important}
   var bFree = document.getElementById("b2bStickyFree");
   var bShare = document.getElementById("b2bStickyShare");
   if (bAudit) bAudit.addEventListener("click", function(ev){
-    if (!ev.isTrusted || isEdgeSpoof) return;
+    if (!isAllowedTap(ev)) return;
+    window._b2bTapTrustedTs = Date.now();
     var t = pick("#go,#run,#runBtn,button[onclick*='run'],button[onclick*='calc']");
     if (t) { t.click(); t.scrollIntoView({behavior:"smooth", block:"center"}); }
     else window.scrollTo({top:0, behavior:"smooth"});
   });
   if (bFree) bFree.addEventListener("click", function(ev){
-    if (!ev.isTrusted || isEdgeSpoof) return;
+    if (!isAllowedTap(ev)) return;
+    window._b2bTapTrustedTs = Date.now();
     sendCta();
     var freeBtn = document.querySelector('form[action*="/order"] button[name="plan"][value="free"], form[action*="/order"] button[type="submit"]');
     if (freeBtn) {
@@ -143,7 +154,8 @@ body{padding-bottom:76px!important}
     }
   });
   if (bShare) bShare.addEventListener("click", function(ev){
-    if (!ev.isTrusted || isEdgeSpoof) return;
+    if (!isAllowedTap(ev)) return;
+    window._b2bTapTrustedTs = Date.now();
     var url = location.href;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(function(){ bShare.textContent = "Copied!"; setTimeout(function(){ bShare.textContent = "Share"; }, 1800); }).catch(function(){});

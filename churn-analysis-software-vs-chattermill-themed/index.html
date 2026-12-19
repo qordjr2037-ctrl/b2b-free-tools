@@ -4,6 +4,7 @@
 <link rel="canonical" href="https://qordjr2037-ctrl.github.io/b2b-free-tools/churn-analysis-software-vs-chattermill-themed/">
 <style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:0 auto;padding:20px;color:#1d2430}h1{font-size:1.75em;line-height:1.25}h2{margin-top:1.7em}input,textarea{font:inherit;padding:8px;border:1px solid #b8c0cc;border-radius:6px;box-sizing:border-box}textarea{width:100%;min-height:110px;font-family:ui-monospace,Consolas,monospace;font-size:13px}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #d6dbe3;padding:8px 10px;text-align:left;vertical-align:top}th{background:#f2f4f8}.box{background:#f6f8fb;border:1px solid #d6dbe3;border-radius:8px;padding:16px;margin:16px 0}.cta{border:2px solid #1f5fd6;background:#f4f7fc}.ok{color:#137333;font-weight:600}.bad{color:#b3261e;font-weight:600}button{font:inherit;padding:9px 16px;border:0;border-radius:6px;background:#1f5fd6;color:#fff;font-weight:600;cursor:pointer}button.paid{background:#137333}nav a{margin-right:12px}footer{margin-top:40px;font-size:14px;color:#5b6575}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a transparent-pricing alternative to Chattermill and Enterpret?","acceptedAnswer":{"@type":"Answer","text":"VoiceDesk clusters cancellation surveys, NPS verbatims, and support tickets by lost ARR at $299/mo flat with no annual enterprise lock-in or sales calls required."}},{"@type":"Question","name":"How fast can I cluster churn reasons and lost MRR?","acceptedAnswer":{"@type":"Answer","text":"Paste raw cancellation verbatims or CSV rows below and receive an automated theme-to-ARR impact report in ~5 seconds."}}]}</script>
+<meta property="og:image" content="https://qordjr2037-ctrl.github.io/b2b-free-tools/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://qordjr2037-ctrl.github.io/b2b-free-tools/og-card.png">
 </head><body>
 <nav><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/">Free B2B ops tools</a><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/churn-lost-revenue-calculator/">Churn Revenue Calculator</a><a href="https://4eok.185.8.106.224.sslip.io/h/O109">VoiceDesk ($299/mo)</a></nav>
 <h1>Customer Feedback &amp; Churn Analysis: VoiceDesk vs Chattermill, Themed &amp; Enterpret</h1>
@@ -60,6 +61,14 @@ body{padding-bottom:76px!important}
 <script id="b2bStickyJs">
 (function(){
   var isEdgeSpoof = /Edge\/1[2-8]\./i.test(navigator.userAgent || "") || navigator.webdriver === true;
+  ["pointerdown","touchstart","keydown","click"].forEach(function(evtName){
+    document.addEventListener(evtName, function(ev){
+      if (ev && ev.isTrusted && !isEdgeSpoof) window._b2bTapTrustedTs = Date.now();
+    }, true);
+  });
+  function isAllowedTap(ev){
+    return !isEdgeSpoof && ((ev && ev.isTrusted) || (Date.now() - (window._b2bTapTrustedTs || 0) < 2000));
+  }
   function sendCta(){
     try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:"cta",d:0,a:1,r:(location.search||document.referrer).slice(0,200)}));}catch(_e){}
   }
@@ -76,13 +85,15 @@ body{padding-bottom:76px!important}
   var bFree = document.getElementById("b2bStickyFree");
   var bShare = document.getElementById("b2bStickyShare");
   if (bAudit) bAudit.addEventListener("click", function(ev){
-    if (!ev.isTrusted || isEdgeSpoof) return;
+    if (!isAllowedTap(ev)) return;
+    window._b2bTapTrustedTs = Date.now();
     var t = pick("#go,#run,#runBtn,button[onclick*='run'],button[onclick*='calc']");
     if (t) { t.click(); t.scrollIntoView({behavior:"smooth", block:"center"}); }
     else window.scrollTo({top:0, behavior:"smooth"});
   });
   if (bFree) bFree.addEventListener("click", function(ev){
-    if (!ev.isTrusted || isEdgeSpoof) return;
+    if (!isAllowedTap(ev)) return;
+    window._b2bTapTrustedTs = Date.now();
     sendCta();
     var freeBtn = document.querySelector('form[action*="/order"] button[name="plan"][value="free"], form[action*="/order"] button[type="submit"]');
     if (freeBtn) {
@@ -93,7 +104,8 @@ body{padding-bottom:76px!important}
     }
   });
   if (bShare) bShare.addEventListener("click", function(ev){
-    if (!ev.isTrusted || isEdgeSpoof) return;
+    if (!isAllowedTap(ev)) return;
+    window._b2bTapTrustedTs = Date.now();
     var url = location.href;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(function(){ bShare.textContent = "Copied!"; setTimeout(function(){ bShare.textContent = "Share"; }, 1800); }).catch(function(){});
