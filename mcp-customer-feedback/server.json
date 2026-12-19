@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/customer-feedback-voc-mcp",
+  "title": "Customer Feedback & Voice of Customer (VoC) MCP",
+  "description": "Offline customer feedback & VoC analyzer: churn reasons, lost ARR impact, themes & NPS triage.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools",
+    "source": "github",
+    "subfolder": "mcp-customer-feedback"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/b2b-free-tools/releases/download/customer-feedback-voc-mcp-v1.0.0/customer-feedback-voc-mcp-1.0.0.mcpb",
+      "fileSha256": "60f5889cd8b40f82f6b1f6800d4567821e40febc9efb38c4eccc829def990ff1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

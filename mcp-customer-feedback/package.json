@@ -1,0 +1,31 @@
+{
+  "name": "customer-feedback-voc-mcp",
+  "version": "1.0.0",
+  "description": "Offline customer feedback & Voice of Customer (VoC) MCP server for churn reasons, lost ARR impact, theme extraction, and triage.",
+  "main": "src/voc.js",
+  "bin": {
+    "customer-feedback-voc-mcp": "bin/customer-feedback-voc-mcp.js"
+  },
+  "scripts": {
+    "start": "node bin/customer-feedback-voc-mcp.js",
+    "test": "node bin/customer-feedback-voc-mcp.js --self-test"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "customer-feedback",
+    "voice-of-customer",
+    "voc",
+    "churn",
+    "nps",
+    "saas-metrics",
+    "arr"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools",
+    "directory": "mcp-customer-feedback"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/churn-lost-revenue-calculator/"
+}

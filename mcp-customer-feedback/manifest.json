@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "customer-feedback-voc-mcp",
+  "display_name": "Customer Feedback & Voice of Customer (VoC) MCP",
+  "version": "1.0.0",
+  "description": "Analyze customer feedback, churn exit interviews, support tickets, and reviews offline for VoC themes, churn risk, and lost ARR impact.",
+  "author": {
+    "name": "VoiceDesk AI",
+    "url": "https://4eok.185.8.106.224.sslip.io/h/O109?utm_source=mcp-registry&utm_medium=mcpb"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/churn-lost-revenue-calculator/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/customer-feedback-voc-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/customer-feedback-voc-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "analyze_customer_feedback",
+      "description": "Classify customer feedback, exit surveys, or support tickets offline into VoC themes, sentiment, churn risk, and estimated ARR at risk."
+    },
+    {
+      "name": "calculate_churn_revenue_impact",
+      "description": "Calculate monthly and 12-month compounded lost ARR from churn rate, ARPA, customer count, and gross margin, plus 1pp retention recovery."
+    },
+    {
+      "name": "extract_voc_themes",
+      "description": "Aggregate a batch of customer comments into ranked VoC themes with urgency scores and representative quotes."
+    }
+  ]
+}
