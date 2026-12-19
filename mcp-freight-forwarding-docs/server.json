@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/freight-forwarding-docs-mcp",
+  "title": "Freight Forwarding Docs & Customs Discrepancy MCP",
+  "description": "Offline Commercial Invoice, Packing List & B/L discrepancy auditor, HS/Incoterms validator MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools",
+    "source": "github",
+    "subfolder": "mcp-freight-forwarding-docs"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/b2b-free-tools/releases/download/freight-forwarding-docs-mcp-v1.0.0/freight-forwarding-docs-mcp-1.0.0.mcpb",
+      "fileSha256": "88fc97ca0ed0390bdc2e7a309706913ddbbb4bcb7c10905ab28726c62da056d9",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

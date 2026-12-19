@@ -1,0 +1,30 @@
+{
+  "name": "freight-forwarding-docs-mcp",
+  "version": "1.0.0",
+  "description": "Offline freight forwarding Commercial Invoice, Packing List, B/L discrepancy auditor, HS/Incoterms 2020 validator, and ops ROI MCP server + CLI.",
+  "license": "MIT",
+  "bin": {
+    "freight-forwarding-docs-mcp": "bin/freight-forwarding-docs-mcp.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "freight-forwarding",
+    "commercial-invoice",
+    "packing-list",
+    "bill-of-lading",
+    "customs",
+    "incoterms",
+    "hs-code",
+    "logistics"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools.git",
+    "directory": "mcp-freight-forwarding-docs"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/commercial-invoice-packing-list-checker/"
+}

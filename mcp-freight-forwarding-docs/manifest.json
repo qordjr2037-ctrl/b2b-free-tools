@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "freight-forwarding-docs-mcp",
+  "display_name": "Freight Forwarding Docs & Customs Discrepancy MCP",
+  "version": "1.0.0",
+  "description": "Audit Commercial Invoice vs Packing List and Bill of Lading offline: catch SKU qty, gross/net weight, HS code, arithmetic, and Incoterms 2020 discrepancies before customs hold.",
+  "author": {
+    "name": "ForwardDoc",
+    "url": "https://4eok.185.8.106.224.sslip.io/h/N103"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/commercial-invoice-packing-list-checker/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/freight-forwarding-docs-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/freight-forwarding-docs-mcp.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_commercial_invoice_vs_packing_list",
+      "description": "Audit Commercial Invoice vs Packing List & B/L for qty, weight, HS code, and arithmetic discrepancies."
+    },
+    {
+      "name": "validate_hs_and_incoterms",
+      "description": "Validate 6-10 digit HS codes and Incoterms 2020 sea/air rules with pre-filing checklist."
+    },
+    {
+      "name": "calculate_forwarder_ops_roi",
+      "description": "Calculate freight forwarder ops labor cost, customs hold risk, and automation ROI."
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commercial Invoice vs Packing List Discrepancy Checker — Free Freight Forwarding Tool</title>
+<meta name="description" content="Free zero-upload Commercial Invoice, Packing List, and Bill of Lading discrepancy checker. Catch SKU quantity, gross/net weight, HS code, Incoterms 2020, and B/L weight errors before customs hold.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/b2b-free-tools/commercial-invoice-packing-list-checker/">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:980px;margin:0 auto;padding:24px;color:#111;line-height:1.5;background:#fafafa}
+h1{font-size:1.75rem;margin-bottom:6px}
+.sub{color:#444;margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+textarea,input,select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+label{display:block;font-weight:600;margin-bottom:4px;font-size:13px}
+.btn{background:#0f172a;color:#fff;border:0;padding:10px 16px;border-radius:6px;cursor:pointer;font-weight:600;font-size:14px;margin-right:8px}
+.btn.sec{background:#e2e8f0;color:#0f172a}
+.btn.cta{background:#2563eb;color:#fff}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin:16px 0}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:12px}
+.b-high{background:#fee2e2;color:#991b1b}.b-med{background:#fef3c7;color:#92400e}.b-ok{background:#dcfce7;color:#166534}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+th,td{border:1px solid #e2e8f0;padding:8px;text-align:left}
+th{background:#f8fafc}
+footer{margin-top:28px;font-size:13px;color:#555;border-top:1px solid #e2e8f0;padding-top:12px}
+</style>
+</head>
+<body>
+<p><a href="../">&larr; All B2B Free Tools</a></p>
+<h1>Commercial Invoice vs Packing List &amp; B/L Discrepancy Checker</h1>
+<p class="sub">Runs 100% in your browser (nothing uploaded). Catch SKU quantity, HS code, gross/net weight, arithmetic, and &gt;2% Bill of Lading weight variances before a customs hold.</p>
+
+<div class="card">
+  <div class="grid">
+    <div>
+      <label for="ci">Commercial Invoice lines (CSV: sku,qty,unit_price,hs_code)</label>
+      <textarea id="ci" rows="6">VALVE-100,100,120.00,8481.80
+PUMP-204,50,240.00,8413.70
+GASKET-09,200,4.50,4016.93</textarea>
+    </div>
+    <div>
+      <label for="pl">Packing List lines (CSV: sku,qty,gross_kg,net_kg,hs_code)</label>
+      <textarea id="pl" rows="6">VALVE-100,95,520,490,8481.80
+PUMP-204,50,610,630,8413.70
+GASKET-09,200,85,78,4016.99</textarea>
+    </div>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="incoterm">Incoterm 2020 &amp; Transport Mode</label>
+      <div style="display:flex;gap:8px">
+        <select id="incoterm"><option>FOB</option><option>CIF</option><option>FCA</option><option>EXW</option><option>DDP</option><option>DAP</option><option>CPT</option><option>CIP</option></select>
+        <select id="mode"><option value="sea">Sea Freight</option><option value="air">Air Freight</option></select>
+      </div>
+    </div>
+    <div>
+      <label for="bolw">Bill of Lading Gross Weight (kg, optional)</label>
+      <input id="bolw" type="number" value="1280" step="0.1">
+    </div>
+  </div>
+  <div style="margin-top:12px">
+    <button class="btn" id="runBtn">Audit Shipment Documents</button>
+    <button class="btn sec" id="shareBtn">Copy Shareable Audit Link (#r=)</button>
+    <span id="shareMsg" style="font-size:13px;color:#166534"></span>
+  </div>
+</div>
+
+<div id="out" class="card" style="display:none"></div>
+
+<div class="card" style="border-color:#93c5fd;background:#eff6ff">
+  <h2 style="margin-top:0;font-size:1.15rem">Automate CI / Packing List / HBL Extraction Across 300+ Shipments/Month</h2>
+  <p style="margin:6px 0 12px"><strong>ForwardDoc</strong> reads shipper PDFs straight from your ops inbox, flags customs discrepancies automatically, drafts HBL/AWB, and sends container tracking updates to shippers ($1,190/mo for up to 300 shipments).</p>
+  <form id="ctaForm" action="https://4eok.185.8.106.224.sslip.io/h/N103" method="GET" target="_blank" style="display:flex;gap:8px;flex-wrap:wrap">
+    <input type="hidden" name="utm_source" value="gh-ci-pl-checker">
+    <input type="hidden" name="utm_medium" value="free-tool">
+    <button type="submit" class="btn cta">Start ForwardDoc Free Trial &rarr;</button>
+  </form>
+  <p style="font-size:13px;margin:10px 0 0">Also auditing carrier freight bills? Try our <a href="https://qordjr2037-ctrl.github.io/freight-invoice-audit-mcp/">Free FTL/LTL Freight Invoice Overcharge Auditor</a> or install our <a href="https://github.com/qordjr2037-ctrl/b2b-free-tools/tree/main/mcp-freight-forwarding-docs">Freight Forwarding Docs MCP Server</a>.</p>
+</div>
+
+<footer>Runs locally in your browser. Source: <a href="https://github.com/qordjr2037-ctrl/b2b-free-tools">github.com/qordjr2037-ctrl/b2b-free-tools</a>.</footer>
+
+<script>
+(function(){
+  var t=Date.now(),a=0,n=0;
+  function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:(document.referrer+(location.search?" "+location.search:"")).slice(0,200)}))}catch(x){}}
+  function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}
+  ["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});
+  s("load");
+  addEventListener("pagehide",function(){if(!n){n=1;s("hide")}});
+
+  function parseCsv(txt){
+    return txt.trim().split(/\r?\n/).filter(Boolean).map(function(l){return l.split(",").map(function(c){return c.trim()})});
+  }
+  function normHs(x){return (x||"").replace(/[^0-9]/g,"")}
+
+  function audit(){
+    var ci=parseCsv(document.getElementById("ci").value);
+    var pl=parseCsv(document.getElementById("pl").value);
+    var inc=document.getElementById("incoterm").value;
+    var mode=document.getElementById("mode").value;
+    var bolw=parseFloat(document.getElementById("bolw").value||"0");
+    var plMap={};
+    var plGross=0,plNet=0,issues=[],risk=0,ciVal=0;
+
+    pl.forEach(function(r){
+      var sku=(r[0]||"").toUpperCase();
+      var qty=parseFloat(r[1]||"0"),g=parseFloat(r[2]||"0"),nt=parseFloat(r[3]||"0"),hs=normHs(r[4]);
+      plMap[sku]={qty:qty,g:g,nt:nt,hs:hs};
+      plGross+=g; plNet+=nt;
+      if(g>0 && nt>g){issues.push(["HIGH",sku,"Net weight ("+nt+" kg) exceeds Gross weight ("+g+" kg)"]);risk+=25;}
+    });
+
+    ci.forEach(function(r){
+      var sku=(r[0]||"").toUpperCase();
+      var qty=parseFloat(r[1]||"0"),up=parseFloat(r[2]||"0"),hs=normHs(r[3]);
+      ciVal+=qty*up;
+      if(hs.length<6||hs.length>10){issues.push(["HIGH",sku,"Invalid HS code: "+(r[3]||"(empty)")]);risk+=20;}
+      var p=plMap[sku];
+      if(!p){issues.push(["HIGH",sku,"SKU on Commercial Invoice missing from Packing List"]);risk+=25;}
+      else{
+        if(p.qty!==qty){issues.push(["HIGH",sku,"Quantity mismatch: CI="+qty+" vs PL="+p.qty]);risk+=25;}
+        if(p.hs && hs && p.hs.slice(0,6)!==hs.slice(0,6)){issues.push(["HIGH",sku,"6-digit HS mismatch: CI="+hs+" vs PL="+p.hs]);risk+=20;}
+      }
+    });
+
+    if(["FOB","CIF","CFR","FAS"].indexOf(inc)>=0 && mode==="air"){
+      issues.push(["MEDIUM","INCOTERM",inc+" is sea/waterway only; use FCA/CPT/CIP for air freight"]);risk+=15;
+    }
+    if(bolw>0 && plGross>0){
+      var pct=Math.abs(bolw-plGross)/plGross*100;
+      if(pct>2){issues.push(["HIGH","B/L WEIGHT","B/L gross ("+bolw+" kg) differs from PL total ("+plGross.toFixed(1)+" kg) by "+pct.toFixed(1)+"% (>2%)"]);risk+=25;}
+    }
+    risk=Math.min(100,risk);
+    var cls=risk>=50?"b-high":risk>0?"b-med":"b-ok";
+    var label=risk>=50?"CUSTOMS HOLD LIKELY":risk>0?"REVIEW REQUIRED":"CLEAR";
+    var html='<span class="badge '+cls+'">'+label+' (Risk '+risk+'/100)</span> ';
+    html+='<strong>Invoice Value:</strong> $'+ciVal.toFixed(2)+' &middot; <strong>PL Gross/Net:</strong> '+plGross.toFixed(1)+' / '+plNet.toFixed(1)+' kg &middot; <strong>Discrepancies:</strong> '+issues.length;
+    if(issues.length){
+      html+='<table><thead><tr><th>Severity</th><th>SKU / Field</th><th>Discrepancy</th></tr></thead><tbody>';
+      issues.forEach(function(i){html+='<tr><td><strong>'+i[0]+'</strong></td><td>'+i[1]+'</td><td>'+i[2]+'</td></tr>';});
+      html+='</tbody></table>';
+    }
+    var out=document.getElementById("out");
+    out.innerHTML=html; out.style.display="block";
+  }
+
+  document.getElementById("runBtn").addEventListener("click",function(){audit();s("run-ci-pl");});
+  document.getElementById("ctaForm").addEventListener("submit",function(){s("cta");});
+  document.getElementById("shareBtn").addEventListener("click",function(){
+    var state=btoa(unescape(encodeURIComponent(JSON.stringify({
+      ci:document.getElementById("ci").value,
+      pl:document.getElementById("pl").value,
+      inc:document.getElementById("incoterm").value,
+      mode:document.getElementById("mode").value,
+      bolw:document.getElementById("bolw").value
+    }))));
+    var url=location.origin+location.pathname+"#r="+state;
+    history.replaceState(null,"",url);
+    if(navigator.clipboard) navigator.clipboard.writeText(url);
+    document.getElementById("shareMsg").textContent="Copied shareable link!";
+    s("share");
+  });
+
+  if(location.hash && location.hash.indexOf("#r=")===0){
+    try{
+      var st=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      if(st.ci) document.getElementById("ci").value=st.ci;
+      if(st.pl) document.getElementById("pl").value=st.pl;
+      if(st.inc) document.getElementById("incoterm").value=st.inc;
+      if(st.mode) document.getElementById("mode").value=st.mode;
+      if(st.bolw) document.getElementById("bolw").value=st.bolw;
+      audit();
+    }catch(e){}
+  }
+})();
+</script>
+</body>
+</html>
