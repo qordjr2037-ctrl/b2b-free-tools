@@ -99,4 +99,18 @@ body{padding-bottom:76px!important}
       freeBtn.scrollIntoView({behavior:"smooth", block:"center"});
       freeBtn.click();
     } else {
-      window.scrollTo({top:0, behavior:"smooth"}
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+  });
+  if (bShare) bShare.addEventListener("click", function(ev){
+    if (!isAllowedTap(ev)) return;
+    window._b2bTapTrustedTs = Date.now();
+    var url = location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){ bShare.textContent = "Copied!"; setTimeout(function(){ bShare.textContent = "Share"; }, 1800); }).catch(function(){});
+    }
+  });
+})();
+</script>
+
+</body></html>
