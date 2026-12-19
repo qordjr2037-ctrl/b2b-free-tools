@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.qordjr2037-ctrl/lead-response-sla-mcp",
   "title": "Lead Response SLA & Speed-to-Lead ROI MCP",
-  "description": "Offline B2B & real estate speed-to-lead SLA auditor and lead response time ROI calculator for RevOps and Follow Up Boss teams.",
+  "description": "Offline speed-to-lead SLA auditor and lead response time ROI calculator MCP for RevOps & FUB.",
   "repository": {
     "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools",
     "source": "github",
