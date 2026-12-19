@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/bid-matrix-mcp",
+  "title": "SAM.gov & Federal RFP Compliance Matrix MCP",
+  "description": "Offline SAM.gov & RFP compliance matrix shredder (shall/must, FAR/DFARS) and Go/No-Go bid scorer MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools",
+    "source": "github",
+    "subfolder": "mcp-bid-matrix"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/b2b-free-tools/releases/download/bid-matrix-mcp-v1.0.0/bid-matrix-mcp-1.0.0.mcpb",
+      "fileSha256": "894981756ec5c7ca399ec48cf1693b63ae9c377ea5918b929b2132114c65c357",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

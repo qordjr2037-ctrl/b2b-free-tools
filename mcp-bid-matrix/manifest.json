@@ -1,0 +1,35 @@
+{
+  "manifest_version": "0.3",
+  "name": "bid-matrix-mcp",
+  "display_name": "SAM.gov & RFP Bid Compliance Matrix MCP",
+  "version": "1.0.0",
+  "description": "Shred SAM.gov solicitations and RFP/SOW text into traceable compliance matrices (shall/must, FAR/DFARS, Section L/M) and run Go/No-Go bid scoring offline.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/rfp-compliance-matrix-generator/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/bid-matrix-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/bid-matrix-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "extract_bid_compliance_matrix",
+      "description": "Shred RFP/SOW/SAM.gov notice text into a numbered Compliance Matrix with FAR/DFARS and NIST/CMMC flags."
+    },
+    {
+      "name": "score_bid_go_nogo",
+      "description": "Score a federal or B2B RFP opportunity (0-100) for Go/No-Go bid decision with risk flags."
+    }
+  ]
+}

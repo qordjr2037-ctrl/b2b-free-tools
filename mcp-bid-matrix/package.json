@@ -1,0 +1,28 @@
+{
+  "name": "bid-matrix-mcp",
+  "version": "1.0.0",
+  "description": "Offline SAM.gov & Federal RFP Compliance Matrix shredder and Go/No-Go bid scorer MCP server + CLI.",
+  "license": "MIT",
+  "bin": {
+    "bid-matrix-mcp": "bin/bid-matrix-mcp.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "bid-matrix",
+    "rfp-compliance",
+    "sam-gov",
+    "govcon",
+    "proposal-management",
+    "far-dfars"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools.git",
+    "directory": "mcp-bid-matrix"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/rfp-compliance-matrix-generator/"
+}
