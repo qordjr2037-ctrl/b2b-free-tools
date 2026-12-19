@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.qordjr2037-ctrl/cnc-rfq-quote-mcp",
   "title": "CNC Machine Shop RFQ Quoting & DFM Checker MCP",
-  "description": "Offline CNC milling/turning RFQ cost estimator, 8-rule DFM manufacturability checker, and quote email drafter MCP.",
+  "description": "Offline CNC milling/turning RFQ cost estimator, 8-rule DFM checker, and quote drafter.",
   "repository": {
     "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools",
     "source": "github",
