@@ -105,13 +105,15 @@ footer{font-size:13px;color:#64748b;margin-top:24px}footer a{color:#1d4ed8}
   <form id="orderForm" method="post" action="https://4eok.185.8.106.224.sslip.io/h/L105/order">
     <input type="hidden" name="lang" value="en">
     <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="b2b-1tap-top" style="margin:0 0 8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="submit" name="plan" value="free" style="padding:10px 16px;border:0;border-radius:8px;background:#16a34a;color:#fff;font-weight:700;font-size:14px;cursor:pointer">&#9889; 1-Tap Free 60s SOC 2 Backup Report (No Email)</button><span style="font-size:12px;color:#64748b">Instant ~60s report · No email required</span></div>
+
     <div><label for="fOrg">GitHub org name and approx. repo count *</label><input id="fOrg" name="org" type="text" value="acme-saas (48 repos)" required maxlength="600" placeholder="acme-saas (48 repos)"></div>
     <div class="btn-row" style="margin:10px 0 6px">
-      <button class="btn" type="submit" name="plan" value="free" style="background:#16a34a;color:#fff;font-weight:700;flex:1;min-width:220px">&#9889; 1-Tap Free 60s SOC 2 Backup Report (No Email)</button>
+      
       <button class="btn sec" type="submit">Pay &amp; start · US$ 100 / month</button>
     </div>
     <details style="margin:6px 0"><summary style="cursor:pointer;font-size:12px;color:#475569">Optional: email copy &amp; compliance notes (not required)</summary>
-      <label for="fEmail" style="margin-top:6px">Work email for delivery notice (optional)</label><input id="fEmail" name="email" type="email" maxlength="600" placeholder="security@company.com">
+      <details style="margin:4px 0"><summary style="cursor:pointer;font-size:12px;color:#64748b">Optional: add work email for delivery copy</summary><div style="margin-top:6px"><input id="fEmail" name="email" type="email" maxlength="600" placeholder="security@company.com"></div></details>
       <div style="margin-top:8px"><label for="fNeeds">Compliance goal and storage (S3/R2) (optional)</label><textarea id="fNeeds" name="needs" maxlength="6000"></textarea></div>
     </details>
     <label class="consent"><input type="checkbox" name="consent" value="on" checked required><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and is not professional legal advice.</span></label>

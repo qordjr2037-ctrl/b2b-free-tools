@@ -76,9 +76,9 @@ function run(fromUser){
   h+='<form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N110/order" onsubmit="b2bTrack(\'cta\')">';
   h+='<input type="hidden" name="lang" value="en"><input type="hidden" name="website" value=""><input type="hidden" name="utm_source" value="'+esc(src)+'"><input type="hidden" name="utm_medium" value="speed-to-lead-1click"><input type="hidden" name="utm_campaign" value="n110-result">';
   h+='<input type="hidden" name="lead" value="'+esc(raw.slice(0,5500))+'"><input type="hidden" name="agent" value="'+esc(summary.slice(0,1500))+'">';
-  h+='<p><label>Team work email (optional — ~5s instant audit): <input type="email" name="email" placeholder="teamlead@yourbrokerage.com" size="32"></label></p>';
-  h+='<p><label><input type="checkbox" name="consent" value="on" checked required> I agree to the Terms &amp; Privacy Policy (Follow Up Boss AI ISA setup).</label></p>';
-  h+='<button type="submit" name="plan" value="free">Get Free 5s SLA Audit Report</button> <button type="submit" name="plan" value="paid" class="ghost">Pay &amp; start · $299/mo</button></form></div>';
+  h+='<div class="b2b-1tap-top" style="margin:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="submit" name="plan" value="free" style="background:#16a34a;color:#fff;font-weight:700;padding:10px 16px;border:0;border-radius:8px;cursor:pointer">1-Tap Free 60s SLA Audit Report (No Email)</button> <button type="submit" name="plan" value="paid" class="ghost">Team Plan · $299/mo</button></div>';
+  h+='<details style="margin:6px 0"><summary style="cursor:pointer;font-size:12px;color:#64748b">Optional: add work email for delivery copy</summary><p style="margin:6px 0"><input type="email" name="email" placeholder="teamlead@yourbrokerage.com" size="32"></p></details>';
+  h+='<p style="font-size:12px;color:#64748b"><label><input type="checkbox" name="consent" value="on" checked required> I agree to the Terms &amp; Privacy Policy (Follow Up Boss AI ISA setup).</label></p></form></div>';
   document.getElementById('out').innerHTML=h;
 }
 document.getElementById('go').onclick=function(){run(true);};
