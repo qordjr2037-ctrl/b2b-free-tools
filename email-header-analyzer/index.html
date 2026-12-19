@@ -61,11 +61,11 @@ function render(){
  var src=getUtmSource(),camp=r.badCount>0?'bec-result-bad':'bec-result-ok';
  h+='<div class="cta-box"><strong>'+(r.badCount>0?r.badCount+' BEC/spoofing signal(s) found — get a full M365 takeover verdict &amp; containment checklist':'Headers look clean, but compromised real mailboxes still pass DMARC')+'</strong><p>Submit these headers directly to NightWatch for a full timeline, Entra ID sign-in check list, and containment write-up (first report free).</p>';
  h+='<form method="post" action="https://4eok.185.8.106.224.sslip.io/h/K120/order" onsubmit="b2bTrack(\'cta\')">';
- h+='<input type="hidden" name="lang" value="en"><input type="hidden" name="utm_source" value="'+esc(src)+'"><input type="hidden" name="utm_medium" value="bec-1click"><input type="hidden" name="utm_campaign" value="'+camp+'">';
+ h+='<input type="hidden" name="lang" value="en"><input type="hidden" name="website" value=""><input type="hidden" name="utm_source" value="'+esc(src)+'"><input type="hidden" name="utm_medium" value="bec-1click"><input type="hidden" name="utm_campaign" value="'+camp+'">';
  h+='<input type="hidden" name="evidence" value="'+esc(raw.slice(0,5500))+'"><input type="hidden" name="context" value="'+esc(summary.slice(0,1500))+'">';
- h+='<p><label>Email for report delivery: <input type="email" name="email" placeholder="security@yourcompany.com" size="32" required></label></p>';
+ h+='<p><label>Work email (optional — ~5s instant report): <input type="email" name="email" placeholder="security@yourcompany.com" size="32"></label></p>';
  h+='<p><label><input type="checkbox" name="consent" value="on" checked required> I agree to the Terms &amp; Privacy Policy (AI-assisted triage report).</label></p>';
- h+='<button type="submit" name="plan" value="free">Get 1 free BEC triage report</button> <button type="submit" class="ghost">Pay &amp; start · $150/mo</button></form></div>';
+ h+='<button type="submit" name="plan" value="free">Get 1 free BEC triage report (~5s instant)</button> <button type="submit" name="plan" value="paid" class="ghost">Pay &amp; start · $150/mo</button></form></div>';
  if(r.hops.length){h+='<h2>Received hops (oldest first)</h2><table><tr><th>#</th><th>From host</th><th>IP</th><th>By</th><th>Time (UTC)</th><th>Delay</th></tr>'+r.hops.map(function(x){return '<tr>'+x.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</table>';}
  document.getElementById('out').innerHTML=h;
 }
@@ -75,6 +75,6 @@ document.getElementById('sample').onclick=function(){
  document.getElementById('trusted').value='contoso.com, yourbank.com';
  render();
 };
-</script><script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:(document.referrer+(location.search?" "+location.search:"")).slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
+</script><script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:(document.referrer+(location.search?" "+location.search:"")).slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")h()})})();</script>
 <script>(function(){document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest("a[href*='/h/']"):null;if(!a)return;try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:"cta",d:0,a:1,r:(location.search||document.referrer).slice(0,200)}))}catch(x){}},true);})();</script>
 </body></html>
