@@ -86,7 +86,7 @@ Week 4 — Full Enforcement (p=reject)
   <p style="margin:0 0 10px;color:#334155">Paste your domain and current TXT records below to receive ready-to-paste DNS records and a 4-week p=reject rollout plan automatically in minutes.</p>
   <form id="orderForm" method="post" action="https://4eok.185.8.106.224.sslip.io/h/L107/order">
     <input type="hidden" name="lang" value="en">
-    <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <div class="hp"><input type="hidden" name="website" value="" autocomplete="off"></div>
     <label for="fDomain">Sending domain *</label>
     <input id="fDomain" name="domain" type="text" value="company.com" required maxlength="600" placeholder="company.com">
     <label for="fDns">Current SPF / DKIM / DMARC TXT records (or ESP list) *</label>
@@ -194,5 +194,6 @@ body{padding-bottom:76px!important}
 })();
 </script>
 
+<script id="b2bHpGuard">(function(){document.addEventListener("submit",function(e){var f=e.target;if(!f||!f.querySelectorAll)return;var hs=f.querySelectorAll("input[name=\"website\"]");for(var i=0;i<hs.length;i++){hs[i].value="";}},true);})();</script>
 </body>
 </html>

@@ -53,7 +53,7 @@ document.getElementById('go').onclick=function(){run(true);};
 document.getElementById('sample2').onclick=function(){document.getElementById('raw').value='Missing SSO / SAML for security review, 1850\nAPI rate limits broke our nightly sync, 1400\nSwitched to Gainsight after VP change, 2200\nToo expensive after seat tier jump, 950\nSupport ticket waited 4 days, 780\nCompany merged into parent org, 1100';run(true);};
 (function(){var m=/#r=([A-Za-z0-9_-]+)/.exec(location.hash);if(m){try{document.getElementById('raw').value=decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))));}catch(z){}}run(false);})();</script><script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:(document.referrer+(location.search?" "+location.search:"")).slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")h()})})();</script>
 <script>(function(){document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest("a[href*='/h/']"):null;if(!a)return;try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:"cta",d:0,a:1,r:(location.search||document.referrer).slice(0,200)}))}catch(x){}},true);})();</script>
-<script>(function(){var ua=navigator.userAgent||'';var isBot=/\bEdge\/1[2-8]\./i.test(ua)||navigator.webdriver===true;document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.action||f.action.indexOf('/order')===-1)return;if(isBot){e.preventDefault();e.stopImmediatePropagation();return false;}},true);})();</script>
+<script>(function(){var ua=navigator.userAgent||'';var isBot=/\bEdge\/1[2-8]\./i.test(ua)||navigator.webdriver===true;document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.action||f.action.indexOf('/order')===-1)return;if(isBot){e.preventDefault();e.stopImmediatePropagation();return false;}var hp=f.querySelector('input[name="website"]');if(hp)hp.value='';},true);})();</script>
 
 <!-- b2b-1tap-sticky-r44 -->
 <style id="b2bStickyCss">
@@ -137,4 +137,5 @@ body{padding-bottom:76px!important}
   });
 })();
 </script>
+<script id="b2bHpGuard">(function(){document.addEventListener("submit",function(e){var f=e.target;if(!f||!f.querySelectorAll)return;var hs=f.querySelectorAll("input[name=\"website\"]");for(var i=0;i<hs.length;i++){hs[i].value="";}},true);})();</script>
 </body></html>

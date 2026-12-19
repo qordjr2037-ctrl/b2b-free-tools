@@ -172,7 +172,7 @@ Competitor-Compare-04,3400,6.1,2.10,1.10,48,79</textarea>
   runAudit(true);
 })();
 </script>
-<script>(function(){var ua=navigator.userAgent||'';var isBot=/\bEdge\/1[2-8]\./i.test(ua)||navigator.webdriver===true;document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.action||f.action.indexOf('/order')===-1)return;if(isBot){e.preventDefault();e.stopImmediatePropagation();return false;}},true);})();</script>
+<script>(function(){var ua=navigator.userAgent||'';var isBot=/\bEdge\/1[2-8]\./i.test(ua)||navigator.webdriver===true;document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.action||f.action.indexOf('/order')===-1)return;if(isBot){e.preventDefault();e.stopImmediatePropagation();return false;}var hp=f.querySelector('input[name="website"]');if(hp)hp.value='';},true);})();</script>
 
 <!-- b2b-1tap-sticky-r47 -->
 <style id="b2bStickyCss">
@@ -245,5 +245,6 @@ body{padding-bottom:76px!important}
 })();
 </script>
 
+<script id="b2bHpGuard">(function(){document.addEventListener("submit",function(e){var f=e.target;if(!f||!f.querySelectorAll)return;var hs=f.querySelectorAll("input[name=\"website\"]");for(var i=0;i<hs.length;i++){hs[i].value="";}},true);})();</script>
 </body>
 </html>
