@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/email-header-bec-mcp",
+  "title": "Email Header & BEC Triage MCP (M365 / Gmail)",
+  "description": "Offline Microsoft 365 & Gmail email header analyzer for BEC, spoofing & lookalike triage.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools",
+    "source": "github",
+    "subfolder": "mcp-email-header"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/b2b-free-tools/releases/download/email-header-bec-mcp-v1.0.0/email-header-bec-mcp-1.0.0.mcpb",
+      "fileSha256": "35544039c99ede12fd5298bbca46e2f2f539d2479ba559259beaa3145ce3838d",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

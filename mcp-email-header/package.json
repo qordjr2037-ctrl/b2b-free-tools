@@ -1,0 +1,29 @@
+{
+  "name": "email-header-bec-mcp",
+  "version": "1.0.0",
+  "description": "Offline Microsoft 365 & Gmail email header analyzer for BEC, spoofing, compauth, and lookalike domain triage (MCP server + CLI).",
+  "license": "MIT",
+  "bin": {
+    "email-header-bec-mcp": "bin/email-header-bec-mcp.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "email-header",
+    "bec",
+    "phishing",
+    "microsoft-365",
+    "dmarc",
+    "spf",
+    "soc",
+    "incident-response"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/email-header-bec-mcp.git"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/email-header-analyzer/"
+}

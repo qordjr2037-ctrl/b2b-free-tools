@@ -1,0 +1,35 @@
+{
+  "manifest_version": "0.3",
+  "name": "email-header-bec-mcp",
+  "display_name": "Email Header & BEC Triage Analyzer (M365 / Gmail)",
+  "version": "1.0.0",
+  "description": "Analyze raw Microsoft 365 and Gmail email headers offline for BEC, spoofing, DMARC/compauth failures, Reply-To mismatches, and lookalike sender domains.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/email-header-bec-mcp"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/email-header-bec-mcp"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/email-header-analyzer/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/email-header-bec-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/email-header-bec-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "analyze_email_headers",
+      "description": "Analyze raw Microsoft 365 or Gmail email headers for BEC, spoofing, DMARC/SPF/DKIM/compauth failures, Reply-To mismatch, lookalike domains, and hop delays."
+    },
+    {
+      "name": "check_lookalike_domain",
+      "description": "Check whether a sender domain is within edit distance 1-2 of trusted company or vendor domains."
+    }
+  ]
+}
