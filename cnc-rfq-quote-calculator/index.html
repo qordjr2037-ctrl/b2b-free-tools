@@ -388,7 +388,7 @@ body{padding-bottom:76px!important}
   if (bAudit) bAudit.addEventListener("click", function(ev){
     if (!isAllowedTap(ev)) return;
     window._b2bTapTrustedTs = Date.now();
-    var t = pick("#go,#run,#runBtn,button[onclick*='run'],button[onclick*='calc']");
+    var t = pick("#go,#run,#runBtn,#calcBtn,#btnCalc,button[onclick*='run'],button[onclick*='calc']");
     if (t) { t.click(); t.scrollIntoView({behavior:"smooth", block:"center"}); }
     else window.scrollTo({top:0, behavior:"smooth"});
   });

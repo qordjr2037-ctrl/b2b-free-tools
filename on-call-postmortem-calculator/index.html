@@ -63,7 +63,7 @@
     out.style.display="block";
     out.innerHTML="<strong>Total Outage:</strong> "+outage+" min &middot; <strong>SLA Budget ("+sla+"%):</strong> "+budget.toFixed(1)+" min &middot; <span class='"+(breached?"bad":"ok")+"'>"+burn.toFixed(1)+"% budget burned"+(breached?" (BREACHED)":"")+"</span><br><strong>Engineering Cost:</strong> $"+engCost.toFixed(0)+" &middot; <strong>Revenue Impact:</strong> $"+revLoss.toFixed(0)+" &middot; <strong>Total Incident Cost:</strong> $"+total.toFixed(0);
     document.getElementById("md").value="# Blameless Postmortem: "+title+"\n\n- **Severity:** "+sev+"\n- **Total Outage:** "+outage+" min (TTD "+ttd+"m + MTTR "+mttr+"m)\n- **SLA Error Budget Burn ("+sla+"%):** "+burn.toFixed(1)+"%\n- **Estimated Total Cost:** $"+total.toFixed(0)+"\n\n## Contributing Factor\n- "+cause+"\n\n## Action Items\n- [ ] Prevent (P0): Add automated guardrail & canary check\n- [ ] Detect (P1): Alert on leading saturation metric before 5xx\n- [ ] Mitigate (P1): Verify 1-click rollback runbook\n";
-    send(breached?"run-bad":"run-ok");
+    if(!isAuto)send(breached?"run-bad":"run-ok");
   }
   document.getElementById("calcBtn").addEventListener("click",function(){run(false);});run(true);
   document.getElementById("copyBtn").addEventListener("click",function(){var m=document.getElementById("md");m.select();try{navigator.clipboard.writeText(m.value)}catch(x){}});
@@ -115,7 +115,7 @@ body{padding-bottom:76px!important}
   if (bAudit) bAudit.addEventListener("click", function(ev){
     if (!isAllowedTap(ev)) return;
     window._b2bTapTrustedTs = Date.now();
-    var t = pick("#go,#run,#runBtn,button[onclick*='run'],button[onclick*='calc']");
+    var t = pick("#go,#run,#runBtn,#calcBtn,#btnCalc,button[onclick*='run'],button[onclick*='calc']");
     if (t) { t.click(); t.scrollIntoView({behavior:"smooth", block:"center"}); }
     else window.scrollTo({top:0, behavior:"smooth"});
   });

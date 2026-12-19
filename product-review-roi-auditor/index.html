@@ -184,7 +184,6 @@ function run(fromUser){
 
 document.getElementById("runBtn").onclick = ()=>run(true);
 document.getElementById("shareBtn").onclick = ()=>{
-  run(true);
   try{ navigator.clipboard.writeText(location.href); document.getElementById("shareBtn").textContent = "Link Copied!"; }catch(_){}
   sendB("share", 0, 0);
 };
