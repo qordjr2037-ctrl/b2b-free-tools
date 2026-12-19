@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "site-search-audit-mcp",
+  "display_name": "Site & Docs Search Zero-Result & Synonym Auditor MCP",
+  "version": "1.0.0",
+  "description": "Audit website/docs search zero-result & no-click queries, generate Elastic/SearchOne synonym rules, and validate sitemap incremental indexing offline.",
+  "author": {
+    "name": "SearchOne",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/site-search-zero-result-auditor/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/index.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_zero_result_queries",
+      "description": "Compute zero-result rate, no-click rate, estimated monthly support-ticket leak, and prioritized query fixes."
+    },
+    {
+      "name": "suggest_search_synonyms",
+      "description": "Generate Elasticsearch/SearchOne synonym rules from failed or abbreviated search queries."
+    },
+    {
+      "name": "audit_sitemap_search_readiness",
+      "description": "Audit sitemap.xml for incremental search indexing readiness (URL count, missing lastmod tags, duplicate slugs)."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/site-search-audit-mcp",
+  "title": "Site & Docs Search Zero-Result Auditor MCP",
+  "description": "Offline site/docs search zero-result auditor, Elastic synonym generator & sitemap readiness MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools",
+    "source": "github",
+    "subfolder": "mcp-site-search-audit"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/b2b-free-tools/releases/download/site-search-audit-mcp-v1.0.0/site-search-audit-mcp-1.0.0.mcpb",
+      "fileSha256": "88bf2bab936d14743fc355a673bcd9d9766cbe29d838865000085149c10f5967",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

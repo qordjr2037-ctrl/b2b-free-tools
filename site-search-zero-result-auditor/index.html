@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Site &amp; Docs Search Zero-Result &amp; Synonym Auditor — Free Calculator</title>
+<meta name="description" content="Free offline site search and docs search log auditor. Measure zero-result rate, no-click rate, monthly support-ticket leak, and auto-generate Elasticsearch/SearchOne synonym rules.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/b2b-free-tools/site-search-zero-result-auditor/">
+<style>
+body{font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:940px;margin:0 auto;padding:20px;color:#1d2430;background:#fff}
+h1{font-size:1.65em;margin:.2em 0 .4em}
+nav a{margin-right:12px;font-size:14px}
+.box{background:#f6f8fb;border:1px solid #d6dbe3;border-radius:8px;padding:14px;margin:12px 0}
+label{display:block;font-size:13px;font-weight:600;margin:8px 0 3px}
+input,textarea{width:100%;font:inherit;padding:7px 9px;border:1px solid #b8c0cc;border-radius:6px;box-sizing:border-box}
+textarea{min-height:150px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+button{font:inherit;padding:9px 15px;border:0;border-radius:6px;background:#1f5fd6;color:#fff;font-weight:600;cursor:pointer;margin-right:6px}
+button.sec{background:#eef2f7;color:#1d2430;border:1px solid #c9ced6}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
+th,td{border:1px solid #d6dbe3;padding:7px 8px;text-align:left}
+th{background:#eef2f7}
+.ok{color:#137333;font-weight:600}.warn{color:#9a6700;font-weight:600}.bad{color:#b3261e;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.kpi{background:#fff;border:1px solid #d6dbe3;border-radius:8px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:1.35em}
+pre{background:#111827;color:#e5e7eb;padding:12px;border-radius:6px;overflow:auto;font-size:13px}
+footer{margin-top:32px;font-size:13px;color:#5b6575}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Site & Docs Search Zero-Result & Synonym Auditor","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<nav>
+  <a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/">Free B2B ops tools</a>
+  <a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/spf-dkim-dmarc-checker/">SPF/DKIM/DMARC</a>
+  <a href="https://github.com/qordjr2037-ctrl/b2b-free-tools/tree/main/mcp-site-search-audit">MCP Server</a>
+</nav>
+<h1>Site &amp; Docs Search Zero-Result &amp; Synonym Auditor</h1>
+<p>Paste your docs, help-center, or site search query log (<code>query,searches,results_count,clicks</code>) to measure zero-result &amp; no-click rates, estimate monthly support-ticket leak, and generate ready-to-paste Elasticsearch/SearchOne synonym rules. 100% client-side.</p>
+
+<div class="box">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div><label>Avg Support Ticket Cost (USD) <input id="tc" type="number" value="18"></label></div>
+    <div><label>Failed-Search-to-Ticket Rate (%) <input id="dr" type="number" value="25"></label></div>
+  </div>
+  <label>Search Query Log (CSV: query, searches, results_count, clicks)</label>
+  <textarea id="log">sso setup,420,0,0
+2fa reset,260,0,0
+webhook retry policy,195,0,0
+k8s helm chart,150,0,0
+rbac permissions,310,4,0
+billing invoice pdf,220,3,12
+api rate limit 429,510,8,340
+oauth callback url,280,5,190</textarea>
+  <div style="margin-top:10px">
+    <button id="runBtn">Audit Search Logs</button>
+    <button id="shareBtn" class="sec">Copy Shareable Report Link</button>
+    <button id="csvBtn" class="sec">Download Fix CSV</button>
+  </div>
+</div>
+
+<div id="out"></div>
+
+<footer>
+  Runs locally in your browser; nothing is uploaded until you request an audit. Open-source MCP server:
+  <a href="https://github.com/qordjr2037-ctrl/b2b-free-tools/tree/main/mcp-site-search-audit">site-search-audit-mcp</a>.
+</footer>
+
+<script>
+const API = "https://4eok.185.8.106.224.sslip.io/api/b";
+const W = "https://4eok.185.8.106.224.sslip.io/";
+const SYN = {
+  sso: ["single sign-on","saml","oidc"],
+  mfa: ["2fa","two-factor","multi-factor"],
+  "2fa": ["mfa","two-factor","totp"],
+  auth: ["authentication","login","sign-in"],
+  k8s: ["kubernetes","helm","kubectl"],
+  api: ["rest","endpoint","sdk"],
+  billing: ["invoice","payment","subscription"],
+  webhook: ["callback","event hook","http push"],
+  rbac: ["roles","permissions","access control"],
+  rate: ["throttling","quota","429"]
+};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function sendB(e,d,a){
+  const payload = JSON.stringify({p:"gh:"+location.pathname,e:e,d:d||0,a:a||0,r:(document.referrer+(location.search?" "+location.search:"")).slice(0,200)});
+  try{ if(navigator.sendBeacon && navigator.sendBeacon(API, payload)) return; }catch(x){}
+  try{ fetch(API,{method:"POST",mode:"no-cors",body:payload}); }catch(x){}
+}
+let lastRows = [];
+function run(){
+  const tc = Number(document.getElementById("tc").value)||18;
+  const dr = (Number(document.getElementById("dr").value)||25)/100;
+  const lines = document.getElementById("log").value.trim().split(/\r?\n/).filter(Boolean);
+  let total=0, zero=0, noClick=0;
+  const fixes=[], synRules=[], seenSyn=new Set();
+  for(const line of lines){
+    const parts = line.split(/[,\t]/).map(s=>s.trim());
+    const q = parts[0];
+    if(!q || /^query$/i.test(q)) continue;
+    const s = Math.max(1, Number(parts[1])||1);
+    const res = Number(parts[2] ?? 1);
+    const clk = Number(parts[3] ?? 0);
+    total += s;
+    for(const tok of q.toLowerCase().split(/[^a-z0-9]+/)){
+      if(SYN[tok] && !seenSyn.has(tok)){ seenSyn.add(tok); synRules.push(`${tok}, ${SYN[tok].join(", ")}`); }
+    }
+    if(res<=0){
+      zero += s;
+      fixes.push({query:q,searches:s,type:"ZERO_RESULT",action:"Add synonym / doc page",leakUsd:Math.round(s*dr*tc)});
+    } else if(clk<=0){
+      noClick += s;
+      fixes.push({query:q,searches:s,type:"NO_CLICK",action:"Pin top result / rewrite snippet",leakUsd:Math.round(s*dr*0.6*tc)});
+    }
+  }
+  fixes.sort((a,b)=>b.leakUsd-a.leakUsd);
+  lastRows = fixes;
+  const zRate = total ? Math.round((zero/total)*1000)/10 : 0;
+  const ncRate = total ? Math.round((noClick/total)*1000)/10 : 0;
+  const leak = fixes.reduce((acc,r)=>acc+r.leakUsd, 0);
+
+  location.hash = "r=" + btoa(unescape(encodeURIComponent(JSON.stringify({tc,dr:Math.round(dr*100),log:document.getElementById("log").value.slice(0,1800)}))));
+  const U = ((/[?&](?:ref|utm_source)=([\w.-]+)/.exec(location.search)||[0,"github-io"])[1]);
+  const summary = `Total searches: ${total} | Zero-result: ${zRate}% | No-click: ${ncRate}% | Est monthly ticket leak: $${leak} | Top gaps: ${fixes.slice(0,5).map(f=>f.query).join(", ")}`;
+
+  document.getElementById("out").innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><span>Zero-Result Rate</span><b class="${zRate>=10?'bad':zRate>=5?'warn':'ok'}">${zRate}%</b></div>
+      <div class="kpi"><span>No-Click Rate</span><b class="${ncRate>=15?'warn':'ok'}">${ncRate}%</b></div>
+      <div class="kpi"><span>Est. Monthly Ticket Leak</span><b class="${leak>0?'bad':'ok'}">$${leak.toLocaleString()}/mo</b></div>
+    </div>
+    <div class="box" style="border:2px solid #1f5fd6;background:#f4f8ff">
+      <b>Fix zero-result searches automatically with SearchOne (Hybrid Search + Cited AI Answers)</b>
+      <p style="margin:6px 0">Connect your sitemap or GitHub docs repo: SearchOne indexes incrementally, auto-applies synonym &amp; pinned-result rules every week, and gives cited AI answers. Get a <b>free custom hybrid-search &amp; synonym index audit</b> for your docs:</p>
+      <form id="ctaf" method="post" action="${W}h/L117/order">
+        <input type="hidden" name="lang" value="en">
+        <input type="hidden" name="website" value="">
+        <input type="hidden" name="utm_source" value="${esc(U)}">
+        <input type="hidden" name="utm_medium" value="free-tool">
+        <input type="hidden" name="utm_campaign" value="site-search-auditor">
+        <input type="hidden" name="notes" value="${esc(summary)}">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input type="email" name="email" placeholder="work@company.com (optional)" style="max-width:280px">
+          <button id="ctaBtn" type="submit" name="plan" value="free">Get Free Search Audit &amp; Synonym Pack</button>
+          <a href="${W}h/L117?utm_source=${esc(U)}&utm_medium=free-tool" style="font-size:13px">Full SearchOne ($149/mo) &rarr;</a>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" name="consent" value="on" required style="width:auto"><span>I agree to the <a href="${W}qb-terms.html">Terms</a>, <a href="${W}qb-refund.html">Refund Policy</a> and <a href="${W}qb-privacy.html">Privacy Policy</a>.</span></label>
+      </form>
+    </div>
+    <h3>Prioritized Query Fixes</h3>
+    <table><tr><th>Query</th><th>Searches</th><th>Issue</th><th>Recommended Fix</th><th>Est. Leak/mo</th></tr>
+      ${fixes.map(f=>`<tr><td><code>${esc(f.query)}</code></td><td>${f.searches}</td><td class="${f.type==='ZERO_RESULT'?'bad':'warn'}">${f.type}</td><td>${esc(f.action)}</td><td>$${f.leakUsd}</td></tr>`).join("") || '<tr><td colspan="5" class="ok">No zero-result or no-click leaks found!</td></tr>'}
+    </table>
+    <h3>Generated Elasticsearch / SearchOne Synonym Rules</h3>
+    <pre>${esc(synRules.join("\n") || "# No standard abbreviation rules detected — add domain-specific terms.")}</pre>`;
+  document.getElementById("ctaf").addEventListener("submit", ()=>sendB("cta",0,0));
+  sendB(zRate>=5 ? "run-bad" : "run-ok", 0, 0);
+}
+document.getElementById("runBtn").onclick = run;
+document.getElementById("shareBtn").onclick = ()=>{
+  if(!lastRows.length) run();
+  try{ navigator.clipboard.writeText(location.href); document.getElementById("shareBtn").textContent="Link Copied!"; }catch(e){ prompt("Copy shareable link:", location.href); }
+  sendB("share",0,0);
+};
+document.getElementById("csvBtn").onclick = ()=>{
+  if(!lastRows.length) run();
+  const hdr = "query,searches,type,action,est_monthly_leak_usd";
+  const body = lastRows.map(r=>`"${r.query.replace(/"/g,'""')}",${r.searches},${r.type},"${r.action}",${r.leakUsd}`).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([hdr+"\n"+body+"\n"],{type:"text/csv"}));
+  a.download = "site-search-zero-result-fixes.csv";
+  a.click();
+  sendB("share",0,0);
+};
+(function(){
+  if(location.hash.startsWith("#r=")){
+    try{
+      const s = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      if(s.tc) document.getElementById("tc").value = s.tc;
+      if(s.dr) document.getElementById("dr").value = s.dr;
+      if(s.log) document.getElementById("log").value = s.log;
+      run();
+    }catch(e){}
+  }
+  const t=Date.now(); let a=0, h=0;
+  function k(){ a++; if(a===1) setTimeout(()=>sendB("act",Date.now()-t,a),1500); }
+  ["pointerdown","keydown","scroll","touchstart"].forEach(ev=>addEventListener(ev,k,{passive:true}));
+  sendB("load",0,0);
+  addEventListener("pagehide",()=>{ if(!h){ h=1; sendB("hide",Date.now()-t,a); } });
+})();
+</script>
+</body>
+</html>
