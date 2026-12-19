@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/shipping-document-cross-check-mcp",
+  "title": "Ocean Import Shipping Document Cross-Check & ISF 10+2 MCP",
+  "description": "Offline ocean import shipping document cross-checker (CI/PL/B/L) and US ISF 10+2 audit MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools",
+    "source": "github",
+    "subfolder": "mcp-shipping-doc"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/b2b-free-tools/releases/download/shipping-document-cross-check-mcp-v1.0.0/shipping-document-cross-check-mcp-1.0.0.mcpb",
+      "fileSha256": "1f0651902b0cba8a59b30f32ad4af48ddbf222d1d63d1301482abd97d0f9fa13",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

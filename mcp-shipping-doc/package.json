@@ -1,0 +1,13 @@
+{
+  "name": "shipping-document-cross-check-mcp",
+  "version": "1.0.0",
+  "description": "Offline MCP server for ocean import shipping document cross-checking (Commercial Invoice, Packing List, B/L) and ISF 10+2 readiness.",
+  "main": "bin/shipping-document-cross-check-mcp.js",
+  "bin": {
+    "shipping-document-cross-check-mcp": "bin/shipping-document-cross-check-mcp.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

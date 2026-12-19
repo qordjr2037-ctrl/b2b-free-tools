@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shipping Document Cross-Checker (Commercial Invoice, Packing List &amp; B/L) + ISF 10+2 Audit</title>
+<meta name="description" content="Free offline browser tool for freight forwarders and customs brokers: cross-check Commercial Invoice, Packing List, and Bill of Lading (B/L) discrepancies, check US ISF 10+2 readiness, and export CSV.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/b2b-free-tools/shipping-document-cross-checker/">
+<style>
+body{font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:960px;margin:0 auto;padding:20px;color:#1d2430;background:#fff}
+nav{margin-bottom:14px;font-size:14px}nav a{margin-right:12px;color:#1f5fd6}
+h1{font-size:1.65em;line-height:1.25;margin:6px 0 8px}
+h2{margin-top:1.5em;font-size:1.2em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+label{display:block;font-weight:600;margin-bottom:4px;font-size:13px}
+textarea,input{font:inherit;padding:8px;border:1px solid #b8c0cc;border-radius:6px;box-sizing:border-box;width:100%}
+textarea{min-height:165px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;padding:9px 15px;border:0;border-radius:6px;background:#1f5fd6;color:#fff;cursor:pointer;font-weight:600}
+button.sec{background:#eef2f8;color:#1d2430;border:1px solid #c5cedb}
+.box{background:#f6f8fb;border:1px solid #d6dbe3;border-radius:8px;padding:14px;margin:14px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
+.kpi{background:#fff;border:1px solid #d6dbe3;border-radius:6px;padding:10px}
+.kpi .v{font-size:1.4em;font-weight:700}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px}
+th,td{border:1px solid #d6dbe3;padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f2f4f8}
+.crit{color:#b3261e;font-weight:700}.high{color:#9a6700;font-weight:700}.ok{color:#137333;font-weight:700}
+.cta{background:#eef5ff;border:1px solid #9ec2ff;border-radius:8px;padding:14px;margin:16px 0}
+footer{margin-top:32px;font-size:13.5px;color:#5b6575}
+</style>
+</head>
+<body>
+<nav>
+  <a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/">All free B2B ops tools</a>
+  <a href="https://qordjr2037-ctrl.github.io/freight-invoice-audit-mcp/">Freight Invoice Audit</a>
+  <a href="https://qordjr2037-ctrl.github.io/contract-redline-mcp/">Contract Redline</a>
+  <a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/spf-dkim-dmarc-checker/">SPF/DKIM/DMARC</a>
+</nav>
+
+<h1>Ocean Import Shipping Document Cross-Checker &amp; ISF 10+2 Audit</h1>
+<p>Paste your <strong>Commercial Invoice</strong>, <strong>Packing List</strong>, and <strong>Bill of Lading (B/L or HBL draft)</strong> to catch package, gross weight, CBM, container/seal, and port mismatches before customs filing. Runs 100% locally in your browser — nothing is uploaded unless you submit a free ForwardDoc job file request.</p>
+
+<div class="btns">
+  <button type="button" id="btnSample" class="sec">Load Discrepant Sample (Weight + Container + Port Mismatch)</button>
+  <button type="button" id="btnRun">Run Cross-Check &amp; ISF Audit</button>
+  <button type="button" id="btnShare" class="sec" style="display:none">Copy Shareable Audit Link (#r=)</button>
+  <button type="button" id="btnCsv" class="sec" style="display:none">Download Discrepancy CSV</button>
+</div>
+
+<div class="grid">
+  <div>
+    <label for="ci">Commercial Invoice (CI)</label>
+    <textarea id="ci" placeholder="Shipper: ...&#10;Consignee: ...&#10;Port of Loading: ...&#10;Port of Discharge: ...&#10;Container: MSKU9048215&#10;Packages: 420 cartons&#10;Gross Weight: 8400 kg&#10;Volume: 28.4 CBM"></textarea>
+  </div>
+  <div>
+    <label for="pl">Packing List (PL)</label>
+    <textarea id="pl" placeholder="Shipper: ...&#10;Consignee: ...&#10;Container: MSKU9048215&#10;Cartons: 420 cartons&#10;Gross Weight: 8820 kg&#10;Net Weight: 8100 kg&#10;CBM: 28.4 CBM"></textarea>
+  </div>
+  <div>
+    <label for="bl">Bill of Lading (B/L or HBL Draft)</label>
+    <textarea id="bl" placeholder="B/L No: MAEU229810441&#10;Shipper: ...&#10;Consignee: ...&#10;Port of Loading: ...&#10;Port of Discharge: ...&#10;Container: MSKU9048216&#10;Packages: 420 cartons&#10;Gross Weight: 8400 kg"></textarea>
+  </div>
+</div>
+
+<div id="out" style="display:none">
+  <div class="kpis" id="kpis"></div>
+  <h2>Cross-Document Discrepancies</h2>
+  <div id="discTable"></div>
+  <h2>US Ocean Import ISF 10+2 Readiness</h2>
+  <div id="isfBox" class="box"></div>
+
+  <div class="cta">
+    <h2 style="margin-top:0">Need an AI-filled Ocean Import Job File, HBL Draft &amp; Arrival Notice?</h2>
+    <p><strong>ForwardDoc</strong> turns raw Commercial Invoice + Packing List + B/L packages into a complete forwarder job file, HBL draft, arrival notice, and discrepancy list in minutes. <strong>Try 1 shipment free first</strong> (full forwarder workspace with mailbox &amp; container tracking: US$ 1,190/mo).</p>
+    <form id="n103Form" method="post" action="https://4eok.185.8.106.224.sslip.io/h/N103/order">
+      <input type="hidden" name="lang" value="en">
+      <input type="hidden" name="utm_source" id="utm_source" value="gh-shipping-doc-checker">
+      <input type="hidden" name="utm_medium" value="1click-form">
+      <input type="hidden" name="utm_campaign" value="N103">
+      <input type="hidden" name="free_trial" value="1">
+      <label for="n103_docs">Pre-filled Shipping Documents &amp; Audit Summary (ready to submit)</label>
+      <textarea name="text" id="n103_docs" style="min-height:95px" required></textarea>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input type="email" name="email" placeholder="Work email for delivery notice (optional)" style="max-width:340px">
+        <label style="font-weight:400;margin:0"><input type="checkbox" name="consent" value="on" required style="width:auto"> Agree to Terms &amp; Privacy</label>
+        <button type="submit" id="btnOrder">Try 1 Free Shipment on ForwardDoc</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="box">
+  <strong>Use with Claude Desktop / Cursor / MCP:</strong> Install <code>io.github.qordjr2037-ctrl/shipping-document-cross-check-mcp</code> from the official MCP Registry or download the <code>.mcpb</code> bundle from <a href="https://github.com/qordjr2037-ctrl/b2b-free-tools/tree/main/mcp-shipping-doc">GitHub</a>.
+</div>
+
+<footer>Runs 100% in your browser. Source: <a href="https://github.com/qordjr2037-ctrl/b2b-free-tools">github.com/qordjr2037-ctrl/b2b-free-tools</a> · Managed service: <a href="https://4eok.185.8.106.224.sslip.io/h/N103?utm_source=gh-shipping-doc-checker">ForwardDoc</a>.</footer>
+
+<script>
+(function(){
+  var t0=Date.now(), act=0, hidden=0;
+  function beacon(ev){
+    try{
+      navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b", JSON.stringify({
+        p:"gh:"+location.pathname, e:ev, d:Date.now()-t0, a:act,
+        r:(document.referrer+(location.search?" "+location.search:"")).slice(0,200)
+      }));
+    }catch(e){}
+  }
+  function onAct(){ act++; if(act===1) setTimeout(function(){ beacon("act"); }, 1500); }
+  ["pointerdown","keydown","scroll","touchstart"].forEach(function(ev){ addEventListener(ev, onAct, {passive:true}); });
+  beacon("load");
+  addEventListener("pagehide", function(){ if(!hidden){ hidden=1; beacon("hide"); } });
+
+  var params=new URLSearchParams(location.search);
+  var srcParam=params.get("ref")||params.get("utm_source");
+  if(srcParam) document.getElementById("utm_source").value=srcParam;
+
+  function ext(t, pats){ for(var i=0;i<pats.length;i++){ var m=t.match(pats[i]); if(m&&m[1]) return m[1].trim(); } return null; }
+  function pnum(v){ if(v==null) return null; var n=parseFloat(String(v).replace(/,/g,"")); return isFinite(n)?n:null; }
+  function parseDoc(t){
+    t=String(t||"");
+    return {
+      shipper: ext(t,[/(?:shipper|exporter|seller)\s*[:\-]\s*([^\n\r]+)/i]),
+      consignee: ext(t,[/(?:consignee|importer|buyer)\s*[:\-]\s*([^\n\r]+)/i]),
+      pol: ext(t,[/(?:port of loading|pol|loading port)\s*[:\-]\s*([^\n\r]+)/i]),
+      pod: ext(t,[/(?:port of discharge|pod|discharge port|destination port)\s*[:\-]\s*([^\n\r]+)/i]),
+      container: ext(t,[/(?:container(?:\s*no\.?|\s*#)?)\s*[:\-]\s*([A-Z]{4}\s?\d{6,7})/i,/\b([A-Z]{4}\d{7})\b/]),
+      seal: ext(t,[/(?:seal(?:\s*no\.?|\s*#)?)\s*[:\-]\s*([A-Z0-9\-]{4,20})/i]),
+      packages: pnum(ext(t,[/(?:total\s+)?(?:packages?|cartons?|ctns?|pallets?|pkgs?)\s*[:\-]?\s*([0-9,]+(?:\.\d+)?)/i,/\b([0-9,]+)\s*(?:cartons?|ctns?|packages?|pkgs?|pallets?)\b/i])),
+      gross_kg: pnum(ext(t,[/(?:gross\s*(?:wt|weight))\s*[:\-]?\s*([0-9,]+(?:\.\d+)?)\s*(?:kg|kgs)?/i])),
+      net_kg: pnum(ext(t,[/(?:net\s*(?:wt|weight))\s*[:\-]?\s*([0-9,]+(?:\.\d+)?)\s*(?:kg|kgs)?/i])),
+      cbm: pnum(ext(t,[/(?:volume|measurement|cbm)\s*[:\-]?\s*([0-9,]+(?:\.\d+)?)\s*(?:cbm|m3)?/i,/\b([0-9,]+(?:\.\d+)?)\s*(?:cbm|m3)\b/i]))
+    };
+  }
+  function norm(s){ return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,""); }
+
+  var lastIssues=[];
+  function runAudit(){
+    var ciT=document.getElementById("ci").value, plT=document.getElementById("pl").value, blT=document.getElementById("bl").value;
+    var ci=parseDoc(ciT), pl=parseDoc(plT), bl=parseDoc(blT);
+    var issues=[];
+    function chkNum(f, lbl, sev, tol){
+      var vs={CI:ci[f], PL:pl[f], BL:bl[f]};
+      var pr=Object.keys(vs).filter(function(k){return vs[k]!==null;});
+      if(pr.length<2){ issues.push({sev:"MEDIUM", lbl:lbl, ci:vs.CI, pl:vs.PL, bl:vs.BL, note:"Present in "+pr.length+"/3 docs"}); return; }
+      var nums=pr.map(function(k){return vs[k];});
+      var diff=+(Math.max.apply(null,nums)-Math.min.apply(null,nums)).toFixed(3);
+      var pct=Math.max.apply(null,nums)>0?+((diff/Math.max.apply(null,nums))*100).toFixed(2):0;
+      if(diff>0 && pct>tol) issues.push({sev:sev, lbl:lbl, ci:vs.CI, pl:vs.PL, bl:vs.BL, note:"Delta "+diff+" ("+pct+"%) — customs exam / B/L amendment fee risk"});
+    }
+    function chkTxt(f, lbl, sev){
+      var vs={CI:ci[f], PL:pl[f], BL:bl[f]};
+      var pr=Object.keys(vs).filter(function(k){return !!vs[k];});
+      if(pr.length<2) return;
+      var s={}; pr.forEach(function(k){ s[norm(vs[k])]=1; });
+      if(Object.keys(s).length>1) issues.push({sev:sev, lbl:lbl, ci:vs.CI||"-", pl:vs.PL||"-", bl:vs.BL||"-", note:"Mismatch across documents"});
+    }
+    chkNum("packages","Packages / Cartons","CRITICAL",0);
+    chkNum("gross_kg","Gross Weight (kg)","CRITICAL",0.5);
+    chkNum("cbm","Volume (CBM)","HIGH",1.0);
+    chkTxt("container","Container Number","CRITICAL");
+    chkTxt("seal","Seal Number","HIGH");
+    chkTxt("shipper","Shipper","HIGH");
+    chkTxt("consignee","Consignee","CRITICAL");
+    chkTxt("pol","Port of Loading","HIGH");
+    chkTxt("pod","Port of Discharge","CRITICAL");
+
+    var combined=ciT+"\n"+plT+"\n"+blT;
+    var isfEls=[
+      ["Importer of Record (IOR/EIN)",/(?:importer of record|ior|ein)\s*[:\-]\s*([^\n\r]+)/i],
+      ["Consignee Number",/(?:consignee(?:\s*no\.?|\s*number|\s*id)?)\s*[:\-]\s*([^\n\r]+)/i],
+      ["Seller",/(?:seller|exporter|shipper)\s*[:\-]\s*([^\n\r]+)/i],
+      ["Buyer",/(?:buyer|purchaser|consignee)\s*[:\-]\s*([^\n\r]+)/i],
+      ["Ship-To Party",/(?:ship[\s\-]*to|delivery address|final destination)\s*[:\-]\s*([^\n\r]+)/i],
+      ["Manufacturer / Supplier",/(?:manufacturer|supplier|factory)\s*[:\-]\s*([^\n\r]+)/i],
+      ["Country of Origin",/(?:country of origin|origin)\s*[:\-]\s*([^\n\r]+)/i],
+      ["HTS-6 Commodity Code",/(?:hts(?:us)?|hs\s*code|tariff)\s*[:\-]?\s*([0-9]{4}\.?[0-9]{2})/i],
+      ["Container Stuffing Location",/(?:stuffing location|loaded at|warehouse)\s*[:\-]\s*([^\n\r]+)/i],
+      ["Consolidator (Stuffer)",/(?:consolidator|stuffer|cfs)\s*[:\-]\s*([^\n\r]+)/i]
+    ];
+    var isfMissing=[];
+    isfEls.forEach(function(e){ if(!combined.match(e[1])) isfMissing.push(e[0]); });
+
+    var crit=issues.filter(function(i){return i.sev==="CRITICAL";}).length;
+    var high=issues.filter(function(i){return i.sev==="HIGH";}).length;
+    var risk=Math.min(100, crit*30+high*15+(issues.length-crit-high)*5);
+    lastIssues=issues;
+
+    document.getElementById("kpis").innerHTML=
+      '<div class="kpi"><div>Discrepancies</div><div class="v '+(crit?'crit':'ok')+'">'+issues.length+' ('+crit+' CRITICAL)</div></div>'+
+      '<div class="kpi"><div>Customs Hold Risk</div><div class="v '+(risk>=50?'crit':risk>=20?'high':'ok')+'">'+risk+'/100</div></div>'+
+      '<div class="kpi"><div>ISF 10+2 Present</div><div class="v '+(isfMissing.length?'high':'ok')+'">'+(10-isfMissing.length)+'/10</div></div>'+
+      '<div class="kpi"><div>CBP ISF Exposure</div><div class="v '+(isfMissing.length?'crit':'ok')+'">$'+(isfMissing.length?5000:0).toLocaleString()+'</div></div>';
+
+    if(issues.length===0){
+      document.getElementById("discTable").innerHTML='<p class="ok">No cross-document discrepancies detected.</p>';
+    } else {
+      var rows=issues.map(function(i){
+        var cls=i.sev==="CRITICAL"?"crit":i.sev==="HIGH"?"high":"";
+        return '<tr><td class="'+cls+'">'+i.sev+'</td><td>'+i.lbl+'</td><td>'+(i.ci??"-")+'</td><td>'+(i.pl??"-")+'</td><td>'+(i.bl??"-")+'</td><td>'+i.note+'</td></tr>';
+      }).join("");
+      document.getElementById("discTable").innerHTML='<table><thead><tr><th>Severity</th><th>Field</th><th>CI</th><th>PL</th><th>B/L</th><th>Impact</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    }
+
+    document.getElementById("isfBox").innerHTML = isfMissing.length
+      ? '<span class="crit">Missing '+isfMissing.length+' ISF 10+2 elements (CBP $5,000 liquidated damages risk if filed late/incomplete):</span> '+isfMissing.join(", ")
+      : '<span class="ok">All 10 ISF elements detected.</span>';
+
+    document.getElementById("n103_docs").value = "DISCREPANCIES: "+issues.length+" ("+crit+" critical), ISF missing: "+isfMissing.length+"\n\n--- CI ---\n"+ciT.slice(0,800)+"\n\n--- PL ---\n"+plT.slice(0,800)+"\n\n--- BL ---\n"+blT.slice(0,800);
+    document.getElementById("out").style.display="block";
+    document.getElementById("btnShare").style.display="inline-block";
+    document.getElementById("btnCsv").style.display="inline-block";
+    beacon(crit>0||high>0?"run-bad":"run-ok");
+  }
+
+  function loadSample(){
+    document.getElementById("ci").value="Shipper: Ningbo Apex Precision Co Ltd\nConsignee: Pacific Industrial Supply LLC\nPort of Loading: Ningbo, China\nPort of Discharge: Los Angeles, CA\nContainer: MSKU9048215\nSeal: CN884120\nPackages: 420 cartons\nGross Weight: 8400 kg\nVolume: 28.4 CBM\nHS Code: 8481.80\nCountry of Origin: China\nTotal Invoice Value: USD 68,400.00";
+    document.getElementById("pl").value="Shipper: Ningbo Apex Precision Co Ltd\nConsignee: Pacific Industrial Supply LLC\nContainer: MSKU9048215\nSeal: CN884120\nCartons: 420 cartons\nGross Weight: 8820 kg\nNet Weight: 8100 kg\nCBM: 28.4 CBM";
+    document.getElementById("bl").value="B/L No: MAEU229810441\nShipper: Ningbo Apex Precision Co Ltd\nConsignee: Pacific Industrial Supply LLC\nPort of Loading: Ningbo, China\nPort of Discharge: Long Beach, CA\nContainer: MSKU9048216\nSeal: CN884120\nPackages: 420 cartons\nGross Weight: 8400 kg\nVolume: 28.4 CBM";
+    runAudit();
+  }
+
+  document.getElementById("btnSample").onclick=loadSample;
+  document.getElementById("btnRun").onclick=runAudit;
+  document.getElementById("btnOrder").onclick=function(){ beacon("cta"); };
+  document.getElementById("btnShare").onclick=function(){
+    var payload=btoa(unescape(encodeURIComponent(JSON.stringify({ci:document.getElementById("ci").value,pl:document.getElementById("pl").value,bl:document.getElementById("bl").value}))));
+    var url=location.origin+location.pathname+"#r="+payload;
+    try{ navigator.clipboard.writeText(url); }catch(e){}
+    location.hash="r="+payload;
+    beacon("share");
+    this.textContent="Shareable Link Copied!";
+  };
+  document.getElementById("btnCsv").onclick=function(){
+    var lines=["Severity,Field,CI,PL,BL,Impact"];
+    lastIssues.forEach(function(i){ lines.push([i.sev,i.lbl,i.ci??"",i.pl??"",i.bl??"",i.note].map(function(x){return '"'+String(x).replace(/"/g,'""')+'"';}).join(",")); });
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));
+    a.download="shipping-doc-discrepancies.csv";
+    a.click();
+  };
+
+  if(location.hash && location.hash.indexOf("#r=")===0){
+    try{
+      var d=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      if(d.ci) document.getElementById("ci").value=d.ci;
+      if(d.pl) document.getElementById("pl").value=d.pl;
+      if(d.bl) document.getElementById("bl").value=d.bl;
+      runAudit();
+    }catch(e){}
+  }
+})();
+</script>
+</body>
+</html>

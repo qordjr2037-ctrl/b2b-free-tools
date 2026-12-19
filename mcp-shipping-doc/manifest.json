@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "shipping-document-cross-check-mcp",
+  "display_name": "Ocean Import Shipping Document Cross-Check & ISF 10+2 MCP",
+  "version": "1.0.0",
+  "description": "Cross-check Commercial Invoice, Packing List, and Bill of Lading (B/L) offline, audit US ISF 10+2 readiness, and draft Ocean Import Job Files.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/shipping-document-cross-checker/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/shipping-document-cross-check-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/shipping-document-cross-check-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "cross_check_shipping_docs",
+      "description": "Cross-check Commercial Invoice, Packing List, and B/L offline for package, weight, CBM, container, seal, and port discrepancies."
+    },
+    {
+      "name": "check_isf_10_plus_2",
+      "description": "Audit US Ocean Import ISF 10+2 mandatory elements and estimate CBP liquidated damages exposure."
+    },
+    {
+      "name": "generate_ocean_job_file",
+      "description": "Generate an Ocean Import Job File JSON, HBL draft header, and Arrival Notice draft from shipping documents."
+    }
+  ]
+}
