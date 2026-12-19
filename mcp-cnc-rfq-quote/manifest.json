@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "cnc-rfq-quote-mcp",
+  "display_name": "CNC Machine Shop RFQ Quoting & DFM Checker MCP",
+  "version": "1.0.0",
+  "description": "Estimate CNC milling/turning RFQ pricing with quantity breaks, audit 8 DFM manufacturability rules, and draft buyer-ready quote emails offline.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/cnc-rfq-quote-calculator/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/cnc-rfq-quote-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/cnc-rfq-quote-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "estimate_cnc_quote",
+      "description": "Estimate CNC milling/turning RFQ unit price, cycle time, setup hours, and quantity price breaks."
+    },
+    {
+      "name": "check_dfm_warnings",
+      "description": "Audit CNC part geometry against 8 manufacturability (DFM) rules with cost impact and redesign tips."
+    },
+    {
+      "name": "draft_rfq_quote_email",
+      "description": "Generate a buyer-ready CNC digital quote email with price breaks, DFM notes, and 3-day follow-up subject."
+    }
+  ]
+}

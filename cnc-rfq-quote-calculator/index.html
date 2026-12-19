@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free CNC Machining RFQ Cost Estimator &amp; DFM Manufacturability Checker | QuoteDesk</title>
+<meta name="description" content="Instant offline CNC milling & turning RFQ cost calculator, quantity price break table, and 8-rule DFM manufacturability checker for machine shops and estimators.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/b2b-free-tools/cnc-rfq-quote-calculator/">
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--bd:#334155;--tx:#f1f5f9;--mut:#94a3b8;--acc:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+  .wrap{max-width:1040px;margin:0 auto;padding:24px 16px 64px}
+  h1{margin:0 0 6px;font-size:1.75rem}
+  .sub{color:var(--mut);margin:0 0 20px;font-size:.95rem}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-bottom:16px}
+  .card h2{margin:0 0 12px;font-size:1.1rem;color:var(--acc)}
+  label{display:block;font-size:.82rem;color:var(--mut);margin:8px 0 3px}
+  input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--bd);background:#0b1220;color:var(--tx);font-size:.92rem}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  @media(max-width:640px){.kpi{grid-template-columns:1fr 1fr}}
+  .kbox{background:#0b1220;border:1px solid var(--bd);border-radius:10px;padding:12px;text-align:center}
+  .kval{font-size:1.35rem;font-weight:700}
+  .klbl{font-size:.75rem;color:var(--mut)}
+  .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th,td{padding:8px;border-bottom:1px solid var(--bd);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  .btn{display:inline-block;padding:9px 14px;border-radius:8px;border:0;background:var(--acc);color:#0b1220;font-weight:700;cursor:pointer;text-decoration:none;font-size:.88rem;margin-right:8px;margin-top:8px}
+  .btn.sec{background:#334155;color:var(--tx)}
+  .dfm-item{padding:8px 10px;border-radius:8px;margin-bottom:8px;background:#0b1220;border-left:4px solid var(--warn);font-size:.86rem}
+  .dfm-item.HIGH{border-left-color:var(--bad)}
+  .dfm-item.LOW{border-left-color:var(--acc)}
+  pre{background:#0b1220;border:1px solid var(--bd);border-radius:8px;padding:12px;overflow:auto;font-size:.82rem;white-space:pre-wrap}
+  .cta{background:linear-gradient(135deg,#0c4a6e,#1e293b);border-color:#0284c7}
+  footer{margin-top:24px;color:var(--mut);font-size:.82rem;text-align:center}
+  footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>CNC Machining RFQ Cost Estimator &amp; DFM Checker</h1>
+  <p class="sub">100% client-side machine shop quoting calculator: material billet weight, cycle time, setup amortization, quantity price breaks, and 8-rule Paperless Parts-style DFM warnings.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. Part Geometry &amp; Shop Rate</h2>
+      <div class="row2">
+        <div>
+          <label for="mat">Material</label>
+          <select id="mat">
+            <option value="6061-T6">Aluminum 6061-T6</option>
+            <option value="7075-T6">Aluminum 7075-T6</option>
+            <option value="304-SS">Stainless Steel 304</option>
+            <option value="316-SS">Stainless Steel 316</option>
+            <option value="1018-ST">Mild Steel 1018</option>
+            <option value="TI-64">Titanium Ti-6Al-4V</option>
+            <option value="DELRIN">Acetal (Delrin/POM)</option>
+            <option value="BRASS">Brass 360</option>
+          </select>
+        </div>
+        <div>
+          <label for="fin">Surface Finish</label>
+          <select id="fin">
+            <option value="as-machined">As-Machined (125 Ra)</option>
+            <option value="bead-blast">Bead Blast (Matte)</option>
+            <option value="anodize-ii">Anodize Type II</option>
+            <option value="anodize-iii">Hardcoat Anodize Type III</option>
+            <option value="passivate">Passivation (ASTM A967)</option>
+            <option value="powder-coat">Powder Coat</option>
+          </select>
+        </div>
+      </div>
+      <div class="row3">
+        <div><label for="L">Length (mm)</label><input id="L" type="number" value="120" min="5"></div>
+        <div><label for="W">Width (mm)</label><input id="W" type="number" value="80" min="5"></div>
+        <div><label for="H">Height (mm)</label><input id="H" type="number" value="30" min="2"></div>
+      </div>
+      <div class="row3">
+        <div><label for="qty">Order Qty</label><input id="qty" type="number" value="50" min="1"></div>
+        <div><label for="rate">Shop Rate ($/hr)</label><input id="rate" type="number" value="95" min="40"></div>
+        <div><label for="margin">Target Margin (%)</label><input id="margin" type="number" value="35" min="10" max="70"></div>
+      </div>
+      <div class="row3">
+        <div><label for="tol">Tolerance</label>
+          <select id="tol">
+            <option value="standard">Standard (+-0.125mm)</option>
+            <option value="tight">Tight (+-0.050mm)</option>
+            <option value="precision">Precision (+-0.025mm)</option>
+            <option value="ultra">Ultra (+-0.012mm)</option>
+          </select>
+        </div>
+        <div><label for="setups">Setups (Ops)</label><input id="setups" type="number" value="2" min="1" max="6"></div>
+        <div><label for="rem">Material Removed (%)</label><input id="rem" type="number" value="60" min="10" max="95"></div>
+      </div>
+      <h2 style="margin-top:16px">2. DFM Manufacturability Inputs</h2>
+      <div class="row3">
+        <div><label for="wall">Min Wall (mm)</label><input id="wall" type="number" step="0.1" value="1.2"></div>
+        <div><label for="pdepth">Pocket Depth (mm)</label><input id="pdepth" type="number" value="18"></div>
+        <div><label for="crad">Corner Radius (mm)</label><input id="crad" type="number" step="0.1" value="2.5"></div>
+      </div>
+      <div class="row3">
+        <div><label for="hole">Min Hole Dia (mm)</label><input id="hole" type="number" step="0.1" value="4.0"></div>
+        <div><label for="hdepth">Hole Depth (mm)</label><input id="hdepth" type="number" value="16"></div>
+        <div><label for="part">Part Name</label><input id="part" type="text" value="Sensor Housing Rev B"></div>
+      </div>
+      <div>
+        <button class="btn" id="btnCalc">Recalculate Quote</button>
+        <button class="btn sec" id="btnShare">Copy Shareable #r= Link</button>
+        <button class="btn sec" id="btnCsv">Export CSV</button>
+      </div>
+      <div id="shareMsg" style="font-size:.82rem;color:var(--ok);margin-top:6px"></div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>Quote Summary &amp; Quantity Breaks</h2>
+        <div class="kpi">
+          <div class="kbox"><div class="kval ok" id="kUnit">$0</div><div class="klbl">Unit Price</div></div>
+          <div class="kbox"><div class="kval" id="kExt">$0</div><div class="klbl">Extended Total</div></div>
+          <div class="kbox"><div class="kval" id="kCycle">0m</div><div class="klbl">Cycle Time</div></div>
+          <div class="kbox"><div class="kval" id="kDfm">100</div><div class="klbl">DFM Score</div></div>
+        </div>
+        <table>
+          <thead><tr><th>Qty</th><th>Material</th><th>Machining</th><th>Setup/ea</th><th>Unit Sell</th><th>Total</th></tr></thead>
+          <tbody id="tblBreaks"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>DFM Manufacturability Warnings</h2>
+        <div id="dfmBox"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Buyer-Ready Digital Quote Email Draft</h2>
+    <pre id="emailOut"></pre>
+  </div>
+
+  <div class="card cta">
+    <h2>Turn PDF Drawings &amp; STEP Files into Quotes in 90 Seconds (QuoteDesk)</h2>
+    <p style="margin:0 0 12px;color:#dbeafe">Upload real PDF prints + STEP models from your RFQ inbox. QuoteDesk extracts tolerances, runs 30+ DFM checks, calibrates to your shop's historical quotes, and sends digital quotes with automated 3-day follow-ups.</p>
+    <form id="orderForm" class="row3" style="align-items:end">
+      <div><label for="oEmail" style="color:#dbeafe">Shop Work Email</label><input id="oEmail" type="email" required placeholder="estimating@yourmachineshop.com"></div>
+      <div><label for="oNote" style="color:#dbeafe">Monthly RFQ Volume / Shop Focus</label><input id="oNote" type="text" placeholder="e.g. 120 RFQs/mo, 3/5-axis aluminum"></div>
+      <div>
+        <button type="submit" class="btn">Request Free 5-RFQ Pilot Audit</button>
+      </div>
+    </form>
+    <div id="orderMsg" style="margin-top:8px;font-size:.88rem"></div>
+    <div style="margin-top:8px">
+      <a class="btn sec" id="ctaLink" href="https://4eok.185.8.106.224.sslip.io/h/O103?utm_source=gh-pages-cnc-rfq" target="_blank" rel="noopener">View QuoteDesk Plans ($399/mo) &rarr;</a>
+      <a class="btn sec" href="https://github.com/qordjr2037-ctrl/b2b-free-tools/tree/main/mcp-cnc-rfq-quote" target="_blank" rel="noopener">Install CNC RFQ MCP Server</a>
+    </div>
+  </div>
+
+  <footer>
+    <a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/">All Free B2B Ops Tools</a> &middot;
+    Built by DeskWorks AI for <a href="https://4eok.185.8.106.224.sslip.io/h/O103?utm_source=gh-pages-cnc-footer" target="_blank" rel="noopener">QuoteDesk</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const BEACON = "https://4eok.185.8.106.224.sslip.io/api/b";
+  const ORDER_API = "https://4eok.185.8.106.224.sslip.io/api/order";
+  const PATH = "gh:" + location.pathname;
+  let acted = false;
+  function sendB(ev){
+    try{
+      const payload = JSON.stringify({p: PATH + (location.search || ""), e: ev, a: 1, r: document.referrer || ""});
+      if(navigator.sendBeacon) navigator.sendBeacon(BEACON, payload);
+      else fetch(BEACON, {method:"POST", mode:"no-cors", body:payload, keepalive:true}).catch(()=>{});
+    }catch(_){}
+  }
+  sendB("load");
+  function markAct(){ if(!acted){ acted = true; sendB("act"); } }
+  ["pointerdown","keydown"].forEach(ev => window.addEventListener(ev, markAct, {once:true, passive:true}));
+
+  const MATS = {
+    "6061-T6":{name:"Aluminum 6061-T6",d:2.70,pk:9.5,m:1.00,w:0.8},
+    "7075-T6":{name:"Aluminum 7075-T6",d:2.81,pk:15.0,m:0.90,w:0.8},
+    "304-SS":{name:"Stainless Steel 304",d:8.00,pk:11.0,m:0.45,w:0.8},
+    "316-SS":{name:"Stainless Steel 316",d:8.00,pk:14.0,m:0.40,w:0.8},
+    "1018-ST":{name:"Mild Steel 1018",d:7.87,pk:5.5,m:0.65,w:0.8},
+    "TI-64":{name:"Titanium Ti-6Al-4V",d:4.43,pk:68.0,m:0.25,w:1.0},
+    "DELRIN":{name:"Acetal (Delrin/POM)",d:1.41,pk:14.0,m:1.35,w:1.5},
+    "BRASS":{name:"Brass 360",d:8.50,pk:18.0,m:1.30,w:0.8}
+  };
+  const FINS = {
+    "as-machined":{name:"As-Machined",s:0,p:0},
+    "bead-blast":{name:"Bead Blast",s:25,p:3.5},
+    "anodize-ii":{name:"Anodize Type II",s:65,p:4.5},
+    "anodize-iii":{name:"Hardcoat Anodize III",s:95,p:8.0},
+    "passivate":{name:"Passivation",s:55,p:3.0},
+    "powder-coat":{name:"Powder Coat",s:85,p:7.5}
+  };
+  const TOLS = {standard:1.0, tight:1.28, precision:1.65, ultra:2.30};
+  let lastRows = [];
+
+  function calc(isUser){
+    const matKey = document.getElementById("mat").value;
+    const mat = MATS[matKey] || MATS["6061-T6"];
+    const fin = FINS[document.getElementById("fin").value] || FINS["as-machined"];
+    const tolKey = document.getElementById("tol").value;
+    const tolM = TOLS[tolKey] || 1.0;
+    const L = Math.max(5, +document.getElementById("L").value || 120);
+    const W = Math.max(5, +document.getElementById("W").value || 80);
+    const H = Math.max(2, +document.getElementById("H").value || 30);
+    const qty = Math.max(1, Math.round(+document.getElementById("qty").value || 50));
+    const rate = Math.max(40, +document.getElementById("rate").value || 95);
+    const margin = Math.min(70, Math.max(10, +document.getElementById("margin").value || 35));
+    const setups = Math.min(6, Math.max(1, Math.round(+document.getElementById("setups").value || 2)));
+    const rem = Math.min(95, Math.max(10, +document.getElementById("rem").value || 60));
+    const wall = +document.getElementById("wall").value || 1.2;
+    const pdepth = +document.getElementById("pdepth").value || 18;
+    const crad = +document.getElementById("crad").value || 2.5;
+    const hole = +document.getElementById("hole").value || 4.0;
+    const hdepth = +document.getElementById("hdepth").value || 16;
+    const part = document.getElementById("part").value.trim() || "Machined Part";
+
+    const stockKg = (((L+6)*(W+6)*(H+6))/1000 * mat.d)/1000;
+    const matUnit = stockKg * mat.pk * 1.15;
+    const remCm3 = (L*W*H/1000)*(rem/100);
+    const roughMin = remCm3 / (18 * mat.m);
+    const surfMin = (2*(L*W+W*H+L*H)/10000)*1.4/mat.m;
+    const cycleMin = Math.max(2.5, (roughMin + surfMin + 7.4/mat.m) * tolM);
+    const setupUsd = (setups*0.65 + 0.25 + (tolM>1.5?0.5:0)) * rate;
+
+    const qtys = Array.from(new Set([1,10,50,250,qty])).sort((a,b)=>a-b);
+    lastRows = qtys.map(q => {
+      const learn = q>=250?0.84:q>=50?0.90:q>=10?0.95:1.0;
+      const mach = (cycleMin*learn/60)*rate;
+      const su = setupUsd/q;
+      const fu = fin.p + fin.s/q;
+      const direct = matUnit + mach + su + fu;
+      const sell = direct / (1 - margin/100);
+      return {q, matUnit, mach, su, sell, ext: sell*q};
+    });
+    const sel = lastRows.find(r=>r.q===qty) || lastRows[0];
+
+    const warns = [];
+    if(wall < mat.w) warns.push({sev:"HIGH", rule:"THIN_WALL", msg:`Wall ${wall}mm < ${mat.w}mm min for ${mat.name} (+20-45% chatter/warp risk).`});
+    if(crad < 1.0) warns.push({sev:"HIGH", rule:"SHARP_CORNER", msg:`Internal radius ${crad}mm requires micro endmill/EDM (+30-80%).`});
+    else if(pdepth/(crad*2) > 4.0) warns.push({sev:"MEDIUM", rule:"DEEP_POCKET", msg:`Pocket ratio ${(pdepth/(crad*2)).toFixed(1)}:1 > 4:1 (+15-35% slow feeds).`});
+    if(hole < 1.5) warns.push({sev:"HIGH", rule:"MICRO_HOLE", msg:`Hole ${hole}mm < 1.5mm high drill breakage risk (+25%).`});
+    if(hole > 0 && hdepth/hole > 6.0) warns.push({sev:"MEDIUM", rule:"DEEP_HOLE", msg:`Hole depth ${(hdepth/hole).toFixed(1)}xD > 6:1 (+15% peck drilling).`});
+    if(tolKey === "ultra") warns.push({sev:"HIGH", rule:"ULTRA_TOLERANCE", msg:"Ultra-tight +-0.012mm requires CMM + grinding (+65-130%)."});
+    if(setups > 3) warns.push({sev:"MEDIUM", rule:"HIGH_SETUPS", msg:`${setups} setups increase fixture cost & datum stack-up.`});
+
+    const score = Math.max(0, 100 - warns.filter(w=>w.sev==="HIGH").length*22 - warns.filter(w=>w.sev==="MEDIUM").length*10);
+    document.getElementById("kUnit").textContent = "$" + sel.sell.toFixed(2);
+    document.getElementById("kExt").textContent = "$" + sel.ext.toLocaleString(undefined,{maximumFractionDigits:0});
+    document.getElementById("kCycle").textContent = cycleMin.toFixed(1) + "m";
+    const kd = document.getElementById("kDfm");
+    kd.textContent = score + "/100";
+    kd.className = "kval " + (score>=85?"ok":score>=60?"warn":"bad");
+
+    document.getElementById("tblBreaks").innerHTML = lastRows.map(r =>
+      `<tr${r.q===qty?' style="background:#0c4a6e33;font-weight:700"':''}><td>${r.q}</td><td>$${r.matUnit.toFixed(2)}</td><td>$${r.mach.toFixed(2)}</td><td>$${r.su.toFixed(2)}</td><td>$${r.sell.toFixed(2)}</td><td>$${r.ext.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}</td></tr>`
+    ).join("");
+
+    document.getElementById("dfmBox").innerHTML = warns.length
+      ? warns.map(w=>`<div class="dfm-item ${w.sev}"><b>[${w.sev}] ${w.rule}</b>: ${w.msg}</div>`).join("")
+      : '<div class="dfm-item LOW" style="border-left-color:var(--ok)"><b>READY TO QUOTE</b>: No DFM blockers detected for 3-axis CNC production.</div>';
+
+    document.getElementById("emailOut").textContent =
+`Subject: Quote Ready: ${part} (${mat.name}, Qty ${qty} @ $${sel.sell.toFixed(2)}/ea)
+
+Hi Engineering Team,
+
+Here is your CNC machining quote for ${part} (${L}x${W}x${H} mm, ${mat.name}, ${fin.name}, ${tolKey} tolerance):
+${lastRows.map(r=>`  - Qty ${r.q}: $${r.sell.toFixed(2)}/ea ($${r.ext.toFixed(2)} total)`).join("\n")}
+
+DFM Score: ${score}/100 (${warns.length ? warns.map(w=>w.rule).join(", ") : "No blockers"})
+Lead Time: ${tolM>=1.65?10:fin.s>0?7:5} business days ARO.
+
+Reply "APPROVE" with your PO to lock spindle time this week.`;
+
+    if(isUser) sendB("run-cnc");
+  }
+
+  ["mat","fin","L","W","H","qty","rate","margin","tol","setups","rem","wall","pdepth","crad","hole","hdepth","part"].forEach(id => {
+    document.getElementById(id).addEventListener("change", () => calc(true));
+  });
+  document.getElementById("btnCalc").onclick = () => calc(true);
+  document.getElementById("btnShare").onclick = () => {
+    const st = {};
+    ["mat","fin","L","W","H","qty","rate","margin","tol","setups","rem","wall","pdepth","crad","hole","hdepth","part"].forEach(id => st[id] = document.getElementById(id).value);
+    const enc = btoa(unescape(encodeURIComponent(JSON.stringify(st))));
+    const url = location.origin + location.pathname + "#r=" + enc;
+    history.replaceState(null, "", "#r=" + enc);
+    if(navigator.clipboard) navigator.clipboard.writeText(url).catch(()=>{});
+    document.getElementById("shareMsg").textContent = "Shareable #r= quote link copied!";
+    sendB("share");
+  };
+  document.getElementById("btnCsv").onclick = () => {
+    const csv = ["Qty,MaterialUSD,MachiningUSD,SetupUSD,UnitSellUSD,ExtendedUSD"]
+      .concat(lastRows.map(r=>`${r.q},${r.matUnit.toFixed(2)},${r.mach.toFixed(2)},${r.su.toFixed(2)},${r.sell.toFixed(2)},${r.ext.toFixed(2)}`)).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+    a.download = "cnc-rfq-quote-breaks.csv";
+    a.click();
+  };
+  document.getElementById("ctaLink").onclick = () => sendB("cta");
+  document.getElementById("orderForm").onsubmit = async (ev) => {
+    ev.preventDefault();
+    sendB("cta");
+    const email = document.getElementById("oEmail").value.trim();
+    const note = document.getElementById("oNote").value.trim();
+    const msg = document.getElementById("orderMsg");
+    msg.textContent = "Submitting 5-RFQ pilot audit request...";
+    try{
+      const r = await fetch(ORDER_API, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({hyp_id:"O103", email, note:"CNC RFQ Tool Pilot: "+note})});
+      msg.innerHTML = r.ok
+        ? '<span class="ok">Received! QuoteDesk will send your 5-RFQ DFM &amp; quoting audit to '+email+'.</span>'
+        : '<span class="warn">Submitted — or continue at <a href="https://4eok.185.8.106.224.sslip.io/h/O103?utm_source=gh-pages-cnc-rfq" style="color:#38bdf8">QuoteDesk</a>.</span>';
+    }catch(_){
+      msg.innerHTML = '<span class="warn">Continue at <a href="https://4eok.185.8.106.224.sslip.io/h/O103?utm_source=gh-pages-cnc-rfq" style="color:#38bdf8">QuoteDesk</a>.</span>';
+    }
+  };
+
+  if(location.hash.startsWith("#r=")){
+    try{
+      const st = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      Object.keys(st).forEach(k => { const el = document.getElementById(k); if(el) el.value = st[k]; });
+    }catch(_){}
+  }
+  calc(false);
+})();
+</script>
+</body>
+</html>

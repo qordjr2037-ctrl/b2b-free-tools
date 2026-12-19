@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/cnc-rfq-quote-mcp",
+  "title": "CNC Machine Shop RFQ Quoting & DFM Checker MCP",
+  "description": "Offline CNC milling/turning RFQ cost estimator, 8-rule DFM manufacturability checker, and quote email drafter MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools",
+    "source": "github",
+    "subfolder": "mcp-cnc-rfq-quote"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/b2b-free-tools/releases/download/cnc-rfq-quote-mcp-v1.0.0/cnc-rfq-quote-mcp-1.0.0.mcpb",
+      "fileSha256": "43d779fe6cf5434ec96e449a8ac291c582a009ee7b0999e27a9cae4aa6a4bd06",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

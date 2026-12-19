@@ -1,0 +1,13 @@
+{
+  "name": "cnc-rfq-quote-mcp",
+  "version": "1.0.0",
+  "description": "Offline MCP server for CNC machine shop RFQ cost estimation, Paperless Parts-style DFM manufacturability checks, and buyer quote drafting.",
+  "main": "bin/cnc-rfq-quote-mcp.js",
+  "bin": {
+    "cnc-rfq-quote-mcp": "bin/cnc-rfq-quote-mcp.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
