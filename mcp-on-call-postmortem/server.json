@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/on-call-postmortem-mcp",
+  "title": "On-Call & Incident Postmortem MCP",
+  "description": "Offline incident SLA/MTTR cost calculator, blameless postmortem generator & on-call fatigue audit.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools",
+    "source": "github",
+    "subfolder": "mcp-on-call-postmortem"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/b2b-free-tools/releases/download/on-call-postmortem-mcp-v1.0.0/on-call-postmortem-mcp-1.0.0.mcpb",
+      "fileSha256": "c3a631ddf1db5267de6884b3e1fda75c1771a775e0dc4246e0ae9edb6159166f",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

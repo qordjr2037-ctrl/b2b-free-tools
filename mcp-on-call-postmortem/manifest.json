@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "on-call-postmortem-mcp",
+  "display_name": "On-Call & Incident Postmortem MCP",
+  "version": "1.0.0",
+  "description": "Calculate incident MTTR/SLA error-budget burn and downtime cost, generate blameless postmortem Markdown, and audit on-call rotation fatigue offline.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/on-call-postmortem-calculator/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/on-call-postmortem-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/on-call-postmortem-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "calculate_incident_sla_mttr",
+      "description": "Calculate incident MTTA, MTTR, monthly SLA error-budget burn, engineering cost, and downtime revenue loss offline."
+    },
+    {
+      "name": "generate_blameless_postmortem",
+      "description": "Generate a structured blameless incident postmortem Markdown report with timeline, 5-Whys starter, and P0/P1 action items."
+    },
+    {
+      "name": "audit_on_call_rotation",
+      "description": "Audit an engineering on-call rotation for fatigue and burnout risk using rotation size, weekly page volume, and after-hours interrupt ratio."
+    }
+  ]
+}

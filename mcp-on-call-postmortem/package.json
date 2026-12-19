@@ -1,0 +1,13 @@
+{
+  "name": "on-call-postmortem-mcp",
+  "version": "1.0.0",
+  "description": "Offline MCP server for incident SLA/MTTR cost calculation, blameless postmortems, and on-call burnout audits.",
+  "license": "MIT",
+  "bin": {
+    "on-call-postmortem-mcp": "bin/on-call-postmortem-mcp.js"
+  },
+  "scripts": {
+    "test": "node bin/on-call-postmortem-mcp.js --self-test"
+  },
+  "keywords": ["mcp", "on-call", "postmortem", "incident", "mttr", "sla", "sre", "devops"]
+}

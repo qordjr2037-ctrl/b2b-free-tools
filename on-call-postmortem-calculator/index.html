@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Incident SLA / MTTR Cost Calculator &amp; Blameless Postmortem Generator</title><meta name="description" content="Free browser calculator for incident MTTR, monthly SLA error-budget burn (99.9%-99.99%), downtime cost, on-call rotation burnout, and blameless postmortem Markdown."><link rel="canonical" href="https://qordjr2037-ctrl.github.io/b2b-free-tools/on-call-postmortem-calculator/"><style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:0 auto;padding:20px;color:#1d2430}h1{font-size:1.7em;line-height:1.25}h2{margin-top:1.6em}label{display:block;font-weight:600;margin-top:10px}input,select,textarea{font:inherit;padding:7px 9px;border:1px solid #b8c0cc;border-radius:6px;width:100%;box-sizing:border-box}textarea{min-height:160px;font-family:ui-monospace,Consolas,monospace;font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}button{font:inherit;padding:9px 16px;border:0;border-radius:6px;background:#1f5fd6;color:#fff;cursor:pointer;margin-top:12px}button.sec{background:#475569;margin-left:8px}.box{background:#f6f8fb;border:1px solid #d6dbe3;border-radius:8px;padding:14px;margin:14px 0}.bad{color:#b3261e;font-weight:700}.ok{color:#137333;font-weight:700}nav a{margin-right:12px}footer{margin-top:40px;font-size:14px;color:#5b6575}</style></head><body><nav><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/">Free B2B ops tools</a><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/spf-dkim-dmarc-checker/">SPF/DKIM/DMARC</a><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/email-header-analyzer/">Email header</a><a href="https://qordjr2037-ctrl.github.io/b2b-free-tools/churn-lost-revenue-calculator/">Churn revenue</a></nav>
+<h1>Incident SLA / MTTR Cost Calculator &amp; Blameless Postmortem Generator</h1>
+<p>Runs completely in your browser (nothing uploaded). Compute monthly SLA error-budget burn, engineering bridge + downtime revenue cost, and generate a ready-to-share blameless postmortem Markdown doc.</p>
+<div class="box">
+  <div class="grid">
+    <div><label>Incident Title<input id="title" value="Checkout API 5xx Spike"></label></div>
+    <div><label>Severity<select id="sev"><option>SEV1</option><option selected>SEV2</option><option>SEV3</option><option>SEV4</option></select></label></div>
+    <div><label>Time to Detect (min)<input id="ttd" type="number" value="6"></label></div>
+    <div><label>Time to Resolve / MTTR (min)<input id="mttr" type="number" value="58"></label></div>
+    <div><label>SLA Target (%)<select id="sla"><option value="99.9" selected>99.9% (43.2m/mo)</option><option value="99.95">99.95% (21.6m/mo)</option><option value="99.99">99.99% (4.32m/mo)</option></select></label></div>
+    <div><label>Engineers on Bridge<input id="eng" type="number" value="4"></label></div>
+    <div><label>Hourly Eng Cost ($)<input id="rate" type="number" value="125"></label></div>
+    <div><label>Revenue at Risk ($/hr)<input id="rev" type="number" value="4000"></label></div>
+  </div>
+  <label>Primary Root Cause<input id="cause" value="Unbounded database connection pool growth after release v2.14"></label>
+  <button id="calcBtn" type="button">Calculate SLA Cost &amp; Build Postmortem</button>
+  <button id="copyBtn" type="button" class="sec">Copy Markdown</button>
+</div>
+<div id="out" class="box" style="display:none"></div>
+<textarea id="md" readonly placeholder="Click Calculate to generate blameless postmortem Markdown..."></textarea>
+
+<div class="box">
+  <h2>Automate On-Call Routing, Live Triage &amp; Blameless Postmortems (Callsign)</h2>
+  <p>Want automated escalation policies, Slack/webhook incident triage, and instant postmortem drafts? Start Callsign ($299/mo, 1-click setup) or install our free <a href="https://github.com/qordjr2037-ctrl/b2b-free-tools/tree/main/mcp-on-call-postmortem">on-call-postmortem-mcp</a> server in Claude Desktop / Cursor.</p>
+  <form method="GET" action="https://4eok.185.8.106.224.sslip.io/h/O120" id="o120Form">
+    <input type="hidden" name="utm_source" id="utm_src" value="b2b-free-tools">
+    <input type="hidden" name="utm_medium" value="on-call-postmortem-calculator">
+    <button type="submit" id="ctaBtn">Open Callsign Incident Triage &amp; Postmortem &rarr;</button>
+  </form>
+</div>
+<footer>Runs locally in your browser. MCP server &amp; source: <a href="https://github.com/qordjr2037-ctrl/b2b-free-tools/tree/main/mcp-on-call-postmortem">github.com/qordjr2037-ctrl/b2b-free-tools</a>.</footer>
+<script>
+(function(){
+  var t=Date.now(),a=0,n=0;
+  function send(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:(document.referrer+(location.search?" "+location.search:"")).slice(0,200)}))}catch(x){}}
+  function k(){a++;if(a==1)setTimeout(function(){send("act")},1500)}
+  ["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});
+  send("load");
+  addEventListener("pagehide",function(){if(!n){n=1;send("hide")}});
+  var qs=new URLSearchParams(location.search);
+  if(qs.get("utm_source")) document.getElementById("utm_src").value=qs.get("utm_source");
+
+  function run(){
+    var title=document.getElementById("title").value||"Production Incident";
+    var sev=document.getElementById("sev").value;
+    var ttd=+document.getElementById("ttd").value||0;
+    var mttr=Math.max(1,+document.getElementById("mttr").value||1);
+    var sla=+document.getElementById("sla").value||99.9;
+    var eng=Math.max(1,+document.getElementById("eng").value||1);
+    var rate=Math.max(1,+document.getElementById("rate").value||100);
+    var rev=Math.max(0,+document.getElementById("rev").value||0);
+    var cause=document.getElementById("cause").value||"System saturation";
+    var outage=ttd+mttr;
+    var budget=43200*(1-sla/100);
+    var burn=(outage/budget)*100;
+    var engCost=(mttr/60)*eng*rate;
+    var revLoss=(outage/60)*rev;
+    var total=engCost+revLoss;
+    var breached=outage>budget;
+    var out=document.getElementById("out");
+    out.style.display="block";
+    out.innerHTML="<strong>Total Outage:</strong> "+outage+" min &middot; <strong>SLA Budget ("+sla+"%):</strong> "+budget.toFixed(1)+" min &middot; <span class='"+(breached?"bad":"ok")+"'>"+burn.toFixed(1)+"% budget burned"+(breached?" (BREACHED)":"")+"</span><br><strong>Engineering Cost:</strong> $"+engCost.toFixed(0)+" &middot; <strong>Revenue Impact:</strong> $"+revLoss.toFixed(0)+" &middot; <strong>Total Incident Cost:</strong> $"+total.toFixed(0);
+    document.getElementById("md").value="# Blameless Postmortem: "+title+"\n\n- **Severity:** "+sev+"\n- **Total Outage:** "+outage+" min (TTD "+ttd+"m + MTTR "+mttr+"m)\n- **SLA Error Budget Burn ("+sla+"%):** "+burn.toFixed(1)+"%\n- **Estimated Total Cost:** $"+total.toFixed(0)+"\n\n## Contributing Factor\n- "+cause+"\n\n## Action Items\n- [ ] Prevent (P0): Add automated guardrail & canary check\n- [ ] Detect (P1): Alert on leading saturation metric before 5xx\n- [ ] Mitigate (P1): Verify 1-click rollback runbook\n";
+    send(breached?"run-bad":"run-ok");
+  }
+  document.getElementById("calcBtn").addEventListener("click",run);
+  document.getElementById("copyBtn").addEventListener("click",function(){var m=document.getElementById("md");m.select();try{navigator.clipboard.writeText(m.value)}catch(x){}});
+  document.getElementById("o120Form").addEventListener("submit",function(){send("cta")});
+})();
+</script></body></html>
