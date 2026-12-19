@@ -92,13 +92,13 @@ const T0 = Date.now();
 let acted = false, lastRows = [];
 function sendB(e, a) {
   try {
-    const body = JSON.stringify({ p: PAGE_ID, e, d: Date.now() - T0, a: a ? 1 : 0, r: document.referrer || location.search || "" });
+    const body = JSON.stringify({ p: PAGE_ID, e, d: Date.now() - T0, a: a ? 1 : 0, r: (location.search ? location.search + (document.referrer ? " " + document.referrer : "") : document.referrer).slice(0, 200) });
     navigator.sendBeacon(BEACON_URL, body);
   } catch (_) {}
 }
 sendB("load", false);
 ["pointerdown", "keydown"].forEach(ev => window.addEventListener(ev, () => { if (!acted) { acted = true; sendB("act", true); } }, { once: true, passive: true }));
-window.addEventListener("pagehide", () => sendB("hide", acted));
+window.addEventListener("pagehide", () => sendB("hide", acted)); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") sendB("hide", acted); });
 document.getElementById("ctaBtn").addEventListener("click", () => sendB("cta", true));
 
 function runAudit(userClick) {
