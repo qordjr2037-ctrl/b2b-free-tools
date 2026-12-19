@@ -40,6 +40,9 @@
   footer{margin-top:24px;color:var(--mut);font-size:.82rem;text-align:center}
   footer a{color:var(--acc)}
 </style>
+
+<meta property="og:type" content="website"><meta property="og:title" content="Free CNC Machining RFQ Cost Estimator &amp; DFM Manufacturability Checker | QuoteDesk"><meta property="og:description" content="Instant offline CNC milling &amp; turning RFQ cost calculator, quantity price break table, and 8-rule DFM manufacturability checker for machine shops and estimators."><meta property="og:url" content="https://qordjr2037-ctrl.github.io/b2b-free-tools/cnc-rfq-quote-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free CNC Machining RFQ Cost Estimator & DFM Manufacturability Checker | QuoteDesk", "url": "https://qordjr2037-ctrl.github.io/b2b-free-tools/cnc-rfq-quote-calculator/", "description": "Instant offline CNC milling & turning RFQ cost calculator, quantity price break table, and 8-rule DFM manufacturability checker for machine shops and estimators.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DeskWorks AI", "url": "https://qordjr2037-ctrl.github.io/b2b-free-tools/"}}</script>
 </head>
 <body>
 <div class="wrap">
@@ -146,11 +149,20 @@
   <div class="card cta">
     <h2>Turn PDF Drawings &amp; STEP Files into Quotes in 90 Seconds (QuoteDesk)</h2>
     <p style="margin:0 0 12px;color:#dbeafe">Upload real PDF prints + STEP models from your RFQ inbox. QuoteDesk extracts tolerances, runs 30+ DFM checks, calibrates to your shop's historical quotes, and sends digital quotes with automated 3-day follow-ups.</p>
-    <form id="orderForm" class="row3" style="align-items:end">
-      <div><label for="oEmail" style="color:#dbeafe">Shop Work Email</label><input id="oEmail" type="email" required placeholder="estimating@yourmachineshop.com"></div>
+    <form id="orderForm" method="post" action="https://4eok.185.8.106.224.sslip.io/h/O103/order" class="row3" style="align-items:end">
+      <input type="hidden" name="lang" value="en">
+      <input type="hidden" name="website" value="">
+      <input type="hidden" name="utm_source" value="gh-pages-cnc-rfq">
+      <input type="hidden" name="utm_medium" value="1click-form">
+      <input type="hidden" name="utm_campaign" value="O103">
+      <input type="hidden" name="part" id="oPart" value="CNC RFQ Pilot">
+      <input type="hidden" name="rates" id="oRates" value="">
+      <div><label for="oEmail" style="color:#dbeafe">Shop Work Email</label><input id="oEmail" name="email" type="email" required placeholder="estimating@yourmachineshop.com"></div>
       <div><label for="oNote" style="color:#dbeafe">Monthly RFQ Volume / Shop Focus</label><input id="oNote" type="text" placeholder="e.g. 120 RFQs/mo, 3/5-axis aluminum"></div>
-      <div>
-        <button type="submit" class="btn">Request Free 5-RFQ Pilot Audit</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <label style="color:#dbeafe;font-size:.82rem;display:flex;gap:6px;align-items:center;width:100%"><input type="checkbox" name="consent" value="on" required style="width:auto"> Agree to Terms &amp; Privacy</label>
+        <button type="submit" name="plan" value="free" class="btn">Try 1 Free RFQ Pilot</button>
+        <button type="submit" class="btn sec">Pay &amp; start · $399/mo</button>
       </div>
     </form>
     <div id="orderMsg" style="margin-top:8px;font-size:.88rem"></div>
@@ -169,7 +181,6 @@
 <script>
 (function(){
   const BEACON = "https://4eok.185.8.106.224.sslip.io/api/b";
-  const ORDER_API = "https://4eok.185.8.106.224.sslip.io/api/order";
   const PATH = "gh:" + location.pathname;
   let acted = false;
   function sendB(ev){
@@ -309,21 +320,13 @@ Reply "APPROVE" with your PO to lock spindle time this week.`;
     a.click();
   };
   document.getElementById("ctaLink").onclick = () => sendB("cta");
-  document.getElementById("orderForm").onsubmit = async (ev) => {
-    ev.preventDefault();
+  document.getElementById("orderForm").onsubmit = () => {
     sendB("cta");
-    const email = document.getElementById("oEmail").value.trim();
     const note = document.getElementById("oNote").value.trim();
-    const msg = document.getElementById("orderMsg");
-    msg.textContent = "Submitting 5-RFQ pilot audit request...";
-    try{
-      const r = await fetch(ORDER_API, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({hyp_id:"O103", email, note:"CNC RFQ Tool Pilot: "+note})});
-      msg.innerHTML = r.ok
-        ? '<span class="ok">Received! QuoteDesk will send your 5-RFQ DFM &amp; quoting audit to '+email+'.</span>'
-        : '<span class="warn">Submitted — or continue at <a href="https://4eok.185.8.106.224.sslip.io/h/O103?utm_source=gh-pages-cnc-rfq" style="color:#38bdf8">QuoteDesk</a>.</span>';
-    }catch(_){
-      msg.innerHTML = '<span class="warn">Continue at <a href="https://4eok.185.8.106.224.sslip.io/h/O103?utm_source=gh-pages-cnc-rfq" style="color:#38bdf8">QuoteDesk</a>.</span>';
-    }
+    const draft = (document.getElementById("emailOut") ? document.getElementById("emailOut").textContent : "").slice(0, 3500);
+    document.getElementById("oPart").value = ("CNC RFQ Tool Pilot: " + note + "\n" + draft).slice(0, 5500);
+    const rateEl = document.getElementById("rate");
+    document.getElementById("oRates").value = rateEl ? ("Shop rate: $" + rateEl.value + "/hr") : "";
   };
 
   if(location.hash.startsWith("#r=")){

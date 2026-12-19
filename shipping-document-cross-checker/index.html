@@ -29,6 +29,9 @@ th{background:#f2f4f8}
 .cta{background:#eef5ff;border:1px solid #9ec2ff;border-radius:8px;padding:14px;margin:16px 0}
 footer{margin-top:32px;font-size:13.5px;color:#5b6575}
 </style>
+
+<meta property="og:type" content="website"><meta property="og:title" content="Shipping Document Cross-Checker (Commercial Invoice, Packing List &amp; B/L) + ISF 10+2 Audit"><meta property="og:description" content="Free offline browser tool for freight forwarders and customs brokers: cross-check Commercial Invoice, Packing List, and Bill of Lading (B/L) discrepancies, check US ISF 10+2 readiness, and export CSV."><meta property="og:url" content="https://qordjr2037-ctrl.github.io/b2b-free-tools/shipping-document-cross-checker/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Shipping Document Cross-Checker (Commercial Invoice, Packing List & B/L) + ISF 10+2 Audit", "url": "https://qordjr2037-ctrl.github.io/b2b-free-tools/shipping-document-cross-checker/", "description": "Free offline browser tool for freight forwarders and customs brokers: cross-check Commercial Invoice, Packing List, and Bill of Lading (B/L) discrepancies, check US ISF 10+2 readiness, and export CSV.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DeskWorks AI", "url": "https://qordjr2037-ctrl.github.io/b2b-free-tools/"}}</script>
 </head>
 <body>
 <nav>
@@ -73,18 +76,19 @@ footer{margin-top:32px;font-size:13.5px;color:#5b6575}
   <div class="cta">
     <h2 style="margin-top:0">Need an AI-filled Ocean Import Job File, HBL Draft &amp; Arrival Notice?</h2>
     <p><strong>ForwardDoc</strong> turns raw Commercial Invoice + Packing List + B/L packages into a complete forwarder job file, HBL draft, arrival notice, and discrepancy list in minutes. <strong>Try 1 shipment free first</strong> (full forwarder workspace with mailbox &amp; container tracking: US$ 1,190/mo).</p>
-    <form id="n103Form" method="post" action="https://4eok.185.8.106.224.sslip.io/h/N103/order">
+    <form id="n103Form" method="post" action="https://4eok.185.8.106.224.sslip.io/h/N103/order" onsubmit="try{navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'gh:'+location.pathname,e:'cta',d:0,a:1,r:(location.search||document.referrer).slice(0,200)}))}catch(x){}">
       <input type="hidden" name="lang" value="en">
+      <input type="hidden" name="website" value="">
       <input type="hidden" name="utm_source" id="utm_source" value="gh-shipping-doc-checker">
       <input type="hidden" name="utm_medium" value="1click-form">
       <input type="hidden" name="utm_campaign" value="N103">
-      <input type="hidden" name="free_trial" value="1">
       <label for="n103_docs">Pre-filled Shipping Documents &amp; Audit Summary (ready to submit)</label>
-      <textarea name="text" id="n103_docs" style="min-height:95px" required></textarea>
+      <textarea name="docs" id="n103_docs" style="min-height:95px" required></textarea>
       <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <input type="email" name="email" placeholder="Work email for delivery notice (optional)" style="max-width:340px">
         <label style="font-weight:400;margin:0"><input type="checkbox" name="consent" value="on" required style="width:auto"> Agree to Terms &amp; Privacy</label>
-        <button type="submit" id="btnOrder">Try 1 Free Shipment on ForwardDoc</button>
+        <button type="submit" name="plan" value="free" id="btnOrder">Try 1 Free Shipment on ForwardDoc</button>
+        <button type="submit" class="ghost">Pay &amp; start · $1,190/mo</button>
       </div>
     </form>
   </div>
