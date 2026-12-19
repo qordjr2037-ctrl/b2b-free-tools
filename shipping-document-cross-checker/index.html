@@ -143,7 +143,7 @@ footer{margin-top:32px;font-size:13.5px;color:#5b6575}
   function norm(s){ return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,""); }
 
   var lastIssues=[];
-  function runAudit(){
+  function runAudit(isAuto){
     var ciT=document.getElementById("ci").value, plT=document.getElementById("pl").value, blT=document.getElementById("bl").value;
     var ci=parseDoc(ciT), pl=parseDoc(plT), bl=parseDoc(blT);
     var issues=[];
@@ -218,18 +218,19 @@ footer{margin-top:32px;font-size:13.5px;color:#5b6575}
     document.getElementById("out").style.display="block";
     document.getElementById("btnShare").style.display="inline-block";
     document.getElementById("btnCsv").style.display="inline-block";
-    beacon(crit>0||high>0?"run-bad":"run-ok");
+    if(!isAuto)beacon(crit>0||high>0?"run-bad":"run-ok");
   }
 
-  function loadSample(){
+  function loadSample(isAuto){
     document.getElementById("ci").value="Shipper: Ningbo Apex Precision Co Ltd\nConsignee: Pacific Industrial Supply LLC\nPort of Loading: Ningbo, China\nPort of Discharge: Los Angeles, CA\nContainer: MSKU9048215\nSeal: CN884120\nPackages: 420 cartons\nGross Weight: 8400 kg\nVolume: 28.4 CBM\nHS Code: 8481.80\nCountry of Origin: China\nTotal Invoice Value: USD 68,400.00";
     document.getElementById("pl").value="Shipper: Ningbo Apex Precision Co Ltd\nConsignee: Pacific Industrial Supply LLC\nContainer: MSKU9048215\nSeal: CN884120\nCartons: 420 cartons\nGross Weight: 8820 kg\nNet Weight: 8100 kg\nCBM: 28.4 CBM";
     document.getElementById("bl").value="B/L No: MAEU229810441\nShipper: Ningbo Apex Precision Co Ltd\nConsignee: Pacific Industrial Supply LLC\nPort of Loading: Ningbo, China\nPort of Discharge: Long Beach, CA\nContainer: MSKU9048216\nSeal: CN884120\nPackages: 420 cartons\nGross Weight: 8400 kg\nVolume: 28.4 CBM";
-    runAudit();
+    runAudit(isAuto===true);
   }
 
-  document.getElementById("btnSample").onclick=loadSample;
-  document.getElementById("btnRun").onclick=runAudit;
+  document.getElementById("btnSample").onclick=function(){loadSample(false);};
+  document.getElementById("btnRun").onclick=function(){runAudit(false);};
+  if(!/#r=/.test(location.hash)&&!document.getElementById("ci").value.trim()){loadSample(true);}
   document.getElementById("btnOrder").onclick=function(){ beacon("cta"); };
   document.getElementById("btnShare").onclick=function(){
     var payload=btoa(unescape(encodeURIComponent(JSON.stringify({ci:document.getElementById("ci").value,pl:document.getElementById("pl").value,bl:document.getElementById("bl").value}))));

@@ -53,10 +53,10 @@ function analyze(raw,trusted){
  return {flags:f,hops:rows,from:from,badCount:badCount};
 }
 
-function render(){
+function render(isAuto){
  var raw=document.getElementById('raw').value,trusted=document.getElementById('trusted').value;
  var r=analyze(raw,trusted);
- b2bTrack(r.badCount>0?'run-bad':'run-ok');
+ if(!isAuto)b2bTrack(r.badCount>0?'run-bad':'run-ok');
  var h='<h2>Findings ('+(r.badCount>0?r.badCount+' high-risk signal(s)':'no high-risk header signals')+')</h2><ul>'+r.flags.map(function(f){return '<li class="'+f[0]+'">'+esc(f[1])+'</li>';}).join('')+'</ul>';
  var summary='Header triage for '+(r.from.d||'unknown sender')+': '+r.badCount+' high-risk signal(s). '+r.flags.filter(function(x){return x[0]==='bad';}).map(function(x){return x[1];}).join(' | ');
  var src=getUtmSource(),camp=r.badCount>0?'bec-result-bad':'bec-result-ok';
@@ -73,13 +73,14 @@ function render(){
  var sb=document.getElementById('shareBtn');
  if(sb){sb.onclick=function(){var payload={d:r.from.d||'unknown',b:r.badCount,f:r.flags.slice(0,8)};var u=location.origin+location.pathname+'?utm_source=viral-share#r='+btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');try{navigator.clipboard.writeText(u);sb.textContent='Copied #r= link!';}catch(z){prompt('Copy triage link:',u);}b2bTrack('share');};}
 }
-document.getElementById('go').onclick=render;
+document.getElementById('go').onclick=function(){render(false);};
 var _td=document.getElementById('tapDemo');if(_td)_td.onclick=function(){document.getElementById('sample').click();document.getElementById('out').scrollIntoView({behavior:'smooth'});};
 document.getElementById('sample').onclick=function(){
  document.getElementById('raw').value='Received: from mail.contosso.com ([203.0.113.45]) by mx.protection.outlook.com; Sat, 19 Dec 2026 05:00:00 +0000\nAuthentication-Results: spf=fail dkim=fail dmarc=fail compauth=fail reason=000\nX-MS-Exchange-Organization-SCL: 6\nX-Forefront-Antispam-Report: CAT:PHSH;\nFrom: "CFO Billing" <billing@contosso.com>\nReply-To: payments@external-wire-desk.co\nReturn-Path: <bounce@contosso.com>';
  document.getElementById('trusted').value='contoso.com, yourbank.com';
  render();
 };
+(function(){if(/#r=/.test(location.hash))return;var rawEl=document.getElementById('raw');if(rawEl&&!rawEl.value.trim()){rawEl.value='Received: from mail.contosso.com ([203.0.113.45]) by mx.protection.outlook.com; Sat, 19 Dec 2026 05:00:00 +0000\nAuthentication-Results: spf=fail dkim=fail dmarc=fail compauth=fail reason=000\nX-MS-Exchange-Organization-SCL: 6\nX-Forefront-Antispam-Report: CAT:PHSH;\nFrom: "CFO Billing" <billing@contosso.com>\nReply-To: payments@external-wire-desk.co\nReturn-Path: <bounce@contosso.com>';var trEl=document.getElementById('trusted');if(trEl&&!trEl.value.trim())trEl.value='contoso.com, yourbank.com';render(true);}})();
 (function(){var m=/#r=([A-Za-z0-9_-]+)/.exec(location.hash);if(!m)return;try{var p=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));if(p&&Array.isArray(p.f)){var h='<div class="box" style="border-left:4px solid #1f5fd6"><strong>Shared BEC Triage Summary — '+esc(p.d||'sender')+' ('+Number(p.b||0)+' high-risk signal(s))</strong><ul>'+p.f.map(function(x){return '<li class="'+esc(x[0])+'">'+esc(x[1])+'</li>';}).join('')+'</ul><p style="font-size:13px;margin:6px 0 0">Paste your own raw headers above to run a 5-second browser check, or <a href="https://4eok.185.8.106.224.sslip.io/h/K120?utm_source=viral-share">get a free NightWatch takeover report</a>.</p></div>';document.getElementById('out').innerHTML=h;}}catch(z){}})();
 </script><script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:(document.referrer+(location.search?" "+location.search:"")).slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")h()})})();</script>
 <script>(function(){document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest("a[href*='/h/']"):null;if(!a)return;try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:"cta",d:0,a:1,r:(location.search||document.referrer).slice(0,200)}))}catch(x){}},true);})();</script>

@@ -97,7 +97,7 @@ GASKET-09,200,85,78,4016.99</textarea>
   }
   function normHs(x){return (x||"").replace(/[^0-9]/g,"")}
 
-  function audit(){
+  function audit(isAuto){
     var ci=parseCsv(document.getElementById("ci").value);
     var pl=parseCsv(document.getElementById("pl").value);
     var inc=document.getElementById("incoterm").value;

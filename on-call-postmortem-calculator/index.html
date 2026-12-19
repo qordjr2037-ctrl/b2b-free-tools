@@ -42,7 +42,7 @@
   var qs=new URLSearchParams(location.search);
   if(qs.get("utm_source")) document.getElementById("utm_src").value=qs.get("utm_source");
 
-  function run(){
+  function run(isAuto){
     var title=document.getElementById("title").value||"Production Incident";
     var sev=document.getElementById("sev").value;
     var ttd=+document.getElementById("ttd").value||0;
@@ -65,7 +65,7 @@
     document.getElementById("md").value="# Blameless Postmortem: "+title+"\n\n- **Severity:** "+sev+"\n- **Total Outage:** "+outage+" min (TTD "+ttd+"m + MTTR "+mttr+"m)\n- **SLA Error Budget Burn ("+sla+"%):** "+burn.toFixed(1)+"%\n- **Estimated Total Cost:** $"+total.toFixed(0)+"\n\n## Contributing Factor\n- "+cause+"\n\n## Action Items\n- [ ] Prevent (P0): Add automated guardrail & canary check\n- [ ] Detect (P1): Alert on leading saturation metric before 5xx\n- [ ] Mitigate (P1): Verify 1-click rollback runbook\n";
     send(breached?"run-bad":"run-ok");
   }
-  document.getElementById("calcBtn").addEventListener("click",run);
+  document.getElementById("calcBtn").addEventListener("click",function(){run(false);});run(true);
   document.getElementById("copyBtn").addEventListener("click",function(){var m=document.getElementById("md");m.select();try{navigator.clipboard.writeText(m.value)}catch(x){}});
   document.getElementById("o120Form").addEventListener("submit",function(){send("cta")});
 })();
