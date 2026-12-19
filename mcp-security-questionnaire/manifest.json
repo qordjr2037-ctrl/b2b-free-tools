@@ -1,0 +1,35 @@
+{
+  "manifest_version": "0.3",
+  "name": "security-questionnaire-mcp",
+  "display_name": "Security Questionnaire Triage & SOC 2 Citation MCP",
+  "version": "1.0.0",
+  "description": "Triage SIG Lite, CAIQ, VSAQ, and enterprise security questionnaires offline: classify SOC 2 domains, match citations to your policy docs, flag evidence gaps, and calculate ROI.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/security-questionnaire-triage-calculator/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/security-questionnaire-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/security-questionnaire-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "triage_security_questionnaire",
+      "description": "Classify security questionnaire items by SOC 2 domain, map citations against policy text, and flag missing evidence gaps offline."
+    },
+    {
+      "name": "calculate_security_questionnaire_roi",
+      "description": "Calculate monthly/annual engineering hours, dollar cost, and automation ROI from enterprise security questionnaires."
+    }
+  ]
+}

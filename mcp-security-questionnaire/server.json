@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/security-questionnaire-mcp",
+  "title": "Security Questionnaire Triage & SOC 2 Citation MCP",
+  "description": "Offline SIG Lite, CAIQ, VSAQ & SOC 2 security questionnaire triage, policy citation matcher, and ROI calculator MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools",
+    "source": "github",
+    "subfolder": "mcp-security-questionnaire"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/b2b-free-tools/releases/download/security-questionnaire-mcp-v1.0.0/security-questionnaire-mcp-1.0.0.mcpb",
+      "fileSha256": "19f852b3e5e5a837bd235da013cfd0de8913020c1bb5024eb399ae1bcf6d041f",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

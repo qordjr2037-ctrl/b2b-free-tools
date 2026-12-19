@@ -1,0 +1,29 @@
+{
+  "name": "security-questionnaire-mcp",
+  "version": "1.0.0",
+  "description": "Offline B2B SaaS security questionnaire (SIG Lite, CAIQ, VSAQ, SOC 2) triage, policy citation matcher, and ROI calculator MCP server + CLI.",
+  "license": "MIT",
+  "bin": {
+    "security-questionnaire-mcp": "bin/security-questionnaire-mcp.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "security-questionnaire",
+    "sig-lite",
+    "caiq",
+    "soc2",
+    "rfp",
+    "vendor-security",
+    "compliance"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/b2b-free-tools.git",
+    "directory": "mcp-security-questionnaire"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/security-questionnaire-triage-calculator/"
+}
