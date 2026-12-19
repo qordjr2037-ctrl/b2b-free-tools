@@ -50,12 +50,14 @@ body{padding-bottom:76px!important}
 #b2bStickyBar button{font:600 13px/1.2 system-ui,-apple-system,sans-serif;border:0;border-radius:8px;padding:10px 13px;cursor:pointer;white-space:nowrap}
 #b2bStickyAudit{background:#1e293b;color:#f8fafc;border:1px solid #475569!important}
 #b2bStickyFree{background:#16a34a;color:#fff;font-weight:700!important}
+#b2bStickyPro{background:#1d4ed8;color:#fff;font-weight:700!important}
 #b2bStickyShare{background:#334155;color:#e2e8f0}
 @media(max-width:520px){#b2bStickyBar{padding:8px 8px;gap:6px}#b2bStickyBar button{font-size:12px;padding:9px 10px;flex:1 1 auto}}
 </style>
 <div id="b2bStickyBar" role="region" aria-label="Quick actions">
   <button type="button" id="b2bStickyAudit">&#9889; 1-Tap Check</button>
   <button type="button" id="b2bStickyFree">Get Free 60s Report &rarr;</button>
+  <button type="button" id="b2bStickyPro">&#9889; Instant Pro ($299/mo) &rarr;</button>
   <button type="button" id="b2bStickyShare">&#128279; Share</button>
 </div>
 <script id="b2bStickyJs">
@@ -83,6 +85,14 @@ body{padding-bottom:76px!important}
   }
   var bAudit = document.getElementById("b2bStickyAudit");
   var bFree = document.getElementById("b2bStickyFree");
+  var bPro = document.getElementById("b2bStickyPro");
+  if (bPro) bPro.addEventListener("click", function(ev){
+    if (!isAllowedTap(ev)) return;
+    window._b2bTapTrustedTs = Date.now();
+    sendCta();
+    var proBtn = document.querySelector('form[action*="/order"] button[name="plan"][value="paid"]');
+    if (proBtn) { proBtn.scrollIntoView({behavior:"smooth", block:"center"}); proBtn.click(); }
+  });
   var bShare = document.getElementById("b2bStickyShare");
   if (bAudit) bAudit.addEventListener("click", function(ev){
     if (!isAllowedTap(ev)) return;
